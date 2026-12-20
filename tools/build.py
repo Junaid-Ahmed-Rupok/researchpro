@@ -32,6 +32,11 @@ NAV = [
     ("about.html", "About"),
 ]
 
+import hashlib
+def _ver(name):
+    return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
+CSS_V, JS_V = _ver("style.css"), _ver("site.js")
+
 def page(filename, title, description, body):
     nav_items = []
     for href, label in NAV:
@@ -58,7 +63,7 @@ def page(filename, title, description, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -115,7 +120,7 @@ def page(filename, title, description, body):
   </div>
 </footer>
 <a class="float-wa" href="{wa('Hi Junaid, I found ReseArchPro and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v={JS_V}"></script>
 </body>
 </html>
 """
