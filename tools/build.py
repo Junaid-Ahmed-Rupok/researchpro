@@ -116,7 +116,7 @@ def page(filename, title, description, body):
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">&copy; <span id="year">2026</span> ReseArchPro, run by Sarder Junaid Ahmed, Dhaka, Bangladesh.</div>
+    <div class="footer-bottom">&copy; <span id="year">2026</span> ReseArchPro, run by Junaid Ahmed, Dhaka, Bangladesh.</div>
   </div>
 </footer>
 <a class="float-wa" href="{wa('Hi Junaid, I found ReseArchPro and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
@@ -325,7 +325,7 @@ f"""
   <div class="container why-grid">
     <div>
     <h2>Why work with me</h2>
-    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I've been through every step I'll guide you through.</p>
+    <p class="section-intro">I'm Junaid Ahmed, a machine learning researcher from Dhaka. I've been through every step I'll guide you through.</p>
     <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
@@ -842,12 +842,12 @@ f"""
 
 # ---------------- About ----------------
 page("about.html", "About",
-     "About Sarder Junaid Ahmed, the machine learning researcher from Dhaka who runs ReseArchPro.",
+     "About Junaid Ahmed, the machine learning researcher from Dhaka who runs ReseArchPro.",
 f"""
 <section class="page-hero">
   <div class="container">
     <h1>About me</h1>
-    <p>I'm Sarder Junaid Ahmed, and I run ReseArchPro.</p>
+    <p>I'm Junaid Ahmed, and I run ReseArchPro.</p>
   </div>
 </section>
 <section>
