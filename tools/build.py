@@ -1,0 +1,575 @@
+"""Builds the ReseArchPro static site. Run: python3 tools/build.py (from the repo root).
+Edit the settings and page text below, then run again. Output: the .html files in the repo root."""
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ---------------- Settings you can change ----------------
+WHATSAPP = "8801718200525"            # digits only, with country code
+WHATSAPP_SHOWN = "+880 1718-200525"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597562558855"
+MESSENGER = "https://m.me/61597562558855"
+BOOKING_URL = ""   # optional: paste a Google Calendar booking page or Calendly link here to show a "Pick a time" button
+EMAIL = ""         # optional: a contact email to show in the footer
+# ---------------------------------------------------------
+
+WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
+
+def wa(text):
+    from urllib.parse import quote
+    return f"https://wa.me/{WHATSAPP}?text={quote(text)}"
+
+NAV = [
+    ("index.html", "Home"),
+    ("services.html", "Services &amp; prices"),
+    ("resources.html", "Free resources"),
+    ("faq.html", "FAQ"),
+    ("about.html", "About"),
+    ("contact.html", "Contact"),
+]
+
+def page(filename, title, description, body):
+    nav_items = []
+    for href, label in NAV:
+        cur = ' aria-current="page"' if href == filename else ""
+        nav_items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    cta_cur = ' aria-current="page"' if filename == "book.html" else ""
+    nav_items.append(f'<li><a class="nav-cta" href="book.html"{cta_cur}>Book a free call</a></li>')
+    email_line = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ""
+    full_title = title if filename == "index.html" else f"{title} | ReseArchPro"
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="theme-color" content="#13244d">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" aria-label="ReseArchPro home">
+      <img src="assets/icon-180.png" alt="" width="40" height="40">
+      <span>Rese<span class="gold">ArchPro</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        {''.join(nav_items)}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>ReseArchPro</h4>
+        <p>Research and study-abroad mentoring for students in Bangladesh who are aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.</p>
+        <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="services.html">Services &amp; prices</a></li>
+          <li><a href="book.html">Book a free call</a></li>
+          <li><a href="resources.html">Free resources</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp: {WHATSAPP_SHOWN}</a></li>
+          <li><a href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a></li>
+          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook page</a></li>
+          {email_line}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year">2026</span> ReseArchPro, run by Sarder Junaid Ahmed, Dhaka, Bangladesh.</div>
+  </div>
+</footer>
+<a class="float-wa" href="{wa('Hi Junaid, I found ReseArchPro and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
+<script src="assets/site.js"></script>
+</body>
+</html>
+"""
+    with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
+        f.write(html)
+
+# ---------------- Prices (launch prices, edit freely) ----------------
+SERVICES = [
+    # id, name, price, unit, points, badge
+    ("free-call", "Free 15-minute call", "Free", "", [
+        "We look at your profile together",
+        "You leave with a plan for your next steps",
+        "Online, on WhatsApp or a video call"], ""),
+    ("cv-review", "CV (Curriculum Vitae) review", "1,000", "BDT", [
+        "Written feedback on your academic CV",
+        "Structure, research section and wording"], ""),
+    ("sop-review", "SOP (Statement of Purpose) review", "1,500", "BDT", [
+        "One round of detailed written feedback",
+        "Story, research fit and clarity"], ""),
+    ("sop-coaching", "SOP coaching to a final draft", "5,000", "BDT", [
+        "Three rounds of feedback",
+        "From first draft to a final draft you are proud of",
+        "Your SOP stays in your own words"], "Most popular"),
+    ("lor-help", "LOR (Letter of Recommendation) draft help", "1,000", "BDT per letter", [
+        "Guidance on what your referee's letter should cover",
+        "Your referee finalises and signs the letter"], ""),
+    ("outreach", "Professor outreach package", "4,000", "BDT", [
+        "A shortlist of 15 professors whose research matches yours",
+        "Feedback on the emails you write to them"], ""),
+    ("thesis-paper", "Thesis and research paper guidance", "Custom", "quote after the free call", [
+        "Topic, methods, writing and submission",
+        "Priced by scope, agreed in writing first"], ""),
+    ("full-mentoring", "Full mentoring for one intake", "25,000", "BDT, in three parts", [
+        "Shortlisting universities and professors",
+        "SOP, CV and LOR support for every application",
+        "Help through to your visa interview preparation"], "Best value"),
+]
+
+def price_cards(limit=None):
+    cards = []
+    for sid, name, price, unit, points, badge in SERVICES[:limit] if limit else SERVICES:
+        feat = " featured" if badge else ""
+        badge_html = f'<span class="badge">{badge}</span>' if badge else ""
+        pts = "".join(f"<li>{p}</li>" for p in points)
+        unit_html = f" <small>{unit}</small>" if unit else ""
+        btn_label = "Book your free call" if sid == "free-call" else "Ask about this"
+        cards.append(f"""<article class="card price-card{feat}">
+  {badge_html}<h3>{name}</h3>
+  <div class="price">{price}{unit_html}</div>
+  <ul>{pts}</ul>
+  <a class="btn btn-navy" href="book.html?service={sid}">{btn_label}</a>
+</article>""")
+    return "\n".join(cards)
+
+def service_options():
+    return "\n".join(f'<option value="{s[0]}">{s[1]}</option>' for s in SERVICES)
+
+booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" rel="noopener">Pick a time on my calendar</a>'
+               if BOOKING_URL else "")
+
+# ---------------- Home ----------------
+page("index.html", "ReseArchPro | Mentoring for funded master's and PhD study in the USA",
+     "ReseArchPro helps students in Bangladesh plan funded master's and PhD applications in the USA: SOP and CV feedback, professor outreach coaching, LOR guidance and full mentoring.",
+f"""
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
+      <p class="lead">I help students in Bangladesh plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from shortlisting to your visa interview preparation.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
+        <a class="btn btn-outline" href="services.html">See services and prices</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="assets/logo.png" alt="ReseArchPro logo" width="150" height="150">
+      <ul>
+        <li>Thesis and research paper guidance</li>
+        <li>Professor outreach coaching</li>
+        <li>SOP (Statement of Purpose) and LOR (Letter of Recommendation) help</li>
+        <li>Mentoring until you reach the USA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Why work with me</h2>
+    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I know the research and application process first-hand, and I've been mentoring students since 2019.</p>
+    <div class="stats">
+      <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
+      <div class="stat"><strong>2</strong><span>best paper awards</span></div>
+      <div class="stat"><strong>1</strong><span>journal article</span></div>
+      <div class="stat"><strong>2019</strong><span>mentoring since</span></div>
+    </div>
+    <p class="muted" style="margin-top:18px">B.Sc. in Computer Science and Engineering, RUET (Rajshahi University of Engineering &amp; Technology). Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. <a href="about.html">More about me</a>.</p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="container">
+    <h2>What I help with</h2>
+    <p class="section-intro">Pick one service or get full mentoring for a whole intake. Every package's scope is agreed in writing before we start.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon" aria-hidden="true">✎</div><h3>SOP and CV</h3><p>Feedback on your Statement of Purpose and academic CV, so your research story is clear and specific to each program.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">✉</div><h3>Professor outreach</h3><p>A shortlist of professors whose research fits yours, and feedback on the emails you write to them.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">✦</div><h3>Thesis and papers</h3><p>Guidance on your thesis or research paper: topic, methods, writing and where to submit.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">☑</div><h3>LOR guidance</h3><p>Help planning what your referees' letters should cover. Your referees always write and sign their own letters.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">⌖</div><h3>Shortlisting</h3><p>Finding funded programs that match your profile, budget and goals.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">✈</div><h3>Full mentoring</h3><p>Step-by-step support for one intake, from your first shortlist to your visa interview preparation.</p></div>
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-navy" href="services.html">See all prices</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Book a free call</h3><p>Send me a message on WhatsApp or through the booking form.</p></li>
+      <li><h3>Get a plan</h3><p>In 15 minutes we look at your profile and decide what you need.</p></li>
+      <li><h3>Agree the scope</h3><p>I confirm in writing what the package includes and its price.</p></li>
+      <li><h3>Work together</h3><p>We meet online and work through each step until your applications are in.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="container">
+    <h2>Student stories</h2>
+    <p class="section-intro mb-0">Stories from ReseArchPro students will appear here soon. I share a student's story only with their permission.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding or a visa, and I never will. What I promise is careful, honest guidance. Your SOP, emails and applications always stay your own work: I coach and give feedback.</div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Start with a free 15-minute call</h2>
+    <p>Tell me where you are now and where you want to go. I'll tell you honestly what I think your next steps should be.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="book.html">Book a free call</a>
+      <a class="btn btn-wa" href="{wa('Hi Junaid, I would like to book a free 15-minute call with ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} Message on WhatsApp</a>
+    </div>
+  </div>
+</section>
+""")
+
+# ---------------- Services ----------------
+page("services.html", "Services and prices",
+     "ReseArchPro services and launch prices in BDT: CV review, SOP review and coaching, LOR guidance, professor outreach package and full mentoring.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Services and prices</h1>
+    <p>Launch prices for my first 10 students, in BDT (Bangladeshi taka). Every package's scope is confirmed in writing before we start.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="grid grid-3">
+{price_cards()}
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="container grid grid-2">
+    <div>
+      <h2>How payment works</h2>
+      <ul class="list-check">
+        <li>We agree the package and its scope in writing first.</li>
+        <li>You pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
+        <li>Full mentoring is paid in three parts as we move through the intake.</li>
+        <li>Prices are package prices, not hourly rates.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What I don't do</h2>
+      <ul class="list-check">
+        <li>I don't write your SOP or emails for you. You write them and I coach you.</li>
+        <li>I don't write or sign recommendation letters. Your referees do.</li>
+        <li>I don't promise admission, funding or a visa. No one honestly can.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Not sure which package fits?</h2>
+    <p>Book the free call and I'll suggest the smallest package that gets you where you want to go.</p>
+    <a class="btn btn-gold" href="book.html">Book a free call</a>
+  </div>
+</section>
+""")
+
+# ---------------- Book ----------------
+page("book.html", "Book a free 15-minute call",
+     "Book a free 15-minute call with ReseArchPro on WhatsApp to plan your funded master's or PhD application in the USA.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Book a free 15-minute call</h1>
+    <p>Fill in the short form and it opens WhatsApp with your details ready to send. I'll reply with a time that suits you.</p>
+  </div>
+</section>
+<section>
+  <div class="container grid grid-2">
+    <div class="card">
+      <h2 class="mt-0">Your details</h2>
+      <form data-wa="Hi Junaid, I would like to book a free 15-minute call with ReseArchPro.">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="level">Where you are now</label>
+          <select id="level" name="level" required>
+            <option value="">Choose one</option>
+            <option>Undergraduate student</option>
+            <option>Bachelor's graduate</option>
+            <option>Master's student or graduate</option>
+            <option>Working professional</option>
+          </select></div>
+        <div class="field"><label for="goal">What you're aiming for</label>
+          <select id="goal" name="goal" required>
+            <option value="">Choose one</option>
+            <option>Master's in the USA</option>
+            <option>PhD (Doctor of Philosophy) in the USA</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="field">Your subject or field</label><input id="field" name="field" placeholder="For example, Computer Science" required></div>
+        <div class="field"><label for="intake">Target intake (optional)</label><input id="intake" name="intake" placeholder="For example, Fall 2027"></div>
+        <div class="field"><label for="service">Service you're interested in</label>
+          <select id="service" name="service">
+{service_options()}
+          </select></div>
+        <div class="field"><label for="time">Days and times that suit you (optional)</label><input id="time" name="time" placeholder="For example, weekdays after 8 PM"></div>
+        <button class="btn btn-wa" type="submit">{WA_ICON} Send on WhatsApp</button>
+        <p class="form-hint">Nothing is stored on this website. The form only opens WhatsApp with your message, and you choose whether to send it.</p>
+      </form>
+    </div>
+    <div>
+      <h2>Other ways to book</h2>
+      <div class="btn-row" style="margin-bottom:20px">
+        {booking_btn}
+        <a class="btn btn-wa" href="{wa('Hi Junaid, I would like to book a free 15-minute call with ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
+        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">Message on Messenger</a>
+      </div>
+      <h3>What happens in the call</h3>
+      <ul class="list-check">
+        <li>We look at your grades, test scores, research and goals.</li>
+        <li>I tell you honestly where your profile is strong and where it needs work.</li>
+        <li>You leave with clear next steps, whether or not you choose a package.</li>
+      </ul>
+      <div class="note" style="margin-top:20px">The call is free and there's no pressure to buy anything.</div>
+    </div>
+  </div>
+</section>
+""")
+
+# ---------------- Contact ----------------
+page("contact.html", "Contact",
+     "Contact ReseArchPro on WhatsApp or Messenger, or send a short enquiry.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Contact</h1>
+    <p>The fastest way to reach me is WhatsApp. I usually reply within a day.</p>
+  </div>
+</section>
+<section>
+  <div class="container grid grid-2">
+    <div>
+      <h2>Message me directly</h2>
+      <div class="btn-row" style="margin-bottom:20px">
+        <a class="btn btn-wa" href="{wa('Hi Junaid, I have a question about ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
+        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a>
+        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">Facebook page</a>
+      </div>
+      <p class="muted">Want to book the free 15-minute call? Use the <a href="book.html">booking form</a>.</p>
+    </div>
+    <div class="card">
+      <h2 class="mt-0">Send a short enquiry</h2>
+      <form data-wa="Hi Junaid, I have an enquiry for ReseArchPro.">
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-msg">Your question</label><textarea id="c-msg" name="message" required></textarea></div>
+        <button class="btn btn-wa" type="submit">{WA_ICON} Send on WhatsApp</button>
+        <p class="form-hint">This opens WhatsApp with your message ready. Nothing is stored on this website.</p>
+      </form>
+    </div>
+  </div>
+</section>
+""")
+
+# ---------------- Resources ----------------
+page("resources.html", "Free resources",
+     "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, and a Fall intake timeline.",
+"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Free resources</h1>
+    <p>Short guides to help you plan. Follow the <a href="FBLINK" style="color:#f0b429">Facebook page</a> for new tips every week.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <nav class="toc" aria-label="Guides">
+      <a href="#funded-phd">Spot a funded PhD</a>
+      <a href="#sop-mistakes">5 SOP mistakes</a>
+      <a href="#timeline">Fall intake timeline</a>
+      <a href="#words">Funding words to know</a>
+    </nav>
+    <div class="grid">
+      <article class="card article" id="funded-phd">
+        <h3>How to spot a funded PhD position in the USA</h3>
+        <p>Many students think a PhD (Doctor of Philosophy) in the USA is too expensive. In fact, most good PhD programs in the USA pay their students. Here's how to check:</p>
+        <ol>
+          <li>Read the department's "Funding" or "Financial support" page. Look for "guaranteed funding", "tuition waiver" and "stipend".</li>
+          <li>Look for RA (Research Assistant) and TA (Teaching Assistant) positions. These usually cover tuition and pay a monthly stipend.</li>
+          <li>Check professors' lab pages for "Prospective students" or "Open positions". Professors with active grants often hire students directly.</li>
+          <li>Read the stipend amount and how many years it's promised. Compare it with the cost of living in that city.</li>
+          <li>When in doubt, email the graduate coordinator and ask politely.</li>
+        </ol>
+      </article>
+      <article class="card article" id="sop-mistakes">
+        <h3>5 common SOP (Statement of Purpose) mistakes</h3>
+        <ol>
+          <li>Starting with a long childhood story instead of your research interest.</li>
+          <li>Listing achievements without saying what you learned or built.</li>
+          <li>Sending one SOP to every university. Each one should name the program and the professors whose work fits yours.</li>
+          <li>Vague goals like "I want to contribute to society". Say what problem you want to work on.</li>
+          <li>Copying templates or letting someone else write it. Committees can tell, and your SOP must be in your own words.</li>
+        </ol>
+      </article>
+      <article class="card article" id="timeline">
+        <h3>Fall intake timeline for the USA</h3>
+        <ul>
+          <li><strong>12 to 15 months before:</strong> shortlist programs and professors. Start preparing for IELTS (International English Language Testing System) or TOEFL (Test of English as a Foreign Language), and the GRE (Graduate Record Examinations) if your programs need it.</li>
+          <li><strong>10 to 12 months before:</strong> take your tests and ask your referees for LORs (Letters of Recommendation).</li>
+          <li><strong>9 to 10 months before:</strong> write your SOP and contact professors.</li>
+          <li><strong>8 to 10 months before:</strong> submit applications. Many PhD deadlines fall between December and January, but always check each program's own page.</li>
+          <li><strong>After applying:</strong> prepare for interviews and keep an eye on your email.</li>
+        </ul>
+      </article>
+      <article class="card article" id="words">
+        <h3>Funding words to know</h3>
+        <ul>
+          <li><strong>Stipend:</strong> a monthly salary paid to a funded graduate student.</li>
+          <li><strong>Tuition waiver:</strong> the university doesn't charge you tuition.</li>
+          <li><strong>RA (Research Assistantship):</strong> funding paid from a professor's research grant, in return for research work.</li>
+          <li><strong>TA (Teaching Assistantship):</strong> funding in return for helping teach courses.</li>
+          <li><strong>Fellowship:</strong> funding with no work duties attached, usually awarded on merit.</li>
+          <li><strong>Application fee waiver:</strong> some universities waive the application fee if you ask and qualify. Check each program's page.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Want help applying this to your own plan?</h2>
+    <p>Book a free 15-minute call and we'll go through your next steps.</p>
+    <a class="btn btn-gold" href="book.html">Book a free call</a>
+  </div>
+</section>
+""".replace("FBLINK", FACEBOOK))
+
+# ---------------- FAQ ----------------
+faqs = [
+    ("Can you guarantee admission, funding or a visa?",
+     "<p>No. No one can honestly guarantee admission, funding or a visa, and you should be careful of anyone who does. I promise careful, honest guidance and help you put forward your strongest application.</p>"),
+    ("Will you write my SOP or emails for me?",
+     "<p>No. Your SOP (Statement of Purpose), emails and applications stay your own work. I coach you, give detailed feedback and help you improve each draft. That's also what universities expect.</p>"),
+    ("Who writes my recommendation letters?",
+     "<p>Your referees. I help you plan what each LOR (Letter of Recommendation) should cover so you can brief your referees well. Every letter is written, finalised and signed by your referee.</p>"),
+    ("How does the free call work?",
+     "<p>It's a 15-minute online call on WhatsApp or a video call. We look at your profile and goals, and you leave with clear next steps. There's no pressure to buy anything. <a href=\"book.html\">Book it here</a>.</p>"),
+    ("How do I pay?",
+     "<p>By bKash or Nagad, after we agree the package and its scope in writing. I share the payment number with you directly on WhatsApp. Full mentoring is paid in three parts.</p>"),
+    ("Is it online or in person?",
+     "<p>Online, so students anywhere in Bangladesh can join.</p>"),
+    ("Which countries do you help with?",
+     "<p>My focus is funded master's and PhD (Doctor of Philosophy) programs in the USA. Much of the advice on SOPs, CVs and research also applies elsewhere, so ask in the free call if you're aiming at another country.</p>"),
+    ("Which subjects do you help with?",
+     "<p>My own background is computer science, machine learning and statistics, so I'm strongest with research-focused applicants in those and related fields. For other subjects I help with the application process itself, and I'll tell you honestly in the free call if your field is outside what I can help with.</p>"),
+    ("Do I need the GRE?",
+     "<p>It depends on the program. Many programs no longer require the GRE (Graduate Record Examinations), but some still do or recommend it. Always check each program's own admissions page.</p>"),
+    ("Do you share my documents with anyone?",
+     "<p>No. Your CV, SOP and other documents are used only to help you, and I share a student's story on this site only with their permission.</p>"),
+]
+faq_html = "\n".join(f"<details><summary>{q}</summary>{a}</details>" for q, a in faqs)
+page("faq.html", "Frequently asked questions",
+     "Answers to common questions about ReseArchPro mentoring: guarantees, SOP help, recommendation letters, payment and the free call.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Frequently asked questions</h1>
+    <p>Can't find your answer? <a href="contact.html" style="color:#f0b429">Ask me directly</a>.</p>
+  </div>
+</section>
+<section>
+  <div class="container" style="max-width:820px">
+{faq_html}
+  </div>
+</section>
+""")
+
+# ---------------- About ----------------
+page("about.html", "About",
+     "About Sarder Junaid Ahmed, the machine learning researcher from Dhaka who runs ReseArchPro.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>About me</h1>
+    <p>I'm Sarder Junaid Ahmed, and I run ReseArchPro.</p>
+  </div>
+</section>
+<section>
+  <div class="container grid grid-2">
+    <div>
+      <h2>Who I am</h2>
+      <p>I'm a machine learning researcher from Dhaka, working on causal machine learning and trustworthy AI (Artificial Intelligence): fairness, reliability and reproducible research.</p>
+      <p>I graduated in Computer Science and Engineering from RUET (Rajshahi University of Engineering &amp; Technology) and I'm a Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka.</p>
+      <p>I've been tutoring and mentoring students since 2019. I've helped students reach perfect GPAs (Grade Point Averages) in national exams and get into BUET (Bangladesh University of Engineering and Technology), RUET and CUET (Chittagong University of Engineering &amp; Technology), and I mentor junior researchers in research methods and scientific writing.</p>
+      <p>I started ReseArchPro to give students the honest, research-focused guidance I wish more people had when planning graduate study in the USA.</p>
+    </div>
+    <div class="card">
+      <h3>Research record</h3>
+      <ul class="list-check">
+        <li>1 journal article and 11 refereed conference papers, including IEEE (Institute of Electrical and Electronics Engineers) and Springer proceedings</li>
+        <li>1st Best Paper Award, SPECTRA 2026</li>
+        <li>Best Research Paper Award, APMEE 2025, IEB (Institution of Engineers, Bangladesh)</li>
+        <li>Oral and poster presentations at 5+ national and international conferences</li>
+        <li>Open-source research software, including ReproHub and StatsPro</li>
+        <li>IELTS (International English Language Testing System) Academic 7.0</li>
+      </ul>
+      <p style="margin-top:12px"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="container">
+    <h2>How I work</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>Honest</h3><p>I tell you where your profile stands, even when it's not what you hoped to hear. I never promise admission, funding or a visa.</p></div>
+      <div class="card"><h3>Your own work</h3><p>You stay the author of your SOP, emails and research. I guide, review and help you improve them.</p></div>
+      <div class="card"><h3>Clear scope</h3><p>Every package's scope and price is agreed in writing before we start, so there are no surprises.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Let's talk about your plan</h2>
+    <p>Book a free 15-minute call.</p>
+    <a class="btn btn-gold" href="book.html">Book a free call</a>
+  </div>
+</section>
+""")
+
+# ---------------- 404 ----------------
+page("404.html", "Page not found", "This page doesn't exist.",
+"""
+<section class="page-hero"><div class="container"><h1>Page not found</h1><p>That page doesn't exist. Try the <a href="index.html" style="color:#f0b429">home page</a>.</p></div></section>
+""")
+
+print("Built pages in", ROOT)
