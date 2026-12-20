@@ -177,7 +177,7 @@ f"""
   <div class="container hero-grid">
     <div>
       <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
-      <p class="bn">যুক্তরাষ্ট্রে ফান্ডেড মাস্টার্স ও পিএইচডির পথে আপনার পাশে</p>
+      <p class="bn">আমেরিকায় ফুলি ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
       <p class="lead">I help students in Bangladesh and around the world plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from your first shortlist to your final application.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
