@@ -307,12 +307,6 @@ f"""
       </div>
     </div>
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
-    <div class="field-strip">
-      <img src="assets/reader.svg" alt="Researcher reading papers" loading="lazy">
-      <img src="assets/lab.svg" alt="Laboratory illustration" loading="lazy">
-      <img src="assets/theorems.jpg" alt="Vector calculus theorems" loading="lazy">
-      <img src="assets/spacetime.jpg" alt="Curved spacetime grid" loading="lazy">
-    </div>
   </div>
 </section>
 <section>
@@ -409,13 +403,6 @@ f"""
     <ol class="steps steps-research steps-img">{rsteps_list()}</ol>
   </div>
 </section>
-<section class="soft">
-  <div class="container">
-    <h2>Research across fields</h2>
-    <p class="section-intro">My own work is in machine learning and statistics, and the same research process applies across science and engineering.</p>
-    <div class="field-grid">{fields_grid()}</div>
-  </div>
-</section>
 <section>
   <div class="container grid grid-2">
     <div>
@@ -497,13 +484,6 @@ f"""
       <p>Every stage, from topic to final chapter. Scope agreed in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service=thesis">Book your free call</a>
     </div>
-  </div>
-</section>
-<section>
-  <div class="container">
-    <h2>Theses across fields</h2>
-    <p class="section-intro">My own work is in machine learning and statistics, and the same thesis process applies across science and engineering.</p>
-    <div class="field-grid">{fields_grid()}</div>
   </div>
 </section>
 <section class="cta-band">
