@@ -265,7 +265,7 @@ f"""
 
 <section>
   <div class="container">
-    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding or a visa, and I never will. What I promise is careful, honest guidance. Your SOP, emails and applications always stay your own work: I coach and give feedback.</div>
+    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding or a visa, and I never will. What I promise is careful, honest guidance.</div>
   </div>
 </section>
 
@@ -300,24 +300,14 @@ f"""
   </div>
 </section>
 <section class="soft">
-  <div class="container grid grid-2">
-    <div>
-      <h2>How payment works</h2>
-      <ul class="list-check">
-        <li>We agree the package and its scope in writing first.</li>
-        <li>You pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
-        <li>Full mentoring is paid in three parts as we move through the intake.</li>
-        <li>Prices are package prices, not hourly rates.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>What I don't do</h2>
-      <ul class="list-check">
-        <li>I don't write your SOP or emails for you. You write them and I coach you.</li>
-        <li>I don't write or sign recommendation letters. Your referees do.</li>
-        <li>I don't promise admission, funding or a visa. No one honestly can.</li>
-      </ul>
-    </div>
+  <div class="container">
+    <h2>How payment works</h2>
+    <ul class="list-check">
+      <li>We agree the package and its scope in writing first.</li>
+      <li>You pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
+      <li>Full mentoring is paid in three parts as we move through the intake.</li>
+      <li>Prices are package prices, not hourly rates.</li>
+    </ul>
   </div>
 </section>
 <section class="cta-band">
@@ -501,8 +491,6 @@ page("resources.html", "Free resources",
 faqs = [
     ("Can you guarantee admission, funding or a visa?",
      "<p>No. No one can honestly guarantee admission, funding or a visa, and you should be careful of anyone who does. I promise careful, honest guidance and help you put forward your strongest application.</p>"),
-    ("Will you write my SOP or emails for me?",
-     "<p>No. Your SOP (Statement of Purpose), emails and applications stay your own work. I coach you, give detailed feedback and help you improve each draft. That's also what universities expect.</p>"),
     ("Who writes my recommendation letters?",
      "<p>Your referees. I help you plan what each LOR (Letter of Recommendation) should cover so you can brief your referees well. Every letter is written, finalised and signed by your referee.</p>"),
     ("How does the free call work?",
@@ -575,7 +563,7 @@ f"""
     <h2>How I work</h2>
     <div class="grid grid-3">
       <div class="card"><h3>Honest</h3><p>I tell you where your profile stands, even when it's not what you hoped to hear. I never promise admission, funding or a visa.</p></div>
-      <div class="card"><h3>Your own work</h3><p>You stay the author of your SOP, emails and research. I guide, review and help you improve them.</p></div>
+      <div class="card"><h3>Your own work</h3><p>You stay the author of your SOP and research. I guide, review and help you improve them.</p></div>
       <div class="card"><h3>Clear scope</h3><p>Every package's scope and price is agreed in writing before we start, so there are no surprises.</p></div>
     </div>
     <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
