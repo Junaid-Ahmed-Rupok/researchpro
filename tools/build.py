@@ -137,9 +137,11 @@ SERVICES = [
     ("outreach", "Professor outreach package", "4,000", "BDT", [
         "A shortlist of 15 professors whose research matches yours",
         "Feedback on the emails you write to them"], ""),
-    ("thesis-paper", "Thesis and research paper guidance", "Custom", "quote after the free call", [
-        "Topic, methods, writing and submission",
-        "Priced by scope, agreed in writing first"], ""),
+    ("thesis-paper", "Thesis and research paper guidance", "600", "USD, total", [
+        "From literature review to publishing your research paper",
+        "Topic, methods, writing and journal or conference submission",
+        "Your paper stays your own work",
+        "Acceptance by a journal or conference can't be guaranteed"], ""),
     ("full-mentoring", "Full mentoring for one intake", "25,000", "BDT, in three parts", [
         "Shortlisting universities and professors",
         "SOP, CV and LOR support for every application",
