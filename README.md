@@ -1,6 +1,6 @@
 # ReseArchPro website
 
-Website for ReseArchPro, a mentoring service for students in Bangladesh aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.
+Website for ReseArchPro, a mentoring service for students worldwide aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.
 
 Plain HTML (HyperText Markup Language) and CSS (Cascading Style Sheets), no build server needed. It runs for free on GitHub Pages.
 

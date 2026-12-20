@@ -80,7 +80,7 @@ def page(filename, title, description, body):
     <div class="footer-grid">
       <div>
         <h4>ReseArchPro</h4>
-        <p>Research and study-abroad mentoring for students in Bangladesh who are aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.</p>
+        <p>Research and study-abroad mentoring for students worldwide who are aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.</p>
         <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
       </div>
       <div>
@@ -171,14 +171,14 @@ booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" re
 
 # ---------------- Home ----------------
 page("index.html", "ReseArchPro | Mentoring for funded master's and PhD study in the USA",
-     "ReseArchPro helps students in Bangladesh plan funded master's and PhD applications in the USA: SOP and CV feedback, professor outreach coaching, LOR guidance and full mentoring.",
+     "ReseArchPro helps students worldwide plan funded master's and PhD applications in the USA: SOP and CV feedback, professor outreach coaching, LOR guidance and full mentoring.",
 f"""
 <section class="hero">
   <div class="container hero-grid">
     <div>
       <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
       <p class="bn">যুক্তরাষ্ট্রে ফান্ডেড মাস্টার্স ও পিএইচডির পথে আপনার পাশে</p>
-      <p class="lead">I help students in Bangladesh plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from your first shortlist to your final application.</p>
+      <p class="lead">I help students in Bangladesh and around the world plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from your first shortlist to your final application.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="services.html">See services and prices</a>
@@ -248,7 +248,7 @@ f"""
     <div>
       <h2>Is this for you?</h2>
       <ul class="list-check">
-        <li>You're a final-year student or graduate in Bangladesh.</li>
+        <li>You're a final-year student or graduate, in Bangladesh or anywhere else.</li>
         <li>You want a funded master's or PhD in the USA, but don't know where to start.</li>
         <li>You've emailed professors and heard nothing back.</li>
         <li>Your SOP feels generic and you're not sure how to fix it.</li>
@@ -304,7 +304,8 @@ f"""
     <h2>How payment works</h2>
     <ul class="list-check">
       <li>We agree the package and its scope in writing first.</li>
-      <li>You pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
+      <li>In Bangladesh, you pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
+      <li>Outside Bangladesh? Message me on WhatsApp and we'll arrange payment.</li>
       <li>Full mentoring is paid in three parts as we move through the intake.</li>
       <li>Prices are package prices, not hourly rates.</li>
     </ul>
@@ -498,7 +499,7 @@ faqs = [
     ("How do I pay?",
      "<p>By bKash or Nagad, after we agree the package and its scope in writing. I share the payment number with you directly on WhatsApp. Full mentoring is paid in three parts.</p>"),
     ("Is it online or in person?",
-     "<p>Online, so students anywhere in Bangladesh can join.</p>"),
+     "<p>Online, so students anywhere in the world can join.</p>"),
     ("Which countries do you help with?",
      "<p>My focus is funded master's and PhD (Doctor of Philosophy) programs in the USA. Much of the advice on SOPs, CVs and research also applies elsewhere, so ask in the free call if you're aiming at another country.</p>"),
     ("Which subjects do you help with?",
