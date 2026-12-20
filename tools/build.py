@@ -138,10 +138,9 @@ SERVICES = [
         "A shortlist of 15 professors whose research matches yours",
         "Feedback on the emails you write to them"], ""),
     ("thesis-paper", "Thesis and research paper guidance", "600", "USD, total", [
-        "From literature review to publishing your research paper",
+        "Guidance from literature review to publishing your research paper",
         "Topic, methods, writing and journal or conference submission",
-        "Your paper stays your own work",
-        "Acceptance by a journal or conference can't be guaranteed"], ""),
+        "Your paper stays your own work"], ""),
     ("full-mentoring", "Full mentoring for one intake", "25,000", "BDT, in three parts", [
         "Shortlisting universities and professors",
         "SOP, CV and LOR support for every application",
