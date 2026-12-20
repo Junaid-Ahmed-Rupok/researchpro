@@ -268,7 +268,7 @@ details > *:last-child { padding-bottom: 14px; }
 .bn-sub { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: #e6ecf9; font-size: 1.02rem; margin: 0 0 18px; }
 
 /* Illustrations */
-.hero, .page-hero {
+.hero {
   background: linear-gradient(160deg, rgba(19,36,77,0.92) 0%, rgba(31,69,128,0.88) 100%), url("equations.jpg") center / cover no-repeat, var(--navy);
 }
 .hero-card .hero-art { width: 100%; max-width: 360px; height: auto; border-radius: 10px; margin: 0 auto 14px; }

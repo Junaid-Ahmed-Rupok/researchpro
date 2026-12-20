@@ -244,3 +244,85 @@ for _n in ("theorems", "spherical", "spacetime", "spacecraft"):
     _p = os.path.join(A, _n + ".png")
     _im = Image.open(_p).convert("RGB"); _im.thumbnail((640, 640)); _im.save(os.path.join(A, _n + ".jpg"), quality=84)
     os.remove(_p)
+
+# ---------------- Step thumbnails (one unique picture per step) ----------------
+def small(fig, name, face="#ffffff"):
+    fig.savefig(os.path.join(A, name), facecolor=face, dpi=90)
+    plt.close(fig)
+
+rng2 = np.random.default_rng(11)
+# scatter with regression (experiments and data)
+fig, ax = plt.subplots(figsize=(4, 3)); fig.patch.set_facecolor("#ffffff")
+xx = rng2.uniform(0, 10, 60); yy = 1.2 * xx + rng2.normal(0, 2, 60)
+ax.scatter(xx, yy, s=26, color=NAVY2, alpha=0.8); ax.plot([0, 10], [0.2, 12.2], color=GOLD, lw=3)
+ax.set_xticks([]); ax.set_yticks([]); [sp.set_color("#cfd6e4") for sp in ax.spines.values()]
+small(fig, "step-scatter.png")
+# bars with error bars (results analysis)
+fig, ax = plt.subplots(figsize=(4, 3))
+ax.bar(range(4), [3.2, 4.5, 5.8, 7.1], yerr=[0.4, 0.5, 0.3, 0.6], color=[NAVY2, "#3b78b8", "#7fb6c9", GOLD], capsize=6)
+ax.set_xticks([]); ax.set_yticks([]); [sp.set_color("#cfd6e4") for sp in ax.spines.values()]
+small(fig, "step-bars.png")
+# venn with gap (research gap)
+fig, ax = plt.subplots(figsize=(4, 3)); ax.set_aspect("equal"); ax.axis("off")
+for (cx, cy), c in zip([(-0.6, 0.35), (0.6, 0.35), (0, -0.6)], [NAVY2, "#3b78b8", "#7fb6c9"]):
+    ax.add_patch(plt.Circle((cx, cy), 0.95, color=c, alpha=0.35))
+ax.add_patch(plt.Circle((0, 0.03), 0.28, color=GOLD))
+ax.text(0, 0.0, "?", ha="center", va="center", fontsize=22, fontweight="bold", color=NAVY)
+ax.set_xlim(-1.7, 1.7); ax.set_ylim(-1.65, 1.4)
+small(fig, "step-venn.png")
+# confusion-matrix heatmap (experiments, research)
+fig, ax = plt.subplots(figsize=(4, 3))
+cm = np.array([[48, 3, 2], [4, 41, 6], [1, 5, 44]])
+ax.imshow(cm, cmap=cmap)
+for i in range(3):
+    for j in range(3):
+        ax.text(j, i, cm[i, j], ha="center", va="center", color="white" if cm[i, j] < 30 else NAVY, fontsize=14, fontweight="bold")
+ax.set_xticks([]); ax.set_yticks([])
+small(fig, "step-heatmap.png")
+# ROC curves (results analysis, research)
+fig, ax = plt.subplots(figsize=(4, 3))
+f = np.linspace(0, 1, 100)
+ax.plot(f, f ** 0.25, color=NAVY2, lw=3); ax.plot(f, f ** 0.5, color=GOLD, lw=3); ax.plot([0, 1], [0, 1], "--", color="#9aa6bd")
+ax.fill_between(f, f ** 0.25, alpha=0.12, color=NAVY2)
+ax.set_xticks([]); ax.set_yticks([]); [sp.set_color("#cfd6e4") for sp in ax.spines.values()]
+small(fig, "step-roc.png")
+
+def svgfile(name, body, bg="#ffffff"):
+    open(os.path.join(A, name), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="{bg}"/>{body}</svg>')
+
+svgfile("step-books.svg", f'''
+<rect x="70" y="200" width="200" height="34" rx="4" fill="{NAVY2}"/><rect x="84" y="166" width="180" height="34" rx="4" fill="{GOLD}"/>
+<rect x="64" y="132" width="196" height="34" rx="4" fill="#3b78b8"/><rect x="90" y="98" width="170" height="34" rx="4" fill="#e85d75"/>
+<path d="M90 115h150M90 183h150M84 149h150" stroke="#ffffff" stroke-opacity=".5" stroke-width="4"/>
+<g transform="rotate(10 300 150)"><rect x="260" y="70" width="90" height="120" rx="4" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<path d="M274 96h62M274 112h62M274 128h62M274 144h40" stroke="#9aa6bd" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="40" y="234" width="320" height="10" rx="4" fill="{NAVY}"/>''', "#eef3fb")
+svgfile("step-thesis.svg", f'''
+<rect x="125" y="40" width="160" height="220" rx="8" fill="{NAVY}"/><rect x="125" y="40" width="22" height="220" rx="6" fill="#0c1834"/>
+<rect x="165" y="80" width="100" height="6" fill="{GOLD}"/><text x="215" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">THESIS</text>
+<rect x="165" y="138" width="100" height="6" fill="{GOLD}"/><circle cx="215" cy="200" r="22" fill="none" stroke="{GOLD}" stroke-width="5"/><path d="M205 200l7 7 13-14" fill="none" stroke="{GOLD}" stroke-width="5"/>''', "#fff6df")
+svgfile("step-idea.svg", f'''
+<circle cx="200" cy="130" r="70" fill="{GOLD}"/><rect x="172" y="196" width="56" height="16" rx="4" fill="{NAVY2}"/><rect x="178" y="216" width="44" height="14" rx="4" fill="{NAVY2}"/>
+<path d="M200 186v-46l-18-18M200 140l18-18" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g stroke="{GOLD}" stroke-width="7" stroke-linecap="round"><path d="M200 32v-16M112 60l-12-12M288 60l12-12M90 130h-18M310 130h18"/></g>''', "#13244d")
+svgfile("step-flow.svg", f'''
+<g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+<rect x="40" y="40" width="110" height="56" rx="10" fill="{NAVY2}"/><text x="95" y="74" fill="#fff">Data</text>
+<rect x="250" y="40" width="110" height="56" rx="10" fill="#3b78b8"/><text x="305" y="74" fill="#fff">Model</text>
+<path d="M200 140l60 40-60 40-60-40z" fill="{GOLD}"/><text x="200" y="186" fill="{NAVY}">Test</text>
+<rect x="145" y="246" width="110" height="44" rx="10" fill="{NAVY}"/><text x="200" y="274" fill="#fff">Result</text></g>
+<g stroke="{NAVY}" stroke-width="4" fill="none" marker-end="url(#a)"><path d="M150 68h96"/><path d="M305 96v50l-50 20"/><path d="M200 220v22"/></g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="{NAVY}"/></marker></defs>''', "#ffffff")
+svgfile("step-paper.svg", f'''
+<rect x="110" y="20" width="180" height="260" rx="6" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<rect x="135" y="40" width="130" height="10" rx="3" fill="{NAVY}"/><rect x="160" y="58" width="80" height="6" rx="3" fill="#9aa6bd"/>
+<g fill="#c3cbdb">{''.join(f'<rect x="128" y="{80+i*14}" width="66" height="6" rx="3"/><rect x="206" y="{80+i*14}" width="66" height="6" rx="3"/>' for i in range(5))}</g>
+<rect x="206" y="152" width="66" height="50" rx="4" fill="{GOLD}" opacity=".8"/>
+<g fill="#c3cbdb">{''.join(f'<rect x="128" y="{152+i*14}" width="66" height="6" rx="3"/>' for i in range(8))}{''.join(f'<rect x="206" y="{212+i*14}" width="66" height="6" rx="3"/>' for i in range(4))}</g>''', "#eef3fb")
+svgfile("step-review.svg", f'''
+<path d="M40 50h200a14 14 0 0 1 14 14v70a14 14 0 0 1-14 14H110l-30 26v-26H54a14 14 0 0 1-14-14V64a14 14 0 0 1 14-14z" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<path d="M66 84h150M66 112h110" stroke="#9aa6bd" stroke-width="7" stroke-linecap="round"/>
+<path d="M160 160h200a14 14 0 0 1 14 14v60a14 14 0 0 1-14 14h-26v26l-30-26H174a14 14 0 0 1-14-14v-60a14 14 0 0 1 14-14z" fill="{NAVY2}"/>
+<circle cx="200" cy="204" r="18" fill="{GOLD}"/><path d="M191 204l7 7 12-13" stroke="{NAVY}" stroke-width="4" fill="none"/>
+<path d="M232 196h110M232 216h80" stroke="#ffffff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>''', "#fff6df")
+print("step thumbnails written")

@@ -142,29 +142,35 @@ FIELDS = [
     ("reader.svg", "Literature review", "Reading, comparing and finding the gap"),
 ]
 
-STEP_IMAGES = {
+THESIS_IMAGES = {
     "Topic": ("spherical.jpg", "Spherical coordinates and Faraday's law"),
-    "Research gap": ("reader.svg", "Researcher reading papers"),
-    "Literature review": ("reader.svg", "Researcher reading papers"),
     "Proposal": ("spacetime.jpg", "Curved spacetime grid"),
+    "Literature review": ("step-books.svg", "Stack of books and a paper"),
     "Methodology": ("theorems.jpg", "Stokes', divergence and Green's theorems"),
-    "Experiments and data": ("lab.svg", "Laboratory illustration"),
-    "Results analysis": ("landscape.png", "3D optimisation landscape"),
-    "Paper writing": ("network.svg", "Neural network illustration"),
-    "Writing the chapters": ("network.svg", "Neural network illustration"),
-    "Reviewer responses": ("spacecraft.jpg", "Spacecraft path past the Sun"),
+    "Experiments and data": ("step-scatter.png", "Scatter plot with a fitted line"),
+    "Results analysis": ("step-bars.png", "Bar chart with error bars"),
+    "Writing the chapters": ("step-thesis.svg", "Bound thesis"),
+}
+RESEARCH_IMAGES = {
+    "Topic": ("step-idea.svg", "Light bulb"),
+    "Research gap": ("step-venn.png", "Overlapping research areas with a gap"),
+    "Methodology": ("step-flow.svg", "Method flowchart"),
+    "Experiments and data": ("step-heatmap.png", "Confusion matrix"),
+    "Results analysis": ("step-roc.png", "ROC (receiver operating characteristic) curves"),
+    "Paper writing": ("step-paper.svg", "Two-column research paper"),
+    "Reviewer responses": ("step-review.svg", "Reviewer comment and reply"),
 }
 
-def step_items(steps):
+def step_items(steps, images):
     out = []
     for t, bn, d in steps:
-        img = STEP_IMAGES.get(t)
+        img = images.get(t)
         img_html = f'<img class="step-img" src="assets/{img[0]}" alt="{img[1]}" loading="lazy">' if img else ""
         out.append(f'<li>{img_html}<h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>')
     return "".join(out)
 
 def rsteps_list():
-    return step_items(RSTEPS)
+    return step_items(RSTEPS, RESEARCH_IMAGES)
 
 def fields_grid():
     return "".join(f'''<figure class="field-card"><img src="assets/{img}" alt="{t} illustration" loading="lazy"><figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>''' for img, t, d in FIELDS)
@@ -224,13 +230,14 @@ PACKAGES = [
         "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) help", "20 highly tailored emails to American professors", "Full mentoring for one intake", "Free 15-minute first call"]),
 ]
 
-def package_cards():
+def package_cards(images=True):
     out = []
     for pid, name, bn, price, unit, img, link, pts in PACKAGES:
         unit_html = f" <small>{unit}</small>" if unit else ""
         li = "".join(f"<li>{x}</li>" for x in pts)
+        img_html = f'<img src="assets/{img}" alt="" loading="lazy">' if images else ""
         out.append(f"""<article class="card package-card">
-  <img src="assets/{img}" alt="" loading="lazy">
+  {img_html}
   <div class="package-body">
     <p class="bn-inline">{bn}</p>
     <h3>{name}</h3>
@@ -399,7 +406,6 @@ f"""
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
     <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
-    <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250">
     <ol class="steps steps-research steps-img">{rsteps_list()}</ol>
   </div>
 </section>
@@ -463,7 +469,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven stages of your thesis</h2>
-    <ol class="steps steps-research steps-img">{step_items(TSTEPS)}</ol>
+    <ol class="steps steps-research steps-img">{step_items(TSTEPS, THESIS_IMAGES)}</ol>
   </div>
 </section>
 <section class="soft">
@@ -552,7 +558,7 @@ f"""
 <section>
   <div class="container">
     <div class="package-grid">
-{package_cards()}
+{package_cards(images=False)}
     </div>
   </div>
 </section>
