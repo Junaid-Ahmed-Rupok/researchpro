@@ -278,3 +278,33 @@ details > *:last-child { padding-bottom: 14px; }
 .roadmap { width: 100%; height: auto; margin: 8px 0 24px; }
 @media (min-width: 701px) { .roadmap + .steps { display: none; } }
 @media (max-width: 700px) { .roadmap { display: none; } }
+
+/* Research section */
+.research-band { background: linear-gradient(180deg, #fff8e6 0%, #ffffff 100%); }
+.research-head { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: center; }
+.research-price .price { font-size: 2rem; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.research-price .price small { font-size: 0.95rem; color: var(--muted); }
+.research-path { width: 100%; height: auto; margin: 24px 0 8px; }
+.field-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.field-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #0b1226; }
+.bn-dark, .bn-inline { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; }
+.bn-dark { color: #8a5d00; font-weight: 600; font-size: 1.1rem; margin: 0 0 6px; }
+.bn-inline { color: var(--gold-dark) !important; font-weight: 600; margin-bottom: 4px !important; }
+.steps-research { grid-template-columns: repeat(4, 1fr); }
+.field-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.field-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.field-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0b1226; }
+.field-card figcaption { padding: 12px 14px 16px; }
+.field-card strong { display: block; color: var(--navy); }
+.field-card span { color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 880px) {
+  .research-head { grid-template-columns: 1fr; }
+  .field-grid, .steps-research { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .field-grid, .steps-research { grid-template-columns: 1fr; }
+  .research-path { display: none; }
+}
+@media (min-width: 561px) { .research-path + .steps-research { margin-top: 8px; } }
+@media (min-width: 881px) and (max-width: 1180px) { .main-nav a { padding: 8px 8px; font-size: 0.9rem; } .brand { font-size: 1.15rem; } }

@@ -21,6 +21,7 @@ def wa(text):
 
 NAV = [
     ("index.html", "Home"),
+    ("research.html", "Research papers"),
     ("services.html", "Services &amp; prices"),
     ("resources.html", "Free resources"),
     ("faq.html", "FAQ"),
@@ -86,6 +87,7 @@ def page(filename, title, description, body):
       <div>
         <h4>Pages</h4>
         <ul>
+          <li><a href="research.html">Research paper guidance</a></li>
           <li><a href="services.html">Services &amp; prices</a></li>
           <li><a href="book.html">Book a free call</a></li>
           <li><a href="resources.html">Free resources</a></li>
@@ -113,6 +115,32 @@ def page(filename, title, description, body):
 """
     with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
         f.write(html)
+
+RSTEPS = [
+    ("Topic", "টপিক বাছাই", "Choose a topic that fits your interests, your background and the time you have."),
+    ("Research gap", "রিসার্চ গ্যাপ", "Read the key papers in your area together and pin down a gap worth filling."),
+    ("Methodology", "মেথডলজি", "Design a method that answers your research question, before any time goes into experiments."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "Plan the experiments, find the right dataset and run them. If something fails, we find out why and fix it."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse the results properly, with the right statistics and clear figures."),
+    ("Paper writing", "পেপার লেখা", "Write a clear paper, section by section, in your own voice."),
+    ("Reviewer responses", "রিভিউয়ারের জবাব", "Choose the right journal or conference, submit, and answer reviewers' comments point by point."),
+]
+FIELDS = [
+    ("theorems.jpg", "Mathematics", "Proofs, theorems and applied maths"),
+    ("spherical.jpg", "Physics", "Fields, electromagnetism and modelling"),
+    ("spacetime.jpg", "Theoretical physics", "Gravity, relativity and simulation"),
+    ("spacecraft.jpg", "Astronomy and space", "Orbits, data and space science"),
+    ("landscape.png", "Optimisation and machine learning", "Models, training and evaluation"),
+    ("network.svg", "Artificial intelligence", "Deep learning, fairness and reliable AI (Artificial Intelligence)"),
+    ("lab.svg", "Lab sciences", "Experimental design and data analysis"),
+    ("reader.svg", "Literature review", "Reading, comparing and finding the gap"),
+]
+
+def rsteps_list():
+    return "".join(f'<li><h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>' for t, bn, d in RSTEPS)
+
+def fields_grid():
+    return "".join(f'''<figure class="field-card"><img src="assets/{img}" alt="{t} illustration" loading="lazy"><figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>''' for img, t, d in FIELDS)
 
 # ---------------- Prices (launch prices, edit freely) ----------------
 SERVICES = [
@@ -202,6 +230,31 @@ f"""
   </div>
 </section>
 
+
+<section class="research-band">
+  <div class="container">
+    <div class="research-head">
+      <div>
+        <p class="bn-dark">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা? একা লড়ার দরকার নেই।</p>
+        <h2>From literature review to a published research paper</h2>
+        <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. I work with you through every one of them, for your thesis or research paper.</p>
+      </div>
+      <div class="research-price card">
+        <span class="badge">Research paper guidance</span>
+        <div class="price">600 <small>USD, total</small></div>
+        <p>Every step, from literature review to publishing your paper.</p>
+        <a class="btn btn-gold" href="research.html">See how it works</a>
+      </div>
+    </div>
+    <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
+    <div class="field-strip">
+      <img src="assets/reader.svg" alt="Researcher reading papers" loading="lazy">
+      <img src="assets/lab.svg" alt="Laboratory illustration" loading="lazy">
+      <img src="assets/theorems.jpg" alt="Vector calculus theorems" loading="lazy">
+      <img src="assets/spacetime.jpg" alt="Curved spacetime grid" loading="lazy">
+    </div>
+  </div>
+</section>
 <section>
   <div class="container why-grid">
     <div>
@@ -283,6 +336,68 @@ f"""
       <a class="btn btn-gold" href="book.html">Book a free call</a>
       <a class="btn btn-wa" href="{wa('Hi Junaid, I would like to book a free 15-minute call with ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} Message on WhatsApp</a>
     </div>
+  </div>
+</section>
+""")
+
+
+# ---------------- Research ----------------
+page("research.html", "Research paper guidance",
+     "ReseArchPro research paper guidance: from topic and literature review to methodology, experiments, writing and answering reviewers. 600 USD in total.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
+    <h1>Research paper guidance, from literature review to publication</h1>
+    <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn-gold" href="book.html?service=thesis-paper">Book a free call</a>
+      <a class="btn btn-outline" href="{wa('Hi Junaid, I would like research paper guidance from ReseArchPro.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2>Seven steps, with you at every one</h2>
+    <p class="section-intro">ResearchPro stays with your thesis or research paper from the first idea to the reviewers' last comment.</p>
+    <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250">
+    <ol class="steps steps-research">{rsteps_list()}</ol>
+  </div>
+</section>
+<section class="soft">
+  <div class="container">
+    <h2>Research across fields</h2>
+    <p class="section-intro">My own work is in machine learning and statistics, and the same research process applies across science and engineering.</p>
+    <div class="field-grid">{fields_grid()}</div>
+  </div>
+</section>
+<section>
+  <div class="container grid grid-2">
+    <div>
+      <h2>What's included</h2>
+      <ul class="list-check">
+        <li>Topic selection and a focused literature review</li>
+        <li>Finding a clear research gap and question</li>
+        <li>Methodology and experimental design</li>
+        <li>Choosing datasets and running experiments</li>
+        <li>Results analysis, statistics and figures</li>
+        <li>Paper writing, section by section</li>
+        <li>Choosing a journal or conference, submission and responses to reviewers</li>
+      </ul>
+    </div>
+    <div class="card price-card featured">
+      <span class="badge">Thesis and research paper guidance</span>
+      <div class="price">600 <small>USD, total</small></div>
+      <p>From literature review to publishing your research paper. Scope agreed in writing before we start.</p>
+      <a class="btn btn-navy" href="book.html?service=thesis-paper">Book your free call</a>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Just send a message</h2>
+    <p class="bn-light">শুধু একটা নক দিন, বাকিটা আমরা একসাথে সামলাবো।</p>
+    <a class="btn btn-wa" href="{wa('Hi Junaid, I would like research paper guidance from ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} Message on WhatsApp</a>
   </div>
 </section>
 """)
