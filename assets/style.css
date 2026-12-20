@@ -358,3 +358,31 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 .guides { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .guides .section-intro { margin-bottom: 0; }
 @media (max-width: 880px) { .navy-band .why-art { max-width: 240px; } }
+
+/* Resources page */
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.guide { padding: 0; overflow: hidden; scroll-margin-top: 80px; }
+.guide > img { width: 100%; height: 150px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.guide-body { padding: 20px 24px 24px; }
+.guide-body h2 { font-size: 1.45rem; margin: 6px 0 8px; }
+.guide-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.guide-wide > img { height: 100%; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--line); }
+.tidy { padding-left: 22px; margin: 0; color: var(--muted); }
+.tidy li { margin: 8px 0; }
+.tidy strong { color: var(--navy); }
+.mistakes li::marker { color: #e85d75; font-weight: 800; }
+.timeline { list-style: none; padding: 0; margin: 8px 0 0; border-left: 3px solid var(--gold); }
+.timeline li { position: relative; padding: 0 0 16px 22px; }
+.timeline li::before { content: ""; position: absolute; left: -10px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--navy2, #1f4580); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold); }
+.timeline .when { font-weight: 800; color: var(--navy); }
+.timeline p { margin: 2px 0 0; color: var(--muted); }
+.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
+.glossary .term { background: var(--bg-soft); border-radius: 10px; padding: 12px 14px; }
+.glossary dt { font-weight: 800; color: var(--navy); }
+.glossary dd { margin: 4px 0 0; color: var(--muted); }
+@media (max-width: 880px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-wide { grid-template-columns: 1fr; }
+  .guide-wide > img { height: 150px; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .glossary { grid-template-columns: 1fr; }
+}

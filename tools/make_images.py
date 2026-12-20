@@ -348,3 +348,31 @@ svgfile("pkg-usa.svg", f'''
 <g transform="translate(318 84) rotate(25)"><path d="M-26 0h44l14-6v12l-14-6M-4 0l-14-20h10l20 20M-4 0l-14 20h10l20-20M-26 0l-8-10h6l10 10" fill="#ffffff" stroke="{NAVY}" stroke-width="2.5" stroke-linejoin="round"/></g>
 <g transform="translate(120 70)"><path d="M0 0l46-20 46 20-46 20z" fill="{NAVY}"/><path d="M18 8v18c0 8 56 8 56 0V8l-28 12z" fill="{NAVY}"/><path d="M86 3v26" stroke="{GOLD}" stroke-width="4"/><circle cx="86" cy="31" r="5" fill="{GOLD}"/></g>''', "#e9f1fb")
 print("replacement images written")
+
+# ---------------- Free guide banners (resources page) ----------------
+def banner(name, body, bg):
+    open(os.path.join(A, name), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200"><rect width="480" height="200" fill="{bg}"/>{body}</svg>')
+
+banner("guide-funded.svg", f'''
+<g transform="translate(150 40)"><path d="M0 40l90-40 90 40-90 40z" fill="{NAVY}"/><path d="M36 56v40c0 16 108 16 108 0V56l-54 24z" fill="{NAVY}"/><path d="M170 44v52" stroke="{GOLD}" stroke-width="6"/><circle cx="170" cy="100" r="9" fill="{GOLD}"/></g>
+<g font-family="Segoe UI, Arial, sans-serif" font-weight="800" fill="{NAVY2}"><circle cx="70" cy="70" r="34" fill="{GOLD}"/><text x="70" y="82" text-anchor="middle" font-size="34" fill="{NAVY}">$</text>
+<circle cx="410" cy="120" r="30" fill="{GOLD}" opacity=".85"/><text x="410" y="131" text-anchor="middle" font-size="30" fill="{NAVY}">$</text>
+<circle cx="95" cy="150" r="20" fill="{GOLD}" opacity=".7"/><text x="95" y="158" text-anchor="middle" font-size="20" fill="{NAVY}">$</text></g>''', "#e9f1fb")
+banner("guide-sop.svg", f'''
+<rect x="170" y="22" width="140" height="160" rx="8" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<rect x="190" y="42" width="100" height="10" rx="3" fill="{NAVY}"/>
+<g stroke="#c3cbdb" stroke-width="6" stroke-linecap="round">{''.join(f'<path d="M190 {72+i*20}h100"/>' for i in range(5))}</g>
+<g stroke="#e85d75" stroke-width="7" stroke-linecap="round"><path d="M300 70l24 24M324 70l-24 24"/><path d="M300 120l24 24M324 120l-24 24"/></g>
+<circle cx="110" cy="100" r="40" fill="{GOLD}"/><text x="110" y="116" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="{NAVY}">5</text>''', "#fff6df")
+banner("guide-timeline.svg", f'''
+<line x1="40" y1="110" x2="440" y2="110" stroke="{NAVY}" stroke-width="6" stroke-linecap="round"/>
+{''.join(f'<circle cx="{60+i*90}" cy="110" r="18" fill="{c}" stroke="#ffffff" stroke-width="4"/>' for i, c in enumerate([NAVY2, "#3b78b8", GOLD, NAVY2, "#3b78b8"]))}
+<g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="{NAVY}" text-anchor="middle">
+<text x="60" y="160">15 mo</text><text x="150" y="160">12 mo</text><text x="240" y="160">10 mo</text><text x="330" y="160">8 mo</text><text x="420" y="160">Apply</text></g>
+<rect x="190" y="24" width="100" height="56" rx="8" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/><rect x="190" y="24" width="100" height="16" rx="6" fill="#e85d75"/>
+<text x="240" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="{NAVY}">Fall</text>''', "#eef3fb")
+banner("guide-words.svg", f'''
+<path d="M120 40h110c10 0 10 8 10 8v120s0-8-10-8H120z" fill="{NAVY2}"/><path d="M360 40H250c-10 0-10 8-10 8v120s0-8 10-8h110z" fill="#3b78b8"/>
+<g stroke="#ffffff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"><path d="M140 70h76M140 92h60M140 114h70M264 70h76M264 92h60M264 114h70"/></g>
+<g font-family="Georgia, serif" font-size="26" font-weight="700" fill="{GOLD}"><text x="60" y="80">A</text><text x="400" y="80">Z</text><text x="70" y="150">RA</text><text x="392" y="150">TA</text></g>''', "#fff6df")
+print("guide banners written")

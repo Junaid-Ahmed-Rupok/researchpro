@@ -99,7 +99,6 @@ def page(filename, title, description, body):
           <li><a href="research.html">Research Paper package</a></li>
           <li><a href="higher-studies.html">Higher Studies to the USA package</a></li>
           <li><a href="services.html">All prices</a></li>
-          <li><a href="contact.html">Contact</a></li>
           <li><a href="book.html">Book a free call</a></li>
           <li><a href="resources.html">Free resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -109,6 +108,7 @@ def page(filename, title, description, body):
       <div>
         <h4>Contact</h4>
         <ul>
+          <li><a href="contact.html">Contact page</a></li>
           <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp: {WHATSAPP_SHOWN}</a></li>
           <li><a href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a></li>
           <li><a href="{FACEBOOK}" target="_blank" rel="noopener">ResearchPro on Facebook</a></li>
@@ -706,65 +706,86 @@ f"""
 """)
 
 # ---------------- Resources ----------------
+GLOSSARY = [
+    ("Stipend", "A monthly salary paid to a funded graduate student."),
+    ("Tuition waiver", "The university doesn't charge you tuition."),
+    ("RA (Research Assistantship)", "Funding from a professor's research grant, in return for research work."),
+    ("TA (Teaching Assistantship)", "Funding in return for helping teach courses."),
+    ("Fellowship", "Funding with no work duties attached, usually awarded on merit."),
+    ("Application fee waiver", "Some universities waive the fee if you ask and qualify."),
+]
+TIMELINE = [
+    ("12 to 15 months before", "Shortlist programs and professors. Start preparing for IELTS (International English Language Testing System) or TOEFL (Test of English as a Foreign Language), and the GRE (Graduate Record Examinations) if needed."),
+    ("10 to 12 months before", "Take your tests and ask your referees for LORs (Letters of Recommendation)."),
+    ("9 to 10 months before", "Write your SOP and contact professors."),
+    ("8 to 10 months before", "Submit applications. Many PhD deadlines fall in December and January, so check each program's page."),
+    ("After applying", "Prepare for interviews and keep an eye on your email."),
+]
+gloss_html = "".join(f'<div class="term"><dt>{t}</dt><dd>{d}</dd></div>' for t, d in GLOSSARY)
+time_html = "".join(f'<li><span class="when">{w}</span><p>{d}</p></li>' for w, d in TIMELINE)
 page("resources.html", "Free resources",
-     "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, and a Fall intake timeline.",
-"""
+     "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, a Fall intake timeline and funding words to know.",
+f"""
 <section class="page-hero">
   <div class="container">
     <h1>Free resources</h1>
-    <p>Short guides to help you plan. Follow <a href="FBLINK" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
+    <p>Four short guides to help you plan. Follow <a href="{FACEBOOK}" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
   </div>
 </section>
 <section>
   <div class="container">
     <nav class="toc" aria-label="Guides">
-      <a href="#funded-phd">Spot a funded PhD</a>
-      <a href="#sop-mistakes">5 SOP mistakes</a>
-      <a href="#timeline">Fall intake timeline</a>
-      <a href="#words">Funding words to know</a>
+      <a href="#funded-phd">1. Spot a funded PhD</a>
+      <a href="#sop-mistakes">2. Five SOP mistakes</a>
+      <a href="#timeline">3. Fall intake timeline</a>
+      <a href="#words">4. Funding words</a>
     </nav>
-    <div class="grid">
-      <article class="card article" id="funded-phd">
-        <h3>How to spot a funded PhD position in the USA</h3>
-        <p>Many students think a PhD (Doctor of Philosophy) in the USA is too expensive. In fact, most good PhD programs in the USA pay their students. Here's how to check:</p>
-        <ol>
-          <li>Read the department's "Funding" or "Financial support" page. Look for "guaranteed funding", "tuition waiver" and "stipend".</li>
-          <li>Look for RA (Research Assistant) and TA (Teaching Assistant) positions. These usually cover tuition and pay a monthly stipend.</li>
-          <li>Check professors' lab pages for "Prospective students" or "Open positions". Professors with active grants often hire students directly.</li>
-          <li>Read the stipend amount and how many years it's promised. Compare it with the cost of living in that city.</li>
-          <li>When in doubt, email the graduate coordinator and ask politely.</li>
-        </ol>
+    <div class="guide-grid">
+      <article class="card guide" id="funded-phd">
+        <img src="assets/guide-funded.svg" alt="Graduation cap with coins" loading="lazy">
+        <div class="guide-body">
+          <span class="badge">Guide 1</span>
+          <h2>How to spot a funded PhD in the USA</h2>
+          <p>Most good PhD (Doctor of Philosophy) programs in the USA pay their students. Check these five things:</p>
+          <ol class="tidy">
+            <li><strong>Funding page:</strong> look for "guaranteed funding", "tuition waiver" and "stipend".</li>
+            <li><strong>RA and TA posts:</strong> they usually cover tuition and pay a monthly stipend.</li>
+            <li><strong>Lab pages:</strong> look for "Prospective students" or "Open positions".</li>
+            <li><strong>Stipend:</strong> check the amount and years, against the city's living costs.</li>
+            <li><strong>Still unsure?</strong> Email the graduate coordinator politely.</li>
+          </ol>
+        </div>
       </article>
-      <article class="card article" id="sop-mistakes">
-        <h3>5 common SOP (Statement of Purpose) mistakes</h3>
-        <ol>
-          <li>Starting with a long childhood story instead of your research interest.</li>
-          <li>Listing achievements without saying what you learned or built.</li>
-          <li>Sending one SOP to every university. Each one should name the program and the professors whose work fits yours.</li>
-          <li>Vague goals like "I want to contribute to society". Say what problem you want to work on.</li>
-          <li>Copying templates or letting someone else write it. Committees can tell, and your SOP must be in your own words.</li>
-        </ol>
+      <article class="card guide" id="sop-mistakes">
+        <img src="assets/guide-sop.svg" alt="Document with two mistakes marked" loading="lazy">
+        <div class="guide-body">
+          <span class="badge">Guide 2</span>
+          <h2>Five common SOP mistakes</h2>
+          <p>Your SOP (Statement of Purpose) is often the first thing a committee reads. Avoid these:</p>
+          <ol class="tidy mistakes">
+            <li><strong>Long childhood story</strong> instead of your research interest.</li>
+            <li><strong>Listing achievements</strong> without what you learned or built.</li>
+            <li><strong>One SOP for every university.</strong> Name each program and its professors.</li>
+            <li><strong>Vague goals</strong> like "contribute to society". Name the problem.</li>
+            <li><strong>Copied templates.</strong> Committees can tell. Use your own words.</li>
+          </ol>
+        </div>
       </article>
-      <article class="card article" id="timeline">
-        <h3>Fall intake timeline for the USA</h3>
-        <ul>
-          <li><strong>12 to 15 months before:</strong> shortlist programs and professors. Start preparing for IELTS (International English Language Testing System) or TOEFL (Test of English as a Foreign Language), and the GRE (Graduate Record Examinations) if your programs need it.</li>
-          <li><strong>10 to 12 months before:</strong> take your tests and ask your referees for LORs (Letters of Recommendation).</li>
-          <li><strong>9 to 10 months before:</strong> write your SOP and contact professors.</li>
-          <li><strong>8 to 10 months before:</strong> submit applications. Many PhD deadlines fall between December and January, but always check each program's own page.</li>
-          <li><strong>After applying:</strong> prepare for interviews and keep an eye on your email.</li>
-        </ul>
+      <article class="card guide guide-wide" id="timeline">
+        <img src="assets/guide-timeline.svg" alt="Timeline toward a Fall intake" loading="lazy">
+        <div class="guide-body">
+          <span class="badge">Guide 3</span>
+          <h2>Fall intake timeline for the USA</h2>
+          <ol class="timeline">{time_html}</ol>
+        </div>
       </article>
-      <article class="card article" id="words">
-        <h3>Funding words to know</h3>
-        <ul>
-          <li><strong>Stipend:</strong> a monthly salary paid to a funded graduate student.</li>
-          <li><strong>Tuition waiver:</strong> the university doesn't charge you tuition.</li>
-          <li><strong>RA (Research Assistantship):</strong> funding paid from a professor's research grant, in return for research work.</li>
-          <li><strong>TA (Teaching Assistantship):</strong> funding in return for helping teach courses.</li>
-          <li><strong>Fellowship:</strong> funding with no work duties attached, usually awarded on merit.</li>
-          <li><strong>Application fee waiver:</strong> some universities waive the application fee if you ask and qualify. Check each program's page.</li>
-        </ul>
+      <article class="card guide guide-wide" id="words">
+        <img src="assets/guide-words.svg" alt="Open glossary book" loading="lazy">
+        <div class="guide-body">
+          <span class="badge">Guide 4</span>
+          <h2>Funding words to know</h2>
+          <dl class="glossary">{gloss_html}</dl>
+        </div>
       </article>
     </div>
   </div>
@@ -776,7 +797,7 @@ page("resources.html", "Free resources",
     <a class="btn btn-gold" href="book.html">Book a free call</a>
   </div>
 </section>
-""".replace("FBLINK", FACEBOOK))
+""")
 
 # ---------------- FAQ ----------------
 faqs = [
