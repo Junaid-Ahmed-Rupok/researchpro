@@ -772,7 +772,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="timeline">
-        <img src="assets/guide-timeline.svg" alt="Timeline toward a Fall intake" loading="lazy">
+        <img src="assets/guide-timeline.svg" alt="Timeline toward a Fall intake" loading="lazy" style="background:#eef3fb">
         <div class="guide-body">
           <span class="badge">Guide 3</span>
           <h2>Fall intake timeline for the USA</h2>
@@ -780,7 +780,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="words">
-        <img src="assets/guide-words.svg" alt="Open glossary book" loading="lazy">
+        <img src="assets/guide-words.svg" alt="Open glossary book" loading="lazy" style="background:#fff6df">
         <div class="guide-body">
           <span class="badge">Guide 4</span>
           <h2>Funding words to know</h2>
