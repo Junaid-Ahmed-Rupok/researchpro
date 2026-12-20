@@ -264,3 +264,5 @@ details > *:last-child { padding-bottom: 14px; }
 .card .icon { background: var(--navy); color: var(--gold); }
 .bn { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: var(--gold); font-size: 1.2rem; font-weight: 600; margin: -4px 0 16px; }
 .bn-light { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: var(--gold) !important; font-size: 1.1rem; font-weight: 600; margin: -4px 0 12px !important; }
+.bn { margin-bottom: 6px; }
+.bn-sub { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: #e6ecf9; font-size: 1.02rem; margin: 0 0 18px; }
