@@ -376,3 +376,32 @@ banner("guide-words.svg", f'''
 <g stroke="#ffffff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"><path d="M140 70h76M140 92h60M140 114h70M264 70h76M264 92h60M264 114h70"/></g>
 <g font-family="Georgia, serif" font-size="26" font-weight="700" fill="{GOLD}"><text x="60" y="80">A</text><text x="400" y="80">Z</text><text x="70" y="150">RA</text><text x="392" y="150">TA</text></g>''', "#fff6df")
 print("guide banners written")
+
+# ---------------- Celebrating graduate (resources page header) ----------------
+random.seed(21)
+conf = "".join(f'<rect x="{random.randint(10,270)}" y="{random.randint(10,400)}" width="{random.choice([6,8,10])}" height="{random.choice([10,14,18])}" rx="2" fill="{random.choice(["#e85d75", GOLD, "#3b78b8", "#7fc79a", "#9b6bd6"])}" transform="rotate({random.randint(-40,40)})"/>' for _ in range(34))
+grad = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420" role="img" aria-label="Graduate throwing a cap in celebration">
+<rect width="280" height="420" rx="18" fill="#fdf1dc"/>
+{conf}
+<g><ellipse cx="40" cy="80" rx="20" ry="25" fill="#e85d75"/><path d="M40 105q-6 20 4 40" stroke="#e85d75" stroke-width="2" fill="none"/>
+<ellipse cx="246" cy="130" rx="18" ry="23" fill="#e85d75" opacity=".9"/><path d="M246 153q6 20-4 40" stroke="#e85d75" stroke-width="2" fill="none"/>
+<ellipse cx="236" cy="50" rx="14" ry="18" fill="#9b6bd6"/><ellipse cx="36" cy="210" rx="16" ry="20" fill="#3b78b8"/><ellipse cx="210" cy="210" rx="13" ry="17" fill="#7fc79a"/>
+<ellipse cx="30" cy="370" rx="15" ry="19" fill="#9b6bd6" opacity=".9"/></g>
+<g transform="translate(150 58) rotate(-12)"><path d="M-52 0l52-22 52 22-52 22z" fill="#14181f"/><path d="M-30 10v22c0 10 60 10 60 0V10L0 22z" fill="#14181f"/><path d="M40 4q-10 30-34 46" stroke="{GOLD}" stroke-width="4" fill="none"/><path d="M6 50l-6 22M6 50l4 22M6 50l-12 18" stroke="{GOLD}" stroke-width="4"/></g>
+<path d="M140 420 L70 420 Q80 300 128 250 L170 250 Q215 300 222 420 Z" fill="#14181f"/>
+<path d="M128 252 L108 178 Q104 160 116 156 L128 156 Q132 170 134 190 L150 252 Z" fill="#14181f"/>
+<path d="M116 158 q-4 -26 4 -40 q6 -8 10 2 q2 14 -2 38z" fill="#c98a5e"/>
+<path d="M118 120 q2-8 8-10" stroke="#c98a5e" stroke-width="7" stroke-linecap="round"/>
+<path d="M150 252 Q118 270 120 300" stroke="#14181f" stroke-width="2" fill="none"/>
+<path d="M142 256 l12 14 12-14z" fill="#ffffff"/>
+<ellipse cx="160" cy="222" rx="30" ry="34" fill="#c98a5e"/>
+<path d="M126 214 q4-40 36-38 q34 2 34 40 q-6-22-34-24 q-26 0-36 22z" fill="#14181f"/>
+<path d="M128 214 q-14 30-4 60M196 216 q12 26 2 58M188 206 q20 20 16 54" stroke="#14181f" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M146 220 q5 -4 10 0M168 220 q5 -4 10 0" stroke="#14181f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M150 234 q10 14 22 0 z" fill="#7a2b2b"/>
+<circle cx="146" cy="232" r="5" fill="#e85d75" opacity=".5"/><circle cx="178" cy="232" r="5" fill="#e85d75" opacity=".5"/>
+<path d="M200 300 q30 30 50 60" stroke="#14181f" stroke-width="22" stroke-linecap="round" fill="none"/>
+<path d="M246 356 l12 12" stroke="#3b78b8" stroke-width="10" stroke-linecap="round"/>
+</svg>'''
+open(os.path.join(A, "graduate.svg"), "w").write(grad)
+print("graduate written")

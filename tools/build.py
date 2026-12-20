@@ -727,9 +727,12 @@ page("resources.html", "Free resources",
      "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, a Fall intake timeline and funding words to know.",
 f"""
 <section class="page-hero">
-  <div class="container">
-    <h1>Free resources</h1>
-    <p>Four short guides to help you plan. Follow <a href="{FACEBOOK}" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
+  <div class="container hero-split">
+    <div>
+      <h1>Free resources</h1>
+      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a href="{FACEBOOK}" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
+    </div>
+    <img class="hero-side" src="assets/graduate.svg" alt="Graduate throwing a cap in celebration" width="280" height="420">
   </div>
 </section>
 <section>

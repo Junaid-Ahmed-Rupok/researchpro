@@ -386,3 +386,6 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
   .guide-wide > img { height: auto; aspect-ratio: 12 / 5; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .glossary { grid-template-columns: 1fr; }
 }
+.hero-split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.hero-side { width: 170px; height: auto; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+@media (max-width: 600px) { .hero-split { grid-template-columns: 1fr; } .hero-side { width: 130px; } }
