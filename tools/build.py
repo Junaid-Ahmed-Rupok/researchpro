@@ -51,6 +51,9 @@ def page(filename, title, description, body):
 <meta name="theme-color" content="#13244d">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -173,11 +176,17 @@ f"""
   <div class="container hero-grid">
     <div>
       <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
+      <p class="bn">যুক্তরাষ্ট্রে ফান্ডেড মাস্টার্স ও পিএইচডির পথে আপনার পাশে</p>
       <p class="lead">I help students in Bangladesh plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from shortlisting to your visa interview preparation.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="services.html">See services and prices</a>
       </div>
+      <ul class="trust">
+        <li><strong>11</strong> refereed conference papers</li>
+        <li><strong>2</strong> best paper awards</li>
+        <li>Mentoring since <strong>2019</strong></li>
+      </ul>
     </div>
     <div class="hero-card">
       <img src="assets/logo.png" alt="ReseArchPro logo" width="150" height="150">
@@ -194,7 +203,7 @@ f"""
 <section>
   <div class="container">
     <h2>Why work with me</h2>
-    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I know the research and application process first-hand, and I've been mentoring students since 2019.</p>
+    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I know the research and application process first-hand.</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
       <div class="stat"><strong>2</strong><span>best paper awards</span></div>
@@ -208,14 +217,14 @@ f"""
 <section class="soft">
   <div class="container">
     <h2>What I help with</h2>
-    <p class="section-intro">Pick one service or get full mentoring for a whole intake. Every package's scope is agreed in writing before we start.</p>
+    <p class="section-intro">Pick one service or full mentoring. Scope is agreed in writing first.</p>
     <div class="grid grid-3">
-      <div class="card"><div class="icon" aria-hidden="true">✎</div><h3>SOP and CV</h3><p>Feedback on your Statement of Purpose and academic CV, so your research story is clear and specific to each program.</p></div>
-      <div class="card"><div class="icon" aria-hidden="true">✉</div><h3>Professor outreach</h3><p>A shortlist of professors whose research fits yours, and feedback on the emails you write to them.</p></div>
-      <div class="card"><div class="icon" aria-hidden="true">✦</div><h3>Thesis and papers</h3><p>Guidance on your thesis or research paper: topic, methods, writing and where to submit.</p></div>
-      <div class="card"><div class="icon" aria-hidden="true">☑</div><h3>LOR guidance</h3><p>Help planning what your referees' letters should cover. Your referees always write and sign their own letters.</p></div>
-      <div class="card"><div class="icon" aria-hidden="true">⌖</div><h3>Shortlisting</h3><p>Finding funded programs that match your profile, budget and goals.</p></div>
-      <div class="card"><div class="icon" aria-hidden="true">✈</div><h3>Full mentoring</h3><p>Step-by-step support for one intake, from your first shortlist to your visa interview preparation.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><h3>SOP and CV</h3><p>Feedback that turns a generic SOP (Statement of Purpose) and CV into a clear research story.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Professor outreach</h3><p>A shortlist of professors who fit your research, and feedback on your emails.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></div><h3>Thesis and papers</h3><p>Help with topic, methods, writing and where to submit.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><h3>LOR guidance</h3><p>Plan what each LOR (Letter of Recommendation) should cover. Your referees write and sign it.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Shortlisting</h3><p>Funded programs that match your profile and goals.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-8 13-2-6z"/><path d="m12 15 4-4"/></svg></div><h3>Full mentoring</h3><p>One intake, step by step, up to your visa interview preparation.</p></div>
     </div>
     <p style="margin-top:24px"><a class="btn btn-navy" href="services.html">See all prices</a></p>
   </div>
@@ -234,9 +243,22 @@ f"""
 </section>
 
 <section class="soft">
-  <div class="container">
-    <h2>Student stories</h2>
-    <p class="section-intro mb-0">Stories from ReseArchPro students will appear here soon. I share a student's story only with their permission.</p>
+  <div class="container grid grid-2">
+    <div>
+      <h2>Is this for you?</h2>
+      <ul class="list-check">
+        <li>You're a final-year student or graduate in Bangladesh.</li>
+        <li>You want a funded master's or PhD in the USA, but don't know where to start.</li>
+        <li>You've emailed professors and heard nothing back.</li>
+        <li>Your SOP feels generic and you're not sure how to fix it.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge">Launch offer</span>
+      <h3>Launch prices for my first 10 students</h3>
+      <p>Prices start at 1,000 BDT, and the first call is always free.</p>
+      <a class="btn btn-gold" href="services.html">See the prices</a>
+    </div>
   </div>
 </section>
 
@@ -249,6 +271,7 @@ f"""
 <section class="cta-band">
   <div class="container">
     <h2>Start with a free 15-minute call</h2>
+    <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
     <p>Tell me where you are now and where you want to go. I'll tell you honestly what I think your next steps should be.</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="book.html">Book a free call</a>

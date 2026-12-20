@@ -249,3 +249,18 @@ details > *:last-child { padding-bottom: 14px; }
 .center { text-align: center; }
 .mt-0 { margin-top: 0; }
 .mb-0 { margin-bottom: 0; }
+
+/* Trust strip in hero */
+.trust { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; color: #dbe4f7; font-size: 0.98rem; }
+.trust li { display: flex; align-items: baseline; gap: 6px; }
+.trust strong { color: var(--gold); font-size: 1.35rem; }
+.hero-card { position: relative; }
+.hero-card::before {
+  content: "Free first call"; position: absolute; top: -14px; right: 18px;
+  background: var(--gold); color: var(--navy); font-weight: 800; font-size: 0.85rem;
+  padding: 5px 12px; border-radius: 999px;
+}
+.card .icon svg { width: 24px; height: 24px; }
+.card .icon { background: var(--navy); color: var(--gold); }
+.bn { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: var(--gold); font-size: 1.2rem; font-weight: 600; margin: -4px 0 16px; }
+.bn-light { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif; color: var(--gold) !important; font-size: 1.1rem; font-weight: 600; margin: -4px 0 12px !important; }
