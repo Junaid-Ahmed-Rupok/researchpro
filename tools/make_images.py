@@ -326,3 +326,25 @@ svgfile("step-review.svg", f'''
 <circle cx="200" cy="204" r="18" fill="{GOLD}"/><path d="M191 204l7 7 12-13" stroke="{NAVY}" stroke-width="4" fill="none"/>
 <path d="M232 196h110M232 216h80" stroke="#ffffff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>''', "#fff6df")
 print("step thumbnails written")
+
+# ---------------- Replacements that match their spots more clearly ----------------
+svgfile("step-topic.svg", f'''
+<g fill="#ffffff" stroke="{NAVY}" stroke-width="3"><rect x="40" y="50" width="110" height="40" rx="20"/><rect x="170" y="40" width="120" height="40" rx="20"/><rect x="60" y="110" width="130" height="40" rx="20"/><rect x="210" y="100" width="110" height="40" rx="20"/><rect x="90" y="170" width="110" height="40" rx="20"/></g>
+<rect x="210" y="160" width="120" height="40" rx="20" fill="{GOLD}" stroke="{NAVY}" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="{NAVY}" text-anchor="middle">
+<text x="95" y="75">Fairness</text><text x="230" y="65">Robotics</text><text x="125" y="135">Climate data</text><text x="265" y="125">Health AI</text><text x="145" y="195">Optimisation</text><text x="270" y="185">Your topic</text></g>
+<circle cx="300" cy="236" r="30" fill="none" stroke="{NAVY}" stroke-width="8"/><path d="M322 258l30 30" stroke="{NAVY}" stroke-width="10" stroke-linecap="round"/>''', "#eef3fb")
+svgfile("step-proposal.svg", f'''
+<rect x="120" y="30" width="160" height="240" rx="8" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<rect x="140" y="50" width="120" height="12" rx="4" fill="{NAVY}"/><text x="200" y="88" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="{NAVY2}">PROPOSAL</text>
+<g stroke="{GOLD}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">{''.join(f'<path d="M142 {120+i*36}l7 7 13-13"/>' for i in range(4))}</g>
+<g stroke="#9aa6bd" stroke-width="6" stroke-linecap="round">{''.join(f'<path d="M172 {122+i*36}h86"/>' for i in range(4))}</g>
+<path d="M262 210l40-40 14 14-40 40-20 6z" fill="{NAVY2}"/>''', "#fff6df")
+svgfile("pkg-usa.svg", f'''
+<circle cx="200" cy="160" r="96" fill="#3b78b8"/>
+<path d="M140 110c20-10 40 0 50 14s-6 30 6 40 36-2 40 16-20 34-44 34-30-20-46-24-32-18-26-40 6-30 20-40z" fill="#7fc79a"/>
+<path d="M240 90c16 4 30 16 34 30s-10 18-22 12-26-20-12-42z" fill="#7fc79a"/>
+<path d="M60 110 Q200 20 340 90" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 8"/>
+<g transform="translate(318 84) rotate(25)"><path d="M-26 0h44l14-6v12l-14-6M-4 0l-14-20h10l20 20M-4 0l-14 20h10l20-20M-26 0l-8-10h6l10 10" fill="#ffffff" stroke="{NAVY}" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g transform="translate(120 70)"><path d="M0 0l46-20 46 20-46 20z" fill="{NAVY}"/><path d="M18 8v18c0 8 56 8 56 0V8l-28 12z" fill="{NAVY}"/><path d="M86 3v26" stroke="{GOLD}" stroke-width="4"/><circle cx="86" cy="31" r="5" fill="{GOLD}"/></g>''', "#e9f1fb")
+print("replacement images written")

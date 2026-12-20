@@ -89,7 +89,7 @@ def page(filename, title, description, body):
     <div class="footer-grid">
       <div>
         <h4>ReseArchPro</h4>
-        <p>Research and study-abroad mentoring for students worldwide who are aiming at funded master's and PhD (Doctor of Philosophy) programs in the USA.</p>
+        <p>Thesis help, research paper guidance and mentoring for funded master's and PhD (Doctor of Philosophy) programs in the USA, for students worldwide.</p>
         <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
       </div>
       <div>
@@ -111,7 +111,7 @@ def page(filename, title, description, body):
         <ul>
           <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp: {WHATSAPP_SHOWN}</a></li>
           <li><a href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a></li>
-          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook page</a></li>
+          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">ResearchPro on Facebook</a></li>
           {email_line}
         </ul>
       </div>
@@ -148,8 +148,8 @@ FIELDS = [
 ]
 
 THESIS_IMAGES = {
-    "Topic": ("spherical.jpg", "Spherical coordinates and Faraday's law"),
-    "Proposal": ("spacetime.jpg", "Curved spacetime grid"),
+    "Topic": ("step-topic.svg", "Choosing a topic from several research areas"),
+    "Proposal": ("step-proposal.svg", "Thesis proposal checklist"),
     "Literature review": ("step-books.svg", "Stack of books and a paper"),
     "Methodology": ("theorems.jpg", "Stokes', divergence and Green's theorems"),
     "Experiments and data": ("step-scatter.png", "Scatter plot with a fitted line"),
@@ -231,8 +231,8 @@ PACKAGES = [
         "Topic and proposal", "Literature review and methodology", "Experiments, data and analysis", "Writing every chapter"]),
     ("research", "Research Paper package", "রিসার্চ পেপার প্যাকেজ", "600", "USD, total", "lab.svg", "research.html", [
         "Literature review and research gap", "Methodology and experiments", "Writing the paper", "Submission and reviewers' comments"]),
-    ("higher-studies", "Higher Studies to the USA package", "উচ্চশিক্ষা (যুক্তরাষ্ট্র) প্যাকেজ", "From 1,000", "BDT", "spacecraft.jpg", "higher-studies.html", [
-        "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) help", "20 highly tailored emails to American professors", "Full mentoring for one intake", "Free 15-minute first call"]),
+    ("higher-studies", "Higher Studies to the USA package", "উচ্চশিক্ষা (যুক্তরাষ্ট্র) প্যাকেজ", "25,000", "BDT, full mentoring", "pkg-usa.svg", "higher-studies.html", [
+        "Full mentoring for one intake, paid in three parts", "20 highly tailored emails to American professors", "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) help", "Single services from 1,000 BDT"]),
 ]
 
 def package_cards(images=True):
@@ -366,7 +366,7 @@ f"""
     <div class="card">
       <span class="badge">Launch offer</span>
       <h3>Launch prices for my first 10 students</h3>
-      <p>Higher studies help starts at 1,000 BDT, and the first call is always free.</p>
+      <p>Single services start at 1,000 BDT, and the first call is always free.</p>
       <a class="btn btn-gold" href="services.html">See the prices</a>
     </div>
   </div>
@@ -626,6 +626,8 @@ f"""
             <option value="">Choose one</option>
             <option>Master's in the USA</option>
             <option>PhD (Doctor of Philosophy) in the USA</option>
+            <option>Help with my thesis</option>
+            <option>Help with a research paper</option>
             <option>Not sure yet</option>
           </select></div>
         <div class="field"><label for="field">Your subject or field</label><input id="field" name="field" placeholder="For example, Computer Science" required></div>
@@ -675,7 +677,7 @@ f"""
       <div class="btn-row" style="margin-bottom:20px">
         <a class="btn btn-wa" href="{wa('Hi Junaid, I have a question about ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
         <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a>
-        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">Facebook page</a>
+        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">ResearchPro on Facebook</a>
       </div>
       <p class="muted">Want to book the free 15-minute call? Use the <a href="book.html">booking form</a>.</p>
     </div>
@@ -699,7 +701,7 @@ page("resources.html", "Free resources",
 <section class="page-hero">
   <div class="container">
     <h1>Free resources</h1>
-    <p>Short guides to help you plan. Follow the <a href="FBLINK" style="color:#f0b429">Facebook page</a> for new tips every week.</p>
+    <p>Short guides to help you plan. Follow <a href="FBLINK" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
   </div>
 </section>
 <section>

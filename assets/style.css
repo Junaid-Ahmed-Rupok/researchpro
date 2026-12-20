@@ -335,3 +335,4 @@ details > *:last-child { padding-bottom: 14px; }
 .brand { flex-shrink: 0; }
 @media (min-width: 1181px) { .main-nav a { padding: 8px 9px; } .main-nav a.nav-cta { padding: 8px 14px; margin-left: 4px; } }
 .btn svg { width: 20px; height: 20px; flex: none; }
+.btn-wa { white-space: nowrap; }
