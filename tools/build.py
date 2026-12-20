@@ -142,8 +142,29 @@ FIELDS = [
     ("reader.svg", "Literature review", "Reading, comparing and finding the gap"),
 ]
 
+STEP_IMAGES = {
+    "Topic": ("spherical.jpg", "Spherical coordinates and Faraday's law"),
+    "Research gap": ("reader.svg", "Researcher reading papers"),
+    "Literature review": ("reader.svg", "Researcher reading papers"),
+    "Proposal": ("spacetime.jpg", "Curved spacetime grid"),
+    "Methodology": ("theorems.jpg", "Stokes', divergence and Green's theorems"),
+    "Experiments and data": ("lab.svg", "Laboratory illustration"),
+    "Results analysis": ("landscape.png", "3D optimisation landscape"),
+    "Paper writing": ("network.svg", "Neural network illustration"),
+    "Writing the chapters": ("network.svg", "Neural network illustration"),
+    "Reviewer responses": ("spacecraft.jpg", "Spacecraft path past the Sun"),
+}
+
+def step_items(steps):
+    out = []
+    for t, bn, d in steps:
+        img = STEP_IMAGES.get(t)
+        img_html = f'<img class="step-img" src="assets/{img[0]}" alt="{img[1]}" loading="lazy">' if img else ""
+        out.append(f'<li>{img_html}<h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>')
+    return "".join(out)
+
 def rsteps_list():
-    return "".join(f'<li><h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>' for t, bn, d in RSTEPS)
+    return step_items(RSTEPS)
 
 def fields_grid():
     return "".join(f'''<figure class="field-card"><img src="assets/{img}" alt="{t} illustration" loading="lazy"><figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>''' for img, t, d in FIELDS)
@@ -385,7 +406,7 @@ f"""
     <h2>Seven steps, with you at every one</h2>
     <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250">
-    <ol class="steps steps-research">{rsteps_list()}</ol>
+    <ol class="steps steps-research steps-img">{rsteps_list()}</ol>
   </div>
 </section>
 <section class="soft">
@@ -455,14 +476,20 @@ f"""
 <section>
   <div class="container">
     <h2>Seven stages of your thesis</h2>
-    <ol class="steps steps-research">{''.join(f'<li><h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>' for t, bn, d in TSTEPS)}</ol>
+    <ol class="steps steps-research steps-img">{step_items(TSTEPS)}</ol>
   </div>
 </section>
 <section class="soft">
   <div class="container grid grid-2">
-    <div class="art-pair">
-      <img src="assets/reader.svg" alt="Researcher reading papers" loading="lazy">
-      <img src="assets/lab.svg" alt="Laboratory illustration" loading="lazy">
+    <div>
+      <h2>What's included</h2>
+      <ul class="list-check">
+        <li>Choosing a topic and writing the proposal</li>
+        <li>A literature review chapter that shows the gap</li>
+        <li>Methodology and experimental design</li>
+        <li>Datasets, experiments and results analysis</li>
+        <li>Writing every chapter, from introduction to conclusion</li>
+      </ul>
     </div>
     <div class="card price-card featured">
       <span class="badge">Thesis Paper package</span>
@@ -470,6 +497,13 @@ f"""
       <p>Every stage, from topic to final chapter. Scope agreed in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service=thesis">Book your free call</a>
     </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2>Theses across fields</h2>
+    <p class="section-intro">My own work is in machine learning and statistics, and the same thesis process applies across science and engineering.</p>
+    <div class="field-grid">{fields_grid()}</div>
   </div>
 </section>
 <section class="cta-band">
