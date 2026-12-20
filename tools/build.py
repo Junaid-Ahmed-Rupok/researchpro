@@ -11,6 +11,8 @@ FACEBOOK = "https://www.facebook.com/profile.php?id=61597562558855"
 MESSENGER = "https://m.me/61597562558855"
 BOOKING_URL = ""   # optional: paste a Google Calendar booking page or Calendly link here to show a "Pick a time" button
 EMAIL = ""         # optional: a contact email to show in the footer
+THESIS_PRICE = ""  # Thesis Paper package price, e.g. "400" (shown with THESIS_UNIT). Empty shows "Ask for a quote".
+THESIS_UNIT = "USD, total"
 # ---------------------------------------------------------
 
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
@@ -21,12 +23,13 @@ def wa(text):
 
 NAV = [
     ("index.html", "Home"),
+    ("thesis.html", "Thesis"),
     ("research.html", "Research papers"),
-    ("services.html", "Services &amp; prices"),
-    ("resources.html", "Free resources"),
+    ("higher-studies.html", "Higher studies USA"),
+    ("services.html", "Prices"),
+    ("resources.html", "Resources"),
     ("faq.html", "FAQ"),
     ("about.html", "About"),
-    ("contact.html", "Contact"),
 ]
 
 def page(filename, title, description, body):
@@ -87,8 +90,11 @@ def page(filename, title, description, body):
       <div>
         <h4>Pages</h4>
         <ul>
-          <li><a href="research.html">Research paper guidance</a></li>
-          <li><a href="services.html">Services &amp; prices</a></li>
+          <li><a href="thesis.html">Thesis Paper package</a></li>
+          <li><a href="research.html">Research Paper package</a></li>
+          <li><a href="higher-studies.html">Higher Studies to the USA package</a></li>
+          <li><a href="services.html">All prices</a></li>
+          <li><a href="contact.html">Contact</a></li>
           <li><a href="book.html">Book a free call</a></li>
           <li><a href="resources.html">Free resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -165,10 +171,6 @@ SERVICES = [
     ("outreach", "Professor outreach package", "4,000", "BDT", [
         "A shortlist of 15 professors whose research matches yours",
         "Feedback on the emails you write to them"], ""),
-    ("thesis-paper", "Thesis and research paper guidance", "600", "USD, total", [
-        "Guidance from literature review to publishing your research paper",
-        "Topic, methods, writing and journal or conference submission",
-        "Your paper stays your own work"], ""),
     ("full-mentoring", "Full mentoring for one intake", "25,000", "BDT, in three parts", [
         "Shortlisting universities and professors",
         "SOP, CV and LOR support for every application",
@@ -191,8 +193,37 @@ def price_cards(limit=None):
 </article>""")
     return "\n".join(cards)
 
+PACKAGES = [
+    # id, name, bangla, price, unit, image, link, points
+    ("thesis", "Thesis Paper package", "থিসিস পেপার প্যাকেজ", THESIS_PRICE or "Ask for a quote", THESIS_UNIT if THESIS_PRICE else "", "reader.svg", "thesis.html", [
+        "Topic and proposal", "Literature review and methodology", "Experiments, data and analysis", "Writing every chapter"]),
+    ("research", "Research Paper package", "রিসার্চ পেপার প্যাকেজ", "600", "USD, total", "lab.svg", "research.html", [
+        "Literature review and research gap", "Methodology and experiments", "Writing the paper", "Submission and reviewers' comments"]),
+    ("higher-studies", "Higher Studies to the USA package", "উচ্চশিক্ষা (যুক্তরাষ্ট্র) প্যাকেজ", "From 1,000", "BDT", "spacecraft.jpg", "higher-studies.html", [
+        "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) help", "20 highly tailored emails to American professors", "Full mentoring for one intake", "Free 15-minute first call"]),
+]
+
+def package_cards():
+    out = []
+    for pid, name, bn, price, unit, img, link, pts in PACKAGES:
+        unit_html = f" <small>{unit}</small>" if unit else ""
+        li = "".join(f"<li>{x}</li>" for x in pts)
+        out.append(f"""<article class="card package-card">
+  <img src="assets/{img}" alt="" loading="lazy">
+  <div class="package-body">
+    <p class="bn-inline">{bn}</p>
+    <h3>{name}</h3>
+    <div class="price">{price}{unit_html}</div>
+    <ul>{li}</ul>
+    <div class="btn-row"><a class="btn btn-navy" href="{link}">See the package</a><a class="btn btn-light" href="book.html?service={pid}">Book a free call</a></div>
+  </div>
+</article>""")
+    return "\n".join(out)
+
 def service_options():
-    return "\n".join(f'<option value="{s[0]}">{s[1]}</option>' for s in SERVICES)
+    opts = [("free-call", "Free 15-minute call"), ("thesis", "Thesis Paper package"), ("research", "Research Paper package"), ("higher-studies", "Higher Studies to the USA package")]
+    opts += [(sid, "Higher studies: " + name) for sid, name, *_ in SERVICES if sid != "free-call"]
+    return "\n".join(f'<option value="{v}">{t}</option>' for v, t in opts)
 
 booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" rel="noopener">Pick a time on my calendar</a>'
                if BOOKING_URL else "")
@@ -207,7 +238,7 @@ f"""
       <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
       <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
       <p class="bn-sub">একটি ফ্রি ১৫ মিনিটের কলে আপনার প্রোফাইল দেখে পরবর্তী ধাপের পরিকল্পনা করে দেব।</p>
-      <p class="lead">I help students in Bangladesh and around the world plan funded master's and PhD (Doctor of Philosophy) applications in the USA, with honest, one-to-one guidance from your first shortlist to your final application.</p>
+      <p class="lead">Thesis, research papers and funded master's or PhD (Doctor of Philosophy) study in the USA. I guide students in Bangladesh and around the world through every step, one to one.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="services.html">See services and prices</a>
@@ -221,15 +252,24 @@ f"""
     <div class="hero-card">
       <img class="hero-art" src="assets/network.svg" alt="Neural network illustration" width="420" height="300">
       <ul>
-        <li>Thesis and research paper guidance</li>
-        <li>Professor outreach coaching</li>
-        <li>SOP (Statement of Purpose) and LOR (Letter of Recommendation) help</li>
-        <li>Mentoring until you reach the USA</li>
+        <li>Thesis Paper package</li>
+        <li>Research Paper package</li>
+        <li>Higher Studies to the USA package</li>
       </ul>
     </div>
   </div>
 </section>
 
+
+<section class="soft">
+  <div class="container">
+    <h2>Three packages</h2>
+    <p class="section-intro">Pick the package that fits where you are. Every package's scope is agreed in writing before we start.</p>
+    <div class="package-grid">
+{package_cards()}
+    </div>
+  </div>
+</section>
 
 <section class="research-band">
   <div class="container">
@@ -240,10 +280,9 @@ f"""
         <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. I work with you through every one of them, for your thesis or research paper.</p>
       </div>
       <div class="research-price card">
-        <span class="badge">Research paper guidance</span>
-        <div class="price">600 <small>USD, total</small></div>
-        <p>Every step, from literature review to publishing your paper.</p>
-        <a class="btn btn-gold" href="research.html">See how it works</a>
+        <span class="badge">For thesis and research papers</span>
+        <p>Every step, from choosing a topic to answering reviewers.</p>
+        <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper package</a><a class="btn btn-light" href="thesis.html">Thesis Paper package</a></div>
       </div>
     </div>
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
@@ -272,31 +311,15 @@ f"""
   </div>
 </section>
 
-<section class="soft">
-  <div class="container">
-    <h2>What I help with</h2>
-    <p class="section-intro">Pick one service or full mentoring. Scope is agreed in writing first.</p>
-    <div class="grid grid-3">
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><h3>SOP and CV</h3><p>Feedback that turns a generic SOP (Statement of Purpose) and CV into a clear research story.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Professor outreach</h3><p>A shortlist of professors who fit your research, and feedback on your emails.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg></div><h3>Thesis and papers</h3><p>Help with topic, methods, writing and where to submit.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div><h3>LOR guidance</h3><p>Plan what each LOR (Letter of Recommendation) should cover. Your referees write and sign it.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Shortlisting</h3><p>Funded programs that match your profile and goals.</p></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-8 13-2-6z"/><path d="m12 15 4-4"/></svg></div><h3>Full mentoring</h3><p>One intake, step by step, including 20 tailored emails to American professors.</p></div>
-    </div>
-    <p style="margin-top:24px"><a class="btn btn-navy" href="services.html">See all prices</a></p>
-  </div>
-</section>
 
 <section>
   <div class="container">
     <h2>How it works</h2>
-    <img class="roadmap" src="assets/roadmap.svg" alt="Roadmap: 1 shortlist, 2 profile, 3 outreach, 4 apply" width="960" height="300" loading="lazy">
     <ol class="steps">
       <li><h3>Book a free call</h3><p>Send me a message on WhatsApp or through the booking form.</p></li>
       <li><h3>Get a plan</h3><p>In 15 minutes we look at your profile and decide what you need.</p></li>
       <li><h3>Agree the scope</h3><p>I confirm in writing what the package includes and its price.</p></li>
-      <li><h3>Work together</h3><p>We meet online and work through each step until your applications are in.</p></li>
+      <li><h3>Work together</h3><p>We meet online and work through each step until the job is done.</p></li>
     </ol>
   </div>
 </section>
@@ -307,6 +330,7 @@ f"""
       <h2>Is this for you?</h2>
       <ul class="list-check">
         <li>You're a final-year student or graduate, in Bangladesh or anywhere else.</li>
+        <li>You're writing a thesis or a research paper and feel stuck.</li>
         <li>You want a funded master's or PhD in the USA, but don't know where to start.</li>
         <li>You've emailed professors and heard nothing back.</li>
         <li>Your SOP feels generic and you're not sure how to fix it.</li>
@@ -315,7 +339,7 @@ f"""
     <div class="card">
       <span class="badge">Launch offer</span>
       <h3>Launch prices for my first 10 students</h3>
-      <p>Prices start at 1,000 BDT, and the first call is always free.</p>
+      <p>Higher studies help starts at 1,000 BDT, and the first call is always free.</p>
       <a class="btn btn-gold" href="services.html">See the prices</a>
     </div>
   </div>
@@ -342,16 +366,16 @@ f"""
 
 
 # ---------------- Research ----------------
-page("research.html", "Research paper guidance",
+page("research.html", "Research Paper package",
      "ReseArchPro research paper guidance: from topic and literature review to methodology, experiments, writing and answering reviewers. 600 USD in total.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
-    <h1>Research paper guidance, from literature review to publication</h1>
+    <h1>Research Paper package: from literature review to publication</h1>
     <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
     <div class="btn-row" style="margin-top:22px">
-      <a class="btn btn-gold" href="book.html?service=thesis-paper">Book a free call</a>
+      <a class="btn btn-gold" href="book.html?service=research">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi Junaid, I would like research paper guidance from ReseArchPro.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
@@ -359,7 +383,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
-    <p class="section-intro">ResearchPro stays with your thesis or research paper from the first idea to the reviewers' last comment.</p>
+    <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250">
     <ol class="steps steps-research">{rsteps_list()}</ol>
   </div>
@@ -386,10 +410,10 @@ f"""
       </ul>
     </div>
     <div class="card price-card featured">
-      <span class="badge">Thesis and research paper guidance</span>
+      <span class="badge">Research Paper package</span>
       <div class="price">600 <small>USD, total</small></div>
       <p>From literature review to publishing your research paper. Scope agreed in writing before we start.</p>
-      <a class="btn btn-navy" href="book.html?service=thesis-paper">Book your free call</a>
+      <a class="btn btn-navy" href="book.html?service=research">Book your free call</a>
     </div>
   </div>
 </section>
@@ -402,24 +426,132 @@ f"""
 </section>
 """)
 
-# ---------------- Services ----------------
-page("services.html", "Services and prices",
-     "ReseArchPro services and launch prices in BDT: CV review, SOP review and coaching, LOR guidance, professor outreach package and full mentoring.",
+
+# ---------------- Thesis ----------------
+TSTEPS = [
+    ("Topic", "টপিক বাছাই", "Choose a thesis topic that fits your interests, your supervisor and your time."),
+    ("Proposal", "প্রপোজাল", "Shape a clear research question and a proposal your supervisor can approve."),
+    ("Literature review", "লিটারেচার রিভিউ", "Read and organise the key papers, and write a literature review chapter that shows the gap."),
+    ("Methodology", "মেথডলজি", "Design the method and plan the experiments before any time goes into running them."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "Find the right data, run the experiments and fix what fails."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse the results with the right statistics and clear figures."),
+    ("Writing the chapters", "থিসিস লেখা", "Write every chapter clearly, from introduction to conclusion."),
+]
+thesis_price = (THESIS_PRICE + f" <small>{THESIS_UNIT}</small>") if THESIS_PRICE else "Ask for a quote"
+page("thesis.html", "Thesis Paper package",
+     "ReseArchPro Thesis Paper package: help with your thesis from topic and proposal to literature review, methodology, experiments, analysis and writing.",
 f"""
 <section class="page-hero">
   <div class="container">
-    <h1>Services and prices</h1>
-    <p>Launch prices for my first 10 students, in BDT (Bangladeshi taka). Every package's scope is confirmed in writing before we start.</p>
+    <p class="bn">থিসিস নিয়ে চিন্তিত? একা লড়ার দরকার নেই।</p>
+    <h1>Thesis Paper package</h1>
+    <p>From choosing a topic to writing the final chapter, I work with you through every stage of your undergraduate or master's thesis.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn-gold" href="book.html?service=thesis">Book a free call</a>
+      <a class="btn btn-outline" href="{wa('Hi Junaid, I would like help with my thesis from ReseArchPro.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
   </div>
 </section>
 <section>
   <div class="container">
+    <h2>Seven stages of your thesis</h2>
+    <ol class="steps steps-research">{''.join(f'<li><h3>{t}</h3><p class="bn-inline">{bn}</p><p>{d}</p></li>' for t, bn, d in TSTEPS)}</ol>
+  </div>
+</section>
+<section class="soft">
+  <div class="container grid grid-2">
+    <div class="art-pair">
+      <img src="assets/reader.svg" alt="Researcher reading papers" loading="lazy">
+      <img src="assets/lab.svg" alt="Laboratory illustration" loading="lazy">
+    </div>
+    <div class="card price-card featured">
+      <span class="badge">Thesis Paper package</span>
+      <div class="price">{thesis_price}</div>
+      <p>Every stage, from topic to final chapter. Scope agreed in writing before we start.</p>
+      <a class="btn btn-navy" href="book.html?service=thesis">Book your free call</a>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Just send a message</h2>
+    <p class="bn-light">শুধু একটা নক দিন, বাকিটা আমরা একসাথে সামলাবো।</p>
+    <a class="btn btn-wa" href="{wa('Hi Junaid, I would like help with my thesis from ReseArchPro.')}" target="_blank" rel="noopener">{WA_ICON} Message on WhatsApp</a>
+  </div>
+</section>
+""")
+
+# ---------------- Higher studies ----------------
+page("higher-studies.html", "Higher Studies to the USA package",
+     "ReseArchPro Higher Studies to the USA package: shortlisting, SOP, CV and LOR help, 20 tailored professor emails and full mentoring for funded master's and PhD study.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
+    <h1>Higher Studies to the USA package</h1>
+    <p>Funded master's and PhD (Doctor of Philosophy) applications, step by step: shortlisting, your profile, professor outreach and strong applications.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn-gold" href="book.html?service=full-mentoring">Book a free call</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2>Your road to the USA</h2>
+    <img class="roadmap" src="assets/roadmap.svg" alt="Roadmap: 1 shortlist, 2 profile, 3 outreach, 4 apply" width="960" height="300">
+    <ol class="steps">
+      <li><h3>Shortlist</h3><p>Funded programs and professors that match your profile.</p></li>
+      <li><h3>Profile</h3><p>A strong SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) plan.</p></li>
+      <li><h3>Outreach</h3><p>Highly tailored emails to American professors.</p></li>
+      <li><h3>Apply</h3><p>Strong, complete applications.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="soft">
+  <div class="container">
+    <h2>Choose what you need</h2>
+    <p class="section-intro">Launch prices for my first 10 students, in BDT (Bangladeshi taka).</p>
     <div class="grid grid-3">
 {price_cards()}
     </div>
   </div>
 </section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Start with a free 15-minute call</h2>
+    <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
+    <a class="btn btn-gold" href="book.html">Book a free call</a>
+  </div>
+</section>
+""")
+
+# ---------------- Services ----------------
+page("services.html", "Packages and prices",
+     "ReseArchPro packages and prices: Thesis Paper package, Research Paper package and Higher Studies to the USA package.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Packages and prices</h1>
+    <p>Three packages. Every package's scope is confirmed in writing before we start.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="package-grid">
+{package_cards()}
+    </div>
+  </div>
+</section>
 <section class="soft">
+  <div class="container">
+    <h2>Higher Studies to the USA: prices</h2>
+    <p class="section-intro">Launch prices for my first 10 students, in BDT (Bangladeshi taka).</p>
+    <div class="grid grid-3">
+{price_cards()}
+    </div>
+  </div>
+</section>
+<section>
   <div class="container">
     <h2>How payment works</h2>
     <ul class="list-check">
