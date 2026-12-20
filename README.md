@@ -11,7 +11,7 @@ Plain HTML (HyperText Markup Language) and CSS (Cascading Style Sheets), no buil
 - `contact.html`: WhatsApp, Messenger and a short enquiry form
 - `resources.html`: free guides
 - `faq.html`: frequently asked questions
-- `about.html`: about Sarder Junaid Ahmed
+- `about.html`: about Junaid Ahmed
 
 ## Changing text or prices
 All page text, prices and contact settings live in `tools/build.py`.
