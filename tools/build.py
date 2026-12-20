@@ -497,7 +497,7 @@ faqs = [
     ("How does the free call work?",
      "<p>It's a 15-minute online call on WhatsApp or a video call. We look at your profile and goals, and you leave with clear next steps. There's no pressure to buy anything. <a href=\"book.html\">Book it here</a>.</p>"),
     ("How do I pay?",
-     "<p>By bKash or Nagad, after we agree the package and its scope in writing. I share the payment number with you directly on WhatsApp. Full mentoring is paid in three parts.</p>"),
+     "<p>In Bangladesh, by bKash or Nagad, after we agree the package and its scope in writing. Outside Bangladesh, message me on WhatsApp and we'll arrange payment. I share the payment number with you directly on WhatsApp. Full mentoring is paid in three parts.</p>"),
     ("Is it online or in person?",
      "<p>Online, so students anywhere in the world can join.</p>"),
     ("Which countries do you help with?",
