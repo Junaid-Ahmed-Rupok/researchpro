@@ -825,7 +825,6 @@ f"""
         <li>Best Research Paper Award, APMEE 2025, IEB (Institution of Engineers, Bangladesh)</li>
         <li>Oral and poster presentations at 5+ national and international conferences</li>
         <li>Open-source research software, including ReproHub and StatsPro</li>
-        <li>IELTS (International English Language Testing System) Academic 7.0</li>
       </ul>
       <p style="margin-top:12px"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
