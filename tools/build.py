@@ -228,11 +228,11 @@ def price_cards(limit=None):
 PACKAGES = [
     # id, name, bangla, price, unit, image, link, points
     ("thesis", "Thesis Paper package", "থিসিস পেপার প্যাকেজ", THESIS_PRICE or "Ask for a quote", THESIS_UNIT if THESIS_PRICE else "", "reader.svg", "thesis.html", [
-        "Topic and proposal", "Literature review and methodology", "Experiments, data and analysis", "Writing every chapter"]),
+        "Topic to final chapter", "Methods, data and analysis", "One-to-one, online"]),
     ("research", "Research Paper package", "রিসার্চ পেপার প্যাকেজ", "600", "USD, total", "lab.svg", "research.html", [
-        "Literature review and research gap", "Methodology and experiments", "Writing the paper", "Submission and reviewers' comments"]),
+        "Literature review to publication", "Experiments, writing and submission", "Replies to reviewers"]),
     ("higher-studies", "Higher Studies to the USA package", "উচ্চশিক্ষা (যুক্তরাষ্ট্র) প্যাকেজ", "25,000", "BDT, full mentoring", "pkg-usa.svg", "higher-studies.html", [
-        "Full mentoring for one intake, paid in three parts", "20 highly tailored emails to American professors", "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) help", "Single services from 1,000 BDT"]),
+        "20 tailored emails to American professors", "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation)", "Single services from 1,000 BDT"]),
 ]
 
 def package_cards(images=True):
@@ -321,11 +321,12 @@ f"""
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
   </div>
 </section>
-<section>
+<section class="navy-band">
   <div class="container why-grid">
     <div>
     <h2>Why work with me</h2>
-    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I know the research and application process first-hand.</p>
+    <p class="section-intro">I'm Sarder Junaid Ahmed, a machine learning researcher from Dhaka. I've been through every step I'll guide you through.</p>
+    <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
       <div class="stat"><strong>2</strong><span>best paper awards</span></div>
@@ -369,6 +370,16 @@ f"""
       <p>Single services start at 1,000 BDT, and the first call is always free.</p>
       <a class="btn btn-gold" href="services.html">See the prices</a>
     </div>
+  </div>
+</section>
+
+<section class="gold-band">
+  <div class="container guides">
+    <div>
+      <h2>Free guides to start with</h2>
+      <p class="section-intro">How to spot a funded PhD, five SOP mistakes, a Fall intake timeline and funding words to know.</p>
+    </div>
+    <a class="btn btn-navy" href="resources.html">Read the free guides</a>
   </div>
 </section>
 
