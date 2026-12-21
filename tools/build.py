@@ -144,9 +144,9 @@ def page(filename, title, description, body):
 """
     # Button wording in the visitor's own voice, and a reassurance line under every closing call to action
     # Inner pages: an eyebrow above the hero title and trust chips under the hero text
-    EYEBROWS = {"local.html": "Students in Bangladesh", "thesis.html": "Thesis Service", "research.html": "Research Paper Service",
-                "higher-studies.html": "Higher Studies Service", "international.html": "International students",
-                "intl-thesis.html": "Thesis Paper", "intl-research.html": "Research Paper", "book.html": "Free first call",
+    EYEBROWS = {"local.html": "Three services", "thesis.html": "Students in Bangladesh", "research.html": "Students in Bangladesh",
+                "higher-studies.html": "Students in Bangladesh", "international.html": "Two services",
+                "intl-thesis.html": "International students", "intl-research.html": "International students", "book.html": "Free first call",
                 "contact.html": "Get in touch", "resources.html": "Free guides", "services.html": "Our services",
                 "404.html": "Page not found"}
     if filename in EYEBROWS and '<section class="page-hero">' in html:
