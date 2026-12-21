@@ -333,7 +333,7 @@ details > *:last-child { padding-bottom: 14px; }
 .research-path, .roadmap { max-width: 900px; display: block; margin-left: auto; margin-right: auto; }
 .main-nav a { white-space: nowrap; }
 .brand { flex-shrink: 0; }
-@media (min-width: 1181px) { .main-nav a { padding: 8px 9px; } .main-nav a.nav-cta { padding: 8px 14px; margin-left: 4px; } }
+@media (min-width: 1321px) { .main-nav a { padding: 8px 9px; } .main-nav a.nav-cta { padding: 8px 14px; margin-left: 4px; } }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn-wa { white-space: nowrap; }
 
@@ -434,3 +434,4 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 .nav-toggle { order: 3; }
 html[lang="bn"] body { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
 html[lang="bn"] .hero-card::before { content: "প্রথম কল ফ্রি"; }
+html[lang="bn"] .bn-inline { display: none; }
