@@ -717,3 +717,7 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
   .chat-panel { left: 8px; right: 8px; width: auto; bottom: 76px; height: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) { .chat-typing span { animation: none; } .chat-launch { transition: none; } }
+.chat-panel { padding: 0; margin: 0; }
+.chat-chips { flex-wrap: wrap; overflow: visible; }
+.founder-photo { flex: 0 0 auto; aspect-ratio: 1 / 1; align-self: flex-start; }
+.founder-card { align-items: center; }

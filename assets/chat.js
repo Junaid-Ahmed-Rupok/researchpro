@@ -92,7 +92,7 @@
   btn.className = "chat-launch"; btn.type = "button";
   btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "rp-chat");
   btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span>' + L("Ask us", "প্রশ্ন করুন") + "</span>";
-  var panel = document.createElement("section");
+  var panel = document.createElement("div"); panel.setAttribute("role", "region");
   panel.id = "rp-chat"; panel.className = "chat-panel"; panel.hidden = true;
   panel.setAttribute("aria-label", L("Ask ReseArchPro", "ReseArchPro-কে জিজ্ঞেস করুন"));
   panel.innerHTML =
