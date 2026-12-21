@@ -112,7 +112,7 @@ def page(filename, title, description, body):
           <li><a href="book.html">Book a free call</a></li>
           <li><a href="resources.html">Free resources</a></li>
           <li><a href="faq.html">FAQ</a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="about.html">About us</a></li>
         </ul>
       </div>
       <div>

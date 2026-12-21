@@ -72,7 +72,7 @@ a { color: var(--navy-2); }
 .main-nav a.nav-cta { background: var(--gold); color: var(--navy); }
 .main-nav a.nav-cta:hover { background: #ffc94d; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .nav-toggle { display: inline-block; }
   .main-nav { display: none; width: 100%; }
   .main-nav.open { display: block; }
@@ -433,3 +433,4 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 .main-nav { order: 3; }
 .nav-toggle { order: 3; }
 html[lang="bn"] body { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
+html[lang="bn"] .hero-card::before { content: "প্রথম কল ফ্রি"; }
