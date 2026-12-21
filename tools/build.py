@@ -143,6 +143,18 @@ def page(filename, title, description, body):
 </html>
 """
     # Button wording in the visitor's own voice, and a reassurance line under every closing call to action
+    # Inner pages: an eyebrow above the hero title and trust chips under the hero text
+    EYEBROWS = {"local.html": "Students in Bangladesh", "thesis.html": "Thesis Service", "research.html": "Research Paper Service",
+                "higher-studies.html": "Higher Studies Service", "international.html": "International students",
+                "intl-thesis.html": "Thesis Paper", "intl-research.html": "Research Paper", "book.html": "Free first call",
+                "contact.html": "Get in touch", "resources.html": "Free guides", "services.html": "Our services",
+                "404.html": "Page not found"}
+    if filename in EYEBROWS and '<section class="page-hero">' in html:
+        html = re.sub(r'(<section class="page-hero">(?:(?!</section>).)*?)(<h1)',
+                      lambda m: m.group(1) + f'<p class="hero-eyebrow">{EYEBROWS[filename]}</p>\n    ' + m.group(2), html, count=1, flags=re.S)
+        if filename not in ("404.html",):
+            chips = ('<ul class="hero-chips"><li>One-to-one help</li><li>Online, from anywhere</li><li>First call free</li></ul>')
+            html = re.sub(r'(<section class="page-hero">.*?</h1>\s*<p>.*?</p>)', lambda m: m.group(1) + '\n    ' + chips, html, count=1, flags=re.S)
     html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
     html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
                   lambda m: m.group(1) + '\n    <p class="reassure">Free · 15 minutes · No obligation</p>' + m.group(2), html, flags=re.S)
