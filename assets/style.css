@@ -435,3 +435,4 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 html[lang="bn"] body { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
 html[lang="bn"] .hero-card::before { content: "প্রথম কল ফ্রি"; }
 html[lang="bn"] .bn-inline { display: none; }
+html[lang="en"] .bn, html[lang="en"] .bn-light, html[lang="en"] .bn-dark, html[lang="en"] .bn-sub, html[lang="en"] .bn-inline { display: none; }
