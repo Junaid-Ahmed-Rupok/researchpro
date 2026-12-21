@@ -529,7 +529,7 @@ f"""
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
     <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
-    <ol class="steps steps-research{"" if intl else " steps-img"}">{step_items(RSTEPS, {} if intl else RESEARCH_IMAGES)}</ol>
+    <ol class="steps steps-research steps-img">{step_items(RSTEPS, RESEARCH_IMAGES)}</ol>
   </div>
 </section>
 <section>
@@ -602,7 +602,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven stages of your thesis</h2>
-    <ol class="steps steps-research{"" if intl else " steps-img"}">{step_items(TSTEPS, {} if intl else THESIS_IMAGES)}</ol>
+    <ol class="steps steps-research steps-img">{step_items(TSTEPS, THESIS_IMAGES)}</ol>
   </div>
 </section>
 <section class="soft">
