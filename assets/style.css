@@ -676,3 +676,6 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
   .tier-table td { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .card, .steps-img li { transition: none; } .card:hover, .steps-img li:hover { transform: none; } }
+.founder-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; display: block;
+  border: 5px solid #fff; box-shadow: 0 0 0 4px #19b07d, 0 14px 30px rgba(19,36,77,0.22); }
+@media (max-width: 700px) { .founder-photo { width: 120px; height: 120px; } }

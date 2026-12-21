@@ -1041,7 +1041,7 @@ f"""
 </section>
 <section id="founder">
   <div class="container founder-card card">
-    <div class="founder-mark" aria-hidden="true">JA</div>
+    <img class="founder-photo" src="assets/founder.jpg" alt="Illustration of Junaid Ahmed, founder of ReseArchPro" width="160" height="160">
     <div>
       <p class="eyebrow">Our founder</p>
       <h2>Junaid Ahmed</h2>
