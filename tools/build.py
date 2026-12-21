@@ -79,10 +79,10 @@ def page(filename, title, description, body):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image" content="assets/og-image.jpg?v={_ver('og-image.jpg')}">
 <meta name="theme-color" content="#13244d">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v={_ver('favicon-32.png')}">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v={_ver('icon-180.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap">
@@ -93,7 +93,7 @@ def page(filename, title, description, body):
 <header class="site-header">
   <div class="container header-row">
     <a class="brand" href="index.html" aria-label="ReseArchPro home">
-      <img src="assets/icon-180.png" alt="" width="40" height="40">
+      <img src="assets/icon-180.png?v={_ver('icon-180.png')}" alt="" width="40" height="40">
       <span>ReseArch<span class="brand-pro">Pro</span></span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language"><a href="{filename}" lang="en" aria-current="true">EN</a><a href="bn/{filename}" lang="bn">BN</a></div>
