@@ -955,19 +955,47 @@ faqs = [
     ("Do you share my documents with anyone?",
      "<p>No. Your CV, SOP and other documents are used only to help you, and we share a student's story on this site only with their permission.</p>"),
 ]
-faq_html = "\n".join(f"<details><summary>{q}</summary>{a}</details>" for q, a in faqs)
+GROUPS = [
+    ("start", "Getting started", ["How does the free call work?", "Is it online or in person?", "Which subjects do you help with?"]),
+    ("services", "Our services", ["Can you guarantee admission, funding or a visa?", "Who writes my recommendation letters?", "Which countries do you help with?", "Do I need the GRE?"]),
+    ("pay", "Payment and privacy", ["How do I pay?", "Do you share my documents with anyone?"]),
+]
+FAQ_ICONS = {'start': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>', 'services': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9 12 4l9 5-9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>', 'pay': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><path d="M8 11v5M16 11v5" stroke="currentColor" stroke-width="1.5" opacity=".0"/><circle cx="16.5" cy="15" r="1.6" fill="currentColor"/></svg>'}
+faq_lookup = dict(faqs)
+def faq_group(gid, title, qs, first):
+    items = "".join(f'<details class="faq-item"{" open" if (first and i == 0) else ""}><summary>{q}</summary><div class="faq-answer">{faq_lookup[q]}</div></details>' for i, q in enumerate(qs))
+    return f'<div class="faq-group"><h2 class="faq-group-title"><span class="faq-icon faq-icon-{gid}">{FAQ_ICONS[gid]}</span>{title}</h2>{items}</div>'
+faq_html = "".join(faq_group(g, t, q, i == 0) for i, (g, t, q) in enumerate(GROUPS))
 page("faq.html", "Frequently asked questions",
-     "Answers to common questions about ReseArchPro mentoring: guarantees, SOP help, recommendation letters, payment and the free call.",
+     "Answers to common questions about ReseArchPro: the free call, our services, recommendation letters, payment and privacy.",
 f"""
-<section class="page-hero">
+<section class="page-hero faq-hero">
   <div class="container">
-    <h1>Frequently asked questions</h1>
-    <p>Can't find your answer? <a href="contact.html" style="color:#f0b429">Ask us directly</a>.</p>
+    <p class="eyebrow">Help centre</p>
+    <h1>Questions? We've got answers.</h1>
+    <p>Quick, honest answers about the free call, our services and payment.</p>
+    <div class="faq-search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="faq-search" type="search" placeholder="Search the questions" aria-label="Search the questions">
+    </div>
   </div>
 </section>
-<section>
-  <div class="container" style="max-width:820px">
+<section class="faq-section">
+  <div class="container faq-layout">
+    <div class="faq-list">
 {faq_html}
+      <p class="faq-empty" hidden>No question matches that search. Ask us on WhatsApp instead.</p>
+    </div>
+    <aside class="faq-aside">
+      <div class="card faq-help">
+        <svg class="faq-help-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="6" y="8" width="70" height="44" rx="12" fill="#13244d"/><path d="M22 52 18 66l16-14" fill="#13244d"/><circle cx="28" cy="30" r="5" fill="#f0b429"/><circle cx="41" cy="30" r="5" fill="#f0b429"/><circle cx="54" cy="30" r="5" fill="#f0b429"/><rect x="50" y="34" width="62" height="40" rx="12" fill="#19b07d"/><path d="M98 74l6 12-16-12" fill="#19b07d"/><path d="M66 54h30M66 62h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Still have a question?</h3>
+        <p>Message us on WhatsApp. We usually reply within a day.</p>
+        <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
+        <a class="btn btn-gold" href="book.html">Book a free call</a>
+        <p class="reassure-dark">Free · 15 minutes · No obligation</p>
+      </div>
+    </aside>
   </div>
 </section>
 """)

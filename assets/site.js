@@ -69,4 +69,21 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll("main section:not(:first-child) > .container").forEach(function (el) { io.observe(el); });
   }
+  // FAQ search: show only the questions that match what the visitor types
+  var fs = document.getElementById("faq-search");
+  if (fs) {
+    fs.addEventListener("input", function () {
+      var q = fs.value.trim().toLowerCase(), shown = 0;
+      document.querySelectorAll(".faq-group").forEach(function (g) {
+        var any = false;
+        g.querySelectorAll(".faq-item").forEach(function (d) {
+          var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+          d.hidden = !hit; if (hit) { any = true; shown++; if (q) d.open = true; }
+        });
+        g.hidden = !any;
+      });
+      var empty = document.querySelector(".faq-empty");
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
 })();
