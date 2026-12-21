@@ -1,6 +1,7 @@
 """Builds the ReseArchPro static site. Run: python3 tools/build.py (from the repo root).
 Edit the settings and page text below, then run again. Output: the .html files in the repo root."""
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -141,6 +142,10 @@ def page(filename, title, description, body):
 </body>
 </html>
 """
+    # Button wording in the visitor's own voice, and a reassurance line under every closing call to action
+    html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
+    html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
+                  lambda m: m.group(1) + '\n    <p class="reassure">Free · 15 minutes · No obligation</p>' + m.group(2), html, flags=re.S)
     with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -303,7 +308,7 @@ f"""
       <h1>Your research and <span class="gold">study-abroad team</span></h1>
       <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
       <p class="bn-sub">একটি ফ্রি ১৫ মিনিটের কলে আপনার প্রোফাইল দেখে পরবর্তী ধাপের পরিকল্পনা করে দেব।</p>
-      <p class="lead">Thesis and research paper guidance for students in Bangladesh and around the world, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
+      <p class="lead">Stuck on a thesis, a research paper or a study-abroad plan? Get one-to-one help from researchers who publish, plus higher studies guidance for the USA, Europe, Canada, Australia and New Zealand.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="#paths">Choose your path</a>
@@ -466,7 +471,7 @@ f"""
   <div class="container">
     <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
     <h1>Services for students in Bangladesh</h1>
-    <p>Thesis help, research paper guidance and higher studies mentoring, with prices in BDT (Bangladeshi taka) and payment by bKash or Nagad.</p>
+    <p>Finish your thesis, publish your paper or plan your study abroad, with one-to-one help. Prices in BDT (Bangladeshi taka), payment by bKash or Nagad.</p>
   </div>
 </section>
 <section>
@@ -493,7 +498,7 @@ f"""
 <section class="page-hero">
   <div class="container">
     <h1>Services for international students</h1>
-    <p>Thesis and research paper guidance, online and one to one, wherever you study. Prices in USD.</p>
+    <p>Expert, one-to-one guidance for your thesis or research paper, online, wherever you study. Prices in USD.</p>
   </div>
 </section>
 <section>
