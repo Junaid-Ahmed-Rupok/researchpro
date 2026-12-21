@@ -58,3 +58,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
 print("Built Bangla pages in", os.path.join(ROOT, "bn"))
 if missing:
     print("No Bangla yet for:", sorted(missing))
+
+# The 404 page has no Bangla copy, so its BN link goes to the Bangla home page.
+p404 = os.path.join(ROOT, "404.html")
+if os.path.exists(p404):
+    t = open(p404, encoding="utf-8").read().replace('href="bn/404.html"', 'href="bn/index.html"')
+    open(p404, "w", encoding="utf-8").write(t)

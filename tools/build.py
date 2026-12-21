@@ -24,6 +24,19 @@ RESEARCH_PRICE_INTL = "2,000 to 30,000 USD"
 
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
 
+FOOTER_TEXT = {
+    "common": "Thesis, research paper and higher studies guidance for students in Bangladesh, and thesis and research paper guidance for international students.",
+    "bd": "Thesis, research paper and higher studies guidance for students in Bangladesh.",
+    "intl": "Thesis and research paper guidance for students worldwide, online and one to one.",
+}
+FOOTER_LINKS = {
+    "common": [("index.html", "Home"), ("local.html", "Students in Bangladesh"), ("international.html", "International students"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("faq.html", "FAQ"), ("about.html", "About us")],
+    "bd": [("local.html", "Services in Bangladesh"), ("thesis.html", "Thesis Service"), ("research.html", "Research Paper Service"), ("higher-studies.html", "Higher Studies Service"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("about.html", "About us")],
+    "intl": [("international.html", "International services"), ("intl-thesis.html", "Thesis Paper"), ("intl-research.html", "Research Paper"), ("book.html", "Book a free call"), ("faq.html", "FAQ"), ("about.html", "About us")],
+}
+def footer_links(section):
+    return "\n          ".join(f'<li><a href="{h}">{t}</a></li>' for h, t in FOOTER_LINKS[section])
+
 def wa(text):
     from urllib.parse import quote
     return f"https://wa.me/{WHATSAPP}?text={quote(text)}"
@@ -32,8 +45,6 @@ NAV = [
     ("index.html", "Home"),
     ("local.html", "Bangladesh"),
     ("international.html", "International"),
-    ("higher-studies.html", "Higher studies"),
-    ("services.html", "Prices"),
     ("resources.html", "Resources"),
     ("faq.html", "FAQ"),
     ("about.html", "About us"),
@@ -44,7 +55,12 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 
+_SECTION = ["common"]
+def set_section(name):
+    _SECTION[0] = name
+
 def page(filename, title, description, body):
+    section = _SECTION[0]
     nav_items = []
     for href, label in NAV:
         cur = ' aria-current="page"' if href == filename else ""
@@ -97,22 +113,13 @@ def page(filename, title, description, body):
     <div class="footer-grid">
       <div>
         <h4>ReseArchPro</h4>
-        <p>Thesis and research paper guidance for students in Bangladesh and worldwide, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
+        <p>{FOOTER_TEXT[section]}</p>
         <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
       </div>
       <div>
         <h4>Pages</h4>
         <ul>
-          <li><a href="local.html">Students in Bangladesh</a></li>
-          <li><a href="international.html">International students</a></li>
-          <li><a href="thesis.html">Thesis Service</a></li>
-          <li><a href="research.html">Research Paper Service</a></li>
-          <li><a href="higher-studies.html">Higher Studies Service</a></li>
-          <li><a href="services.html">All prices</a></li>
-          <li><a href="book.html">Book a free call</a></li>
-          <li><a href="resources.html">Free resources</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="about.html">About us</a></li>
+          {footer_links(section)}
         </ul>
       </div>
       <div>
@@ -253,9 +260,9 @@ LOCAL_PACKAGES = [
         "USA, Europe, Canada, Australia, New Zealand", "Shortlisting, professor emails, CV, SOP, LOR drafts, applications", "Single services from 1,500 BDT"]),
 ]
 INTL_PACKAGES = [
-    ("thesis-intl", "Thesis Paper", "", INTL_THESIS_PRICE, "", "intl-thesis.svg", "thesis.html", [
+    ("thesis-intl", "Thesis Paper", "", INTL_THESIS_PRICE, "", "intl-thesis.svg", "intl-thesis.html", [
         "Undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses", "Topic to final chapter", "Online, in English"]),
-    ("research-intl", "Research Paper", "", "2,000 to 30,000", "USD", "intl-research.svg", "research.html", [
+    ("research-intl", "Research Paper", "", "2,000 to 30,000", "USD", "intl-research.svg", "intl-research.html", [
         "Literature review to publication", "Price depends on the project and task type", "Replies to reviewers included"]),
 ]
 
@@ -299,7 +306,7 @@ f"""
       <p class="lead">Thesis and research paper guidance for students in Bangladesh and around the world, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
-        <a class="btn btn-outline" href="services.html">See services and prices</a>
+        <a class="btn btn-outline" href="local.html">Services in Bangladesh</a>
       </div>
       <ul class="trust">
         <li><strong>11</strong> refereed conference papers</li>
@@ -409,7 +416,7 @@ f"""
       <span class="badge">Launch offer</span>
       <h3>Launch prices for our first 10 students</h3>
       <p>Higher studies services start at 1,500 BDT, and the first call is always free.</p>
-      <a class="btn btn-gold" href="services.html">See the prices</a>
+      <a class="btn btn-gold" href="local.html">See the prices</a>
     </div>
   </div>
 </section>
@@ -446,6 +453,7 @@ f"""
 
 
 # ---------------- Bangladesh (local) ----------------
+set_section("bd")
 page("local.html", "Students in Bangladesh",
      "ReseArchPro services for students in Bangladesh: Thesis Service, Research Paper Service and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
@@ -473,6 +481,7 @@ f"""
 """)
 
 # ---------------- International ----------------
+set_section("intl")
 page("international.html", "International students",
      "ReseArchPro for international students: thesis and research paper guidance, online and one to one.",
 f"""
@@ -500,16 +509,18 @@ f"""
 """)
 
 # ---------------- Research ----------------
-page("research.html", "Research Paper Service",
+def research_page(fname, intl):
+    svc = "research-intl" if intl else "research"
+    page(fname, "Research Paper Service" if not intl else "Research Paper",
      "ReseArchPro research paper guidance: from topic and literature review to methodology, experiments, writing and answering reviewers.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
-    <h1>Research Paper Service: from literature review to publication</h1>
+    <h1>{"Research Paper" if intl else "Research Paper Service"}: from literature review to publication</h1>
     <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
     <div class="btn-row" style="margin-top:22px">
-      <a class="btn btn-gold" href="book.html?service=research">Book a free call</a>
+      <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like research paper guidance.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
@@ -518,7 +529,7 @@ f"""
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
     <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
-    <ol class="steps steps-research steps-img">{rsteps_list()}</ol>
+    <ol class="steps steps-research{"" if intl else " steps-img"}">{step_items(RSTEPS, {} if intl else RESEARCH_IMAGES)}</ol>
   </div>
 </section>
 <section>
@@ -536,10 +547,10 @@ f"""
       </ul>
     </div>
     <div class="card price-card featured">
-      <span class="badge">Research Paper Service</span>
-      <div class="price-split"><div><small>In Bangladesh</small><div class="price">10,000 to 50,000 <small>BDT</small></div></div><div><small>International</small><div class="price">2,000 to 30,000 <small>USD</small></div></div></div>
+      <span class="badge">{"Research Paper" if intl else "Research Paper Service"}</span>
+      <div class="price">{"2,000 to 30,000" if intl else "10,000 to 50,000"} <small>{"USD" if intl else "BDT"}</small></div>
       <p>The price depends on the project and the type of task. We agree the scope and price in writing before we start.</p>
-      <a class="btn btn-navy" href="book.html?service=research">Book your free call</a>
+      <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
     </div>
   </div>
 </section>
@@ -553,6 +564,13 @@ f"""
 """)
 
 
+
+set_section("bd")
+research_page("research.html", False)
+set_section("intl")
+research_page("intl-research.html", True)
+set_section("bd")
+
 # ---------------- Thesis ----------------
 TSTEPS = [
     ("Topic", "টপিক বাছাই", "Choose a thesis topic that fits your interests, your supervisor and your time."),
@@ -564,16 +582,19 @@ TSTEPS = [
     ("Writing the chapters", "থিসিস লেখা", "Write every chapter clearly, from introduction to conclusion."),
 ]
 tier_rows = "".join(f'<tr><th scope="row">{lvl}</th><td>{pr}</td></tr>' for lvl, pr in THESIS_TIERS)
-page("thesis.html", "Thesis Service",
+def thesis_page(fname, intl):
+    svc = "thesis-intl" if intl else "thesis"
+    price_block = ('<div class="price">' + INTL_THESIS_PRICE + '</div><p>For undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses.</p>') if intl else f'<table class="tier-table"><tbody>{tier_rows}</tbody></table>'
+    page(fname, "Thesis Paper" if intl else "Thesis Service",
      "ReseArchPro Thesis Service: help with your undergraduate, MS or PhD thesis from topic and proposal to literature review, methodology, experiments, analysis and writing.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">থিসিস নিয়ে চিন্তিত? একা লড়ার দরকার নেই।</p>
-    <h1>Thesis Service</h1>
+    <h1>{"Thesis Paper" if intl else "Thesis Service"}</h1>
     <p>From choosing a topic to writing the final chapter, we work with you through every stage of your undergraduate, MS (Master of Science) or PhD (Doctor of Philosophy) thesis.</p>
     <div class="btn-row" style="margin-top:22px">
-      <a class="btn btn-gold" href="book.html?service=thesis">Book a free call</a>
+      <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like help with my thesis.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
@@ -581,7 +602,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven stages of your thesis</h2>
-    <ol class="steps steps-research steps-img">{step_items(TSTEPS, THESIS_IMAGES)}</ol>
+    <ol class="steps steps-research{"" if intl else " steps-img"}">{step_items(TSTEPS, {} if intl else THESIS_IMAGES)}</ol>
   </div>
 </section>
 <section class="soft">
@@ -597,10 +618,10 @@ f"""
       </ul>
     </div>
     <div class="card price-card featured">
-      <span class="badge">Thesis Service</span>
-      <table class="tier-table"><caption>Students in Bangladesh</caption><tbody>{tier_rows}</tbody></table>
-      <p class="muted">International students: {INTL_THESIS_PRICE.lower()}. We agree the scope and price in writing before we start.</p>
-      <a class="btn btn-navy" href="book.html?service=thesis">Book your free call</a>
+      <span class="badge">{"Thesis Paper" if intl else "Thesis Service"}</span>
+      {price_block}
+      <p class="muted">We agree the scope and price in writing before we start.</p>
+      <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
     </div>
   </div>
 </section>
@@ -612,6 +633,13 @@ f"""
   </div>
 </section>
 """)
+
+
+set_section("bd")
+thesis_page("thesis.html", False)
+set_section("intl")
+thesis_page("intl-thesis.html", True)
+set_section("bd")
 
 # ---------------- Higher studies ----------------
 CORE_ITEMS = ["University shortlisting", "Emailing professors", "CV making", "SOP (Statement of Purpose) writing", "LOR (Letter of Recommendation) drafting", "Completing your applications"]
@@ -674,56 +702,19 @@ f"""
 </section>
 """)
 
-# ---------------- Services ----------------
-page("services.html", "Prices",
-     "ReseArchPro prices for students in Bangladesh (BDT) and international students (USD).",
-f"""
+# ---------------- Services (old address: sends visitors home to choose their group) ----------------
+set_section("common")
+page("services.html", "Services and prices",
+     "Choose students in Bangladesh or international students to see ReseArchPro services and prices.",
+"""
 <section class="page-hero">
   <div class="container">
-    <h1>Prices</h1>
-    <p>Students in Bangladesh pay in BDT (Bangladeshi taka). International students pay in USD. Every service's scope is confirmed in writing before we start.</p>
-  </div>
-</section>
-<section>
-  <div class="container">
-    <h2>Students in Bangladesh</h2>
-    <div class="package-grid">
-{package_cards(LOCAL_PACKAGES, images=False)}
+    <h1>Services and prices</h1>
+    <p>Choose your group to see the services and prices for you.</p>
+    <div class="btn-row" style="margin-top:22px">
+      <a class="btn btn-gold" href="local.html">Students in Bangladesh</a>
+      <a class="btn btn-outline" href="international.html">International students</a>
     </div>
-  </div>
-</section>
-<section class="soft">
-  <div class="container">
-    <h2>Higher Studies Service: single services</h2>
-    <div class="grid grid-3">
-{price_cards()}
-    </div>
-  </div>
-</section>
-<section>
-  <div class="container">
-    <h2>International students</h2>
-    <div class="package-grid package-grid-2">
-{package_cards(INTL_PACKAGES, images=False)}
-    </div>
-  </div>
-</section>
-<section class="soft">
-  <div class="container">
-    <h2>How payment works</h2>
-    <ul class="list-check">
-      <li>We agree the service and its scope in writing first.</li>
-      <li>In Bangladesh, you pay by bKash or Nagad. We share the payment number directly with you on WhatsApp.</li>
-      <li>Outside Bangladesh? Message us on WhatsApp and we'll arrange payment.</li>
-      <li>The Complete Package is paid in three parts as we move through the intake.</li>
-    </ul>
-  </div>
-</section>
-<section class="cta-band">
-  <div class="container">
-    <h2>Not sure which service fits?</h2>
-    <p>Book the free call and we'll suggest what you actually need.</p>
-    <a class="btn btn-gold" href="book.html">Book a free call</a>
   </div>
 </section>
 """)
