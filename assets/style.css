@@ -436,3 +436,4 @@ html[lang="bn"] body { font-family: "Noto Sans Bengali", "Hind Siliguri", "Solai
 html[lang="bn"] .hero-card::before { content: "প্রথম কল ফ্রি"; }
 html[lang="bn"] .bn-inline { display: none; }
 html[lang="en"] .bn, html[lang="en"] .bn-light, html[lang="en"] .bn-dark, html[lang="en"] .bn-sub, html[lang="en"] .bn-inline { display: none; }
+.brand-pro { color: #19b07d; }

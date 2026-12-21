@@ -94,7 +94,7 @@ def page(filename, title, description, body):
   <div class="container header-row">
     <a class="brand" href="index.html" aria-label="ReseArchPro home">
       <img src="assets/icon-180.png" alt="" width="40" height="40">
-      <span>Rese<span class="gold">ArchPro</span></span>
+      <span>ReseArch<span class="brand-pro">Pro</span></span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language"><a href="{filename}" lang="en" aria-current="true">EN</a><a href="bn/{filename}" lang="bn">BN</a></div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
