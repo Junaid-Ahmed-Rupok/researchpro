@@ -990,7 +990,7 @@ f"""
       <div class="card faq-help">
         <svg class="faq-help-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="6" y="8" width="70" height="44" rx="12" fill="#13244d"/><path d="M22 52 18 66l16-14" fill="#13244d"/><circle cx="28" cy="30" r="5" fill="#f0b429"/><circle cx="41" cy="30" r="5" fill="#f0b429"/><circle cx="54" cy="30" r="5" fill="#f0b429"/><rect x="50" y="34" width="62" height="40" rx="12" fill="#19b07d"/><path d="M98 74l6 12-16-12" fill="#19b07d"/><path d="M66 54h30M66 62h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
         <h3>Still have a question?</h3>
-        <p>Message us on WhatsApp. We usually reply within a day.</p>
+        <p>Message us on WhatsApp and we'll answer you directly.</p>
         <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
         <a class="btn btn-gold" href="book.html">Book a free call</a>
         <p class="reassure-dark">Free · 15 minutes · No obligation</p>
