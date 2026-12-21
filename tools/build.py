@@ -11,7 +11,7 @@ WHATSAPP_SHOWN = "+880 1718-200525"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597562558855"
 MESSENGER = "https://m.me/61597562558855"
 BOOKING_URL = ""   # optional: paste a Google Calendar booking page or Calendly link here to show a "Pick a time" button
-EMAIL = ""         # optional: a contact email to show in the footer
+EMAIL = "junaidahmedrupok@gmail.com"         # optional: a contact email to show in the footer
 # Prices (edit here, then run this script)
 THESIS_TIERS = [  # level, price for students in Bangladesh
     ("Undergraduate thesis", "20,000 to 30,000 BDT"),
@@ -55,6 +55,7 @@ import hashlib
 def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
+CHAT_V = _ver("chat.js")
 
 _SECTION = ["common"]
 def set_section(name):
@@ -89,7 +90,7 @@ def page(filename, title, description, body):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 </head>
-<body class="page-{filename[:-5]}">
+<body class="page-{filename[:-5]}" data-section="{section}">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-row">
@@ -139,6 +140,7 @@ def page(filename, title, description, body):
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
 <script src="assets/site.js?v={JS_V}"></script>
+<script src="assets/chat.js?v={CHAT_V}" defer></script>
 </body>
 </html>
 """
