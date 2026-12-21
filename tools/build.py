@@ -336,7 +336,7 @@ f"""
           <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
           <h3>Students in Bangladesh</h3>
           <ul><li>Thesis Service</li><li>Research Paper Service</li><li>Higher Studies Service: USA, Europe, Canada, Australia, New Zealand</li></ul>
-          <span class="btn btn-navy">See services in BDT</span>
+          <span class="btn btn-navy">See services</span>
         </div>
       </a>
       <a class="card audience" href="international.html">
@@ -345,7 +345,7 @@ f"""
           <p class="bn-inline">&nbsp;</p>
           <h3>International students</h3>
           <ul><li>Thesis Paper</li><li>Research Paper</li><li>Online, one to one, in English</li></ul>
-          <span class="btn btn-navy">See services in USD</span>
+          <span class="btn btn-navy">See services</span>
         </div>
       </a>
     </div>
