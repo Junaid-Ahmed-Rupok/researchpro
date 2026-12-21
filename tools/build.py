@@ -977,7 +977,7 @@ f"""
     <div>
       <h2>Who we are</h2>
       <p>ReseArchPro was founded by Junaid Ahmed, a machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka, and a Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology).</p>
-      <p>He has mentored students since 2019. We started ReseArchPro to give students honest, research-focused help with theses, papers and study abroad.</p>
+      <p>He has mentored students since 2019.</p>
     </div>
     <div class="card">
       <h3>Our founder's research record</h3>
@@ -994,9 +994,9 @@ f"""
   <div class="container">
     <h2>How we work</h2>
     <div class="grid grid-3">
-      <div class="card"><h3>Honest</h3><p>We tell you where your profile stands, even when it's not what you hoped to hear. We never promise admission, funding or a visa.</p></div>
-      <div class="card"><h3>Built on your record</h3><p>Your CV, SOP and papers are built from your real work, results and goals.</p></div>
-      <div class="card"><h3>Clear scope</h3><p>Every package's scope and price is agreed in writing before we start, so there are no surprises.</p></div>
+      <div class="card"><h3>Honest</h3><p>We tell you honestly where you stand. We never promise admission, funding or a visa.</p></div>
+      <div class="card"><h3>Built on your record</h3><p>Your CV, SOP and papers come from your real work.</p></div>
+      <div class="card"><h3>Clear scope</h3><p>Scope and price are agreed in writing before we start.</p></div>
     </div>
     <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
   </div>
