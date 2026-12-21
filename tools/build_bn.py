@@ -43,6 +43,7 @@ def convert(src, name):
             out.append(tr(p))
     s = "".join(out)
     s = s.replace('<html lang="en">', '<html lang="bn">')
+    s = re.sub(r'assets/research-path\.svg(\?v=\w+)?', 'assets/research-path-bn.svg', s)
     s = re.sub(r'(src|href|content)="assets/', r'\1="../assets/', s)
     s = s.replace(f'<a href="{name}" lang="en" aria-current="true">EN</a><a href="bn/{name}" lang="bn">BN</a>',
                   f'<a href="../{name}" lang="en">EN</a><a href="{name}" lang="bn" aria-current="true">BN</a>')

@@ -368,7 +368,7 @@ f"""
         <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Service</a><a class="btn btn-light" href="thesis.html">Thesis Service</a></div>
       </div>
     </div>
-    <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
+    <img class="research-path" src="assets/research-path.svg?v={_ver('research-path.svg')}" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="200" loading="lazy">
   </div>
 </section>
 <section class="navy-band">

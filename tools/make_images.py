@@ -122,7 +122,11 @@ for i, ((t, sub), c) in enumerate(zip(rsteps, pal)):
     r.append(f'<text x="{cx:.0f}" y="168" text-anchor="middle" font-size="20" font-weight="800" fill="{NAVY}">{t}</text>')
     r.append(f'<text x="{cx:.0f}" y="198" text-anchor="middle" font-size="17" fill="#5b6478">{sub}</text>')
 r.append("</svg>")
-open(os.path.join(A, "research-path.svg"), "w").write("\n".join(r))
+open(os.path.join(A, "research-path-bn.svg"), "w").write("\n".join(r))
+# English version: no Bangla subtitles, shorter canvas
+en = [l for l in r if 'fill="#5b6478"' not in l]
+en[0] = en[0].replace('viewBox="0 0 1260 250"', 'viewBox="0 0 1260 200"')
+open(os.path.join(A, "research-path.svg"), "w").write("\n".join(en))
 
 # 6. Vector calculus theorems card
 fig = plt.figure(figsize=(5, 6), dpi=130); fig.patch.set_facecolor("#fff8e6")
