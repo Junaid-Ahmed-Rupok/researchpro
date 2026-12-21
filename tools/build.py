@@ -88,7 +88,7 @@ def page(filename, title, description, body):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 </head>
-<body>
+<body class="page-{filename[:-5]}">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-row">
@@ -306,7 +306,7 @@ f"""
       <p class="lead">Thesis and research paper guidance for students in Bangladesh and around the world, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
-        <a class="btn btn-outline" href="local.html">Services in Bangladesh</a>
+        <a class="btn btn-outline" href="#paths">Choose your path</a>
       </div>
       <ul class="trust">
         <li><strong>11</strong> refereed conference papers</li>
@@ -325,8 +325,9 @@ f"""
 </section>
 
 
-<section class="soft">
+<section class="soft home-paths" id="paths">
   <div class="container">
+    <p class="eyebrow">01 · Choose your path</p>
     <h2>Where are you studying from?</h2>
     <p class="section-intro">Choose your group to see the services and prices for you.</p>
     <div class="audience-grid">
@@ -357,6 +358,7 @@ f"""
     <div class="research-head">
       <div>
         <p class="bn-dark">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা? একা লড়ার দরকার নেই।</p>
+        <p class="eyebrow">02 · Research, step by step</p>
         <h2>From literature review to a published research paper</h2>
         <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. We work with you through every one of them, for your thesis or research paper.</p>
       </div>
@@ -372,6 +374,7 @@ f"""
 <section class="navy-band">
   <div class="container why-grid">
     <div>
+    <p class="eyebrow">03 · Why us</p>
     <h2>Why work with us</h2>
     <p class="section-intro">ReseArchPro is led by Junaid Ahmed, a machine learning researcher from Dhaka who has been through every step we guide you through.</p>
     <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
@@ -388,10 +391,11 @@ f"""
 </section>
 
 
-<section>
+<section class="home-how">
   <div class="container">
-    <h2>How it works</h2>
-    <ol class="steps">
+    <p class="eyebrow">04 · How it works</p>
+    <h2>Four simple steps</h2>
+    <ol class="steps steps-flow">
       <li><h3>Book a free call</h3><p>Send us a message on WhatsApp or through the booking form.</p></li>
       <li><h3>Get a plan</h3><p>In 15 minutes we look at your profile and decide what you need.</p></li>
       <li><h3>Agree the scope</h3><p>We confirm in writing what the package includes and its price.</p></li>
@@ -403,6 +407,7 @@ f"""
 <section class="soft">
   <div class="container grid grid-2">
     <div>
+      <p class="eyebrow">05 · Is this for you?</p>
       <h2>Is this for you?</h2>
       <ul class="list-check">
         <li>You're a final-year student or graduate, in Bangladesh or anywhere else.</li>
@@ -412,7 +417,7 @@ f"""
         <li>Your SOP feels generic and you're not sure how to fix it.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card offer-card">
       <span class="badge">Launch offer</span>
       <h3>Launch prices for our first 10 students</h3>
       <p>Higher studies services start at 1,500 BDT, and the first call is always free.</p>
@@ -437,7 +442,7 @@ f"""
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band home-cta">
   <div class="container">
     <h2>Start with a free 15-minute call</h2>
     <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
