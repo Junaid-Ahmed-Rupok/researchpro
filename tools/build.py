@@ -228,7 +228,7 @@ SERVICES = [
         "We fill in the online application with you",
         "Documents uploaded and checked",
         "You review everything and press submit"], ""),
-    ("complete", "Complete Package", "25,000", "BDT, in three parts", [
+    ("complete", "Complete Package", "40,000", "BDT, in three parts", [
         "Shortlisting, 20 professor emails and application completion",
         "CV, SOP for up to 5 universities and 3 LOR drafts",
         "Any destination; Europass CV included for Europe"], "Best value"),
@@ -256,7 +256,7 @@ LOCAL_PACKAGES = [
         "Undergraduate: 20,000 to 30,000 BDT", "MS (Master of Science): 40,000 to 50,000 BDT", "PhD (Doctor of Philosophy): negotiable"]),
     ("research", "Research Paper Service", "রিসার্চ পেপার সার্ভিস", "10,000 to 50,000", "BDT", "lab.svg", "research.html", [
         "Literature review to publication", "Price depends on the project and task type", "Replies to reviewers included"]),
-    ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "25,000", "BDT, complete package", "pkg-usa.svg", "higher-studies.html", [
+    ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "40,000", "BDT, complete package", "pkg-usa.svg", "higher-studies.html", [
         "USA, Europe, Canada, Australia, New Zealand", "Shortlisting, professor emails, CV, SOP, LOR drafts, applications", "Single services from 1,500 BDT"]),
 ]
 INTL_PACKAGES = [
@@ -653,7 +653,7 @@ DESTINATIONS = [
 def dest_card(n, d, c, items):
     lis = "".join(f"<li>{i}</li>" for i in items)
     return (f'<article class="card dest-pkg" style="border-top-color:{c}"><h3>{n} package</h3><p class="muted">{d}</p>'
-            f'<ul class="list-check">{lis}</ul><div class="price">25,000 <small>BDT, complete package</small></div>'
+            f'<ul class="list-check">{lis}</ul><div class="price">40,000 <small>BDT, complete package</small></div>'
             f'<a class="btn btn-navy" href="book.html?service=complete">Ask about {n}</a></article>')
 dest_html = "".join(dest_card(*x) for x in DESTINATIONS)
 page("higher-studies.html", "Higher Studies Service",
