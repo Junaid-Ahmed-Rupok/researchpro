@@ -411,3 +411,25 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 @media (max-width: 1000px) { .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 880px) { .audience-grid, .package-grid-2 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .audience, .audience:hover { transition: none; transform: none; } }
+
+/* Destination packages, thesis tiers */
+.dest-pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.dest-pkg { border-top: 6px solid var(--navy); display: flex; flex-direction: column; }
+.dest-pkg h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+.dest-pkg .list-check { margin: 10px 0 14px; }
+.dest-pkg .price { font-size: 1.5rem; margin: auto 0 14px; }
+.dest-pkg .btn { align-self: flex-start; }
+.tier-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+.tier-table caption { text-align: left; font-weight: 700; color: var(--muted); padding-bottom: 6px; }
+.tier-table th, .tier-table td { text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.tier-table td { font-weight: 800; color: var(--navy); white-space: nowrap; }
+@media (max-width: 560px) { .tier-table td { white-space: normal; } }
+
+/* Language switch (EN/BN) */
+.lang-switch { display: inline-flex; margin-left: auto; margin-right: 10px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; overflow: hidden; flex-shrink: 0; order: 2; }
+.lang-switch a { color: #e6ecf9; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 6px 11px; line-height: 1; }
+.lang-switch a[aria-current="true"] { background: var(--gold); color: var(--navy); }
+.lang-switch a:not([aria-current="true"]):hover { background: rgba(255,255,255,0.12); }
+.main-nav { order: 3; }
+.nav-toggle { order: 3; }
+html[lang="bn"] body { font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", system-ui, sans-serif; line-height: 1.75; }
