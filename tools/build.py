@@ -975,6 +975,7 @@ f"""
 <section>
   <div class="container grid grid-2">
     <div>
+      <img class="about-logo" src="assets/company-logo.png?v={_ver('company-logo.png')}" alt="ReseArchPro logo" width="240" height="220">
       <h2>Who we are</h2>
       <p>ReseArchPro was founded by Junaid Ahmed, a machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka, and a Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology).</p>
       <p>He has mentored students since 2019.</p>
