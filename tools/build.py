@@ -966,28 +966,44 @@ f"""
 page("about.html", "About us",
      "About ReseArchPro and its founder, Junaid Ahmed, a machine learning researcher from Dhaka.",
 f"""
-<section class="page-hero">
-  <div class="container">
-    <h1>About us</h1>
-    <p>ReseArchPro helps students with theses, research papers and higher studies abroad.</p>
+<section class="page-hero about-hero">
+  <div class="container about-hero-grid">
+    <div>
+      <h1>Research help from people who publish</h1>
+      <p>ReseArchPro helps students with theses, research papers and higher studies abroad.</p>
+      <div class="btn-row" style="margin-top:22px">
+        <a class="btn btn-gold" href="book.html">Book a free call</a>
+        <a class="btn btn-outline" href="#founder">Meet our founder</a>
+      </div>
+    </div>
+    <div class="about-logo-card"><img src="assets/company-logo.png?v={_ver('company-logo.png')}" alt="ReseArchPro logo" width="240" height="220"></div>
   </div>
 </section>
-<section>
-  <div class="container grid grid-2">
-    <div>
-      <img class="about-logo" src="assets/company-logo.png?v={_ver('company-logo.png')}" alt="ReseArchPro logo" width="240" height="220">
-      <h2>Who we are</h2>
-      <p>ReseArchPro was founded by Junaid Ahmed, a machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka, and a Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology).</p>
-      <p>He has mentored students since 2019.</p>
+<section class="about-stats-band">
+  <div class="container">
+    <div class="about-stats">
+      <div><strong>11</strong><span>refereed conference papers</span></div>
+      <div><strong>2</strong><span>best paper awards</span></div>
+      <div><strong>1</strong><span>journal article</span></div>
+      <div><strong>2019</strong><span>mentoring since</span></div>
     </div>
-    <div class="card">
-      <h3>Our founder's research record</h3>
-      <ul class="list-check">
-        <li>1 journal article and 11 refereed conference papers, including IEEE (Institute of Electrical and Electronics Engineers) and Springer proceedings</li>
-        <li>2 best paper awards: SPECTRA 2026 and APMEE 2025</li>
-        <li>Open-source research software: ReproHub and StatsPro</li>
+  </div>
+</section>
+<section id="founder">
+  <div class="container founder-card card">
+    <div class="founder-mark" aria-hidden="true">JA</div>
+    <div>
+      <p class="eyebrow">Our founder</p>
+      <h2>Junaid Ahmed</h2>
+      <p>Machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology). Mentoring students since 2019.</p>
+      <ul class="chip-list">
+        <li>IEEE (Institute of Electrical and Electronics Engineers) papers</li>
+        <li>Springer papers</li>
+        <li>Best Paper, SPECTRA 2026</li>
+        <li>Best Research Paper, APMEE 2025</li>
+        <li>ReproHub and StatsPro</li>
       </ul>
-      <p style="margin-top:12px"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p class="founder-links"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
   </div>
 </section>
@@ -995,9 +1011,9 @@ f"""
   <div class="container">
     <h2>How we work</h2>
     <div class="grid grid-3">
-      <div class="card"><h3>Honest</h3><p>We tell you honestly where you stand. We never promise admission, funding or a visa.</p></div>
-      <div class="card"><h3>Built on your record</h3><p>Your CV, SOP and papers come from your real work.</p></div>
-      <div class="card"><h3>Clear scope</h3><p>Scope and price are agreed in writing before we start.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Honest</h3><p>We tell you honestly where you stand. We never promise admission, funding or a visa.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Built on your record</h3><p>Your CV, SOP and papers come from your real work.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="currentColor"/></svg></span><h3>Clear scope</h3><p>Scope and price are agreed in writing before we start.</p></div>
     </div>
     <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
   </div>

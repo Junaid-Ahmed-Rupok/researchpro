@@ -439,3 +439,29 @@ html[lang="en"] .bn, html[lang="en"] .bn-light, html[lang="en"] .bn-dark, html[l
 .brand-pro { color: #19b07d; }
 .about-logo { display: block; width: 240px; max-width: 70%; height: auto; margin: 0 0 18px; }
 .grid-2 > .card { align-self: start; }
+
+/* About us */
+.about-hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+.about-logo-card { background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.25); justify-self: end; width: min(300px, 100%); }
+.about-logo-card img { display: block; width: 100%; height: auto; }
+.about-stats-band { padding: 0; margin-top: -1px; background: var(--bg-soft); }
+.about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; transform: translateY(-34px); }
+.about-stats div { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid #19b07d; padding: 18px 10px; text-align: center; }
+.about-stats strong { display: block; font-size: 2.2rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.about-stats span { color: var(--muted); font-size: 0.95rem; }
+.founder-card { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: start; padding: 32px; border-left: 6px solid var(--gold); }
+.founder-mark { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), #19b07d); color: #fff; font-size: 2.6rem; font-weight: 800; display: grid; place-items: center; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; font-size: 0.8rem; color: #19b07d; margin: 0 0 4px; }
+.founder-card h2 { margin: 0 0 10px; }
+.chip-list { list-style: none; padding: 0; margin: 16px 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-list li { background: #eef7f2; color: #0f6b4b; border: 1px solid #cfeadc; border-radius: 999px; padding: 6px 12px; font-size: 0.9rem; font-weight: 600; }
+.founder-links { margin: 0; }
+.value-card { text-align: left; }
+.value-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #eef7f2; color: #19b07d; margin-bottom: 12px; }
+@media (max-width: 880px) {
+  .about-hero-grid { grid-template-columns: 1fr; }
+  .about-logo-card { justify-self: start; width: 200px; }
+  .about-stats { grid-template-columns: repeat(2, 1fr); }
+  .founder-card { grid-template-columns: 1fr; padding: 24px; }
+  .founder-mark { width: 84px; height: 84px; font-size: 1.9rem; }
+}
