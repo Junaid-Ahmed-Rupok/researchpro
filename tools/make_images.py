@@ -405,3 +405,29 @@ grad = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420" role="i
 </svg>'''
 open(os.path.join(A, "graduate.svg"), "w").write(grad)
 print("graduate written")
+
+# ---------------- Audience pictures (home) and international package pictures ----------------
+banner("aud-bd.svg", f'''
+<rect x="150" y="30" width="180" height="120" rx="6" fill="#006a4e"/><circle cx="230" cy="90" r="38" fill="#f42a41"/>
+<path d="M150 30v150" stroke="{NAVY}" stroke-width="6"/>
+<g transform="translate(360 120)"><path d="M-40 0l40-18 40 18-40 18z" fill="{NAVY}"/><path d="M-24 8v16c0 8 48 8 48 0V8L0 18z" fill="{NAVY}"/><path d="M36 2v22" stroke="{GOLD}" stroke-width="4"/><circle cx="36" cy="26" r="4" fill="{GOLD}"/></g>
+''', "#eaf6ef")
+banner("aud-world.svg", f'''
+<circle cx="240" cy="100" r="78" fill="#3b78b8"/>
+<path d="M190 60c16-8 34 0 40 12s-6 24 6 32 30-2 32 14-16 28-36 28-24-16-38-20-26-14-20-32 4-26 16-34z" fill="#7fc79a"/>
+<path d="M272 48c14 4 24 14 26 24s-8 14-18 10-20-16-8-34z" fill="#7fc79a"/>
+<g fill="none" stroke="{GOLD}" stroke-width="3" stroke-dasharray="6 6"><path d="M60 150 Q150 20 240 100"/><path d="M240 100 Q330 20 420 140"/><path d="M90 50 Q240 190 400 60"/></g>
+<g fill="{GOLD}"><circle cx="60" cy="150" r="9"/><circle cx="420" cy="140" r="9"/><circle cx="90" cy="50" r="9"/><circle cx="400" cy="60" r="9"/></g>''', "#e9f1fb")
+banner("intl-thesis.svg", f'''
+<rect x="170" y="26" width="110" height="150" rx="6" fill="{NAVY}"/><rect x="170" y="26" width="16" height="150" rx="4" fill="#0c1834"/>
+<rect x="198" y="56" width="70" height="5" fill="{GOLD}"/><text x="233" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#ffffff">THESIS</text><rect x="198" y="102" width="70" height="5" fill="{GOLD}"/>
+<circle cx="330" cy="130" r="40" fill="#3b78b8"/><path d="M306 118c10-6 22 0 24 8s-4 14 4 18 18 0 18 10-10 14-22 14-14-10-22-12-14-8-10-20 2-12 8-18z" fill="#7fc79a"/>
+<g fill="{GOLD}"><circle cx="110" cy="70" r="6"/><circle cx="90" cy="130" r="4"/><circle cx="130" cy="160" r="5"/></g>''', "#fff6df")
+banner("intl-research.svg", f'''
+<rect x="140" y="20" width="120" height="164" rx="6" fill="#ffffff" stroke="{NAVY}" stroke-width="4"/>
+<rect x="156" y="36" width="88" height="8" rx="3" fill="{NAVY}"/>
+<g fill="#c3cbdb">{''.join(f'<rect x="156" y="{56+i*12}" width="40" height="5" rx="2"/><rect x="204" y="{56+i*12}" width="40" height="5" rx="2"/>' for i in range(9))}</g>
+<rect x="204" y="104" width="40" height="30" rx="3" fill="{GOLD}" opacity=".8"/>
+<circle cx="320" cy="120" r="44" fill="none" stroke="{NAVY2}" stroke-width="6"/><path d="M276 120h88M320 76c-18 20-18 68 0 88M320 76c18 20 18 68 0 88" stroke="{NAVY2}" stroke-width="4" fill="none"/>
+<path d="M300 60l10-26 10 26" fill="{GOLD}"/>''', "#eef3fb")
+print("audience pictures written")

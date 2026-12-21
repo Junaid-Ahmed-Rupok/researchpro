@@ -389,3 +389,25 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.3px; }
 .hero-split { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
 .hero-side { width: 170px; height: auto; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
 @media (max-width: 600px) { .hero-split { grid-template-columns: 1fr; } .hero-side { width: 130px; } }
+
+/* Audience split, destinations */
+.audience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.audience { padding: 0; overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease; }
+.audience:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(19,36,77,0.16); }
+.audience > img { width: 100%; aspect-ratio: 12 / 5; object-fit: cover; border-bottom: 1px solid var(--line); }
+.audience-body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.audience-body h3 { font-size: 1.5rem; font-weight: 800; }
+.audience-body ul { padding-left: 20px; color: var(--muted); margin: 8px 0 18px; }
+.audience-body .btn { margin-top: auto; align-self: flex-start; }
+.package-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dest-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.dest { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--navy); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+.dest h3 { margin-bottom: 6px; }
+.dest p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.price-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 8px; }
+.price-split small { color: var(--muted); font-weight: 600; }
+.price-split .price { font-size: 1.4rem; margin: 2px 0; }
+.hero-card a { color: var(--gold); }
+@media (max-width: 1000px) { .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 880px) { .audience-grid, .package-grid-2 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .audience, .audience:hover { transition: none; transform: none; } }

@@ -11,8 +11,10 @@ FACEBOOK = "https://www.facebook.com/profile.php?id=61597562558855"
 MESSENGER = "https://m.me/61597562558855"
 BOOKING_URL = ""   # optional: paste a Google Calendar booking page or Calendly link here to show a "Pick a time" button
 EMAIL = ""         # optional: a contact email to show in the footer
-THESIS_PRICE = ""  # Thesis Paper package price, e.g. "400" (shown with THESIS_UNIT). Empty shows "Ask for a quote".
-THESIS_UNIT = "USD, total"
+THESIS_PRICE = ""        # Thesis price for students in Bangladesh, e.g. "30,000" (shown with THESIS_UNIT). Empty shows "Ask for a quote".
+THESIS_UNIT = "BDT, total"
+INTL_THESIS_PRICE = ""   # Thesis price for international students, e.g. "400" (USD). Empty shows "Ask for a quote".
+RESEARCH_PRICE = "600"   # Research Paper price, USD, for both groups
 # ---------------------------------------------------------
 
 WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
@@ -23,9 +25,9 @@ def wa(text):
 
 NAV = [
     ("index.html", "Home"),
-    ("thesis.html", "Thesis"),
-    ("research.html", "Research papers"),
-    ("higher-studies.html", "Higher studies USA"),
+    ("local.html", "Bangladesh"),
+    ("international.html", "International"),
+    ("higher-studies.html", "Higher studies"),
     ("services.html", "Prices"),
     ("resources.html", "Resources"),
     ("faq.html", "FAQ"),
@@ -89,15 +91,17 @@ def page(filename, title, description, body):
     <div class="footer-grid">
       <div>
         <h4>ReseArchPro</h4>
-        <p>Thesis help, research paper guidance and mentoring for funded master's and PhD (Doctor of Philosophy) programs in the USA, for students worldwide.</p>
+        <p>Thesis and research paper guidance for students in Bangladesh and worldwide, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
         <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
       </div>
       <div>
         <h4>Pages</h4>
         <ul>
-          <li><a href="thesis.html">Thesis Paper package</a></li>
-          <li><a href="research.html">Research Paper package</a></li>
-          <li><a href="higher-studies.html">Higher Studies to the USA package</a></li>
+          <li><a href="local.html">Students in Bangladesh</a></li>
+          <li><a href="international.html">International students</a></li>
+          <li><a href="thesis.html">Thesis Service</a></li>
+          <li><a href="research.html">Research Paper Service</a></li>
+          <li><a href="higher-studies.html">Higher Studies Service</a></li>
           <li><a href="services.html">All prices</a></li>
           <li><a href="book.html">Book a free call</a></li>
           <li><a href="resources.html">Free resources</a></li>
@@ -187,26 +191,30 @@ SERVICES = [
         "We look at your profile together",
         "You leave with a plan for your next steps",
         "Online, on WhatsApp or a video call"], ""),
-    ("cv-review", "CV (Curriculum Vitae) review", "1,000", "BDT", [
-        "Written feedback on your academic CV",
-        "Structure, research section and wording"], ""),
-    ("sop-review", "SOP (Statement of Purpose) review", "1,500", "BDT", [
-        "One round of detailed written feedback",
-        "Story, research fit and clarity"], ""),
-    ("sop-coaching", "SOP coaching to a final draft", "5,000", "BDT", [
-        "Three rounds of feedback",
-        "From first draft to a final draft you are proud of",
-        "Your SOP stays in your own words"], "Most popular"),
-    ("lor-help", "LOR (Letter of Recommendation) draft help", "1,000", "BDT per letter", [
-        "Guidance on what your referee's letter should cover",
-        "Your referee finalises and signs the letter"], ""),
-    ("outreach", "Professor outreach package", "4,000", "BDT", [
-        "A shortlist of 15 professors whose research matches yours",
-        "Feedback on the emails you write to them"], ""),
-    ("full-mentoring", "Full mentoring for one intake", "25,000", "BDT, in three parts", [
-        "Shortlisting universities and professors",
-        "SOP, CV and LOR support for every application",
-        "Sending 20 highly tailored emails to American professors"], "Best value"),
+    ("shortlist", "University and Professor Shortlist", "2,500", "BDT", [
+        "10 funded programs that match your profile",
+        "Matching professors at each program",
+        "Deadlines, fees and test needs in one sheet"], ""),
+    ("outreach", "Professor Outreach", "8,000", "BDT", [
+        "20 highly tailored emails to American professors",
+        "Each one written around the professor's recent work",
+        "A follow-up plan for replies"], ""),
+    ("cv", "Academic CV Writing", "2,500", "BDT", [
+        "A research-focused academic CV (Curriculum Vitae)",
+        "Publications, projects and skills laid out clearly",
+        "One round of changes"], ""),
+    ("sop", "SOP Writing", "5,000", "BDT, first university", [
+        "SOP (Statement of Purpose) built around your research story",
+        "Tailored to the program and its professors",
+        "Each extra university: 1,500 BDT"], "Most popular"),
+    ("lor", "LOR Drafts", "1,500", "BDT per letter", [
+        "A draft LOR (Letter of Recommendation) for each referee",
+        "Based on your work with that referee",
+        "Your referee edits, finalises and signs it"], ""),
+    ("complete", "Complete USA Package", "25,000", "BDT, in three parts", [
+        "University and professor shortlist",
+        "20 tailored professor emails",
+        "Academic CV, SOP for up to 5 universities and 3 LOR drafts"], "Best value"),
 ]
 
 def price_cards(limit=None):
@@ -225,45 +233,52 @@ def price_cards(limit=None):
 </article>""")
     return "\n".join(cards)
 
-PACKAGES = [
+LOCAL_PACKAGES = [
     # id, name, bangla, price, unit, image, link, points
-    ("thesis", "Thesis Paper package", "থিসিস পেপার প্যাকেজ", THESIS_PRICE or "Ask for a quote", THESIS_UNIT if THESIS_PRICE else "", "reader.svg", "thesis.html", [
+    ("thesis", "Thesis Service", "থিসিস সার্ভিস", THESIS_PRICE or "Ask for a quote", THESIS_UNIT if THESIS_PRICE else "", "reader.svg", "thesis.html", [
         "Topic to final chapter", "Methods, data and analysis", "One-to-one, online"]),
-    ("research", "Research Paper package", "রিসার্চ পেপার প্যাকেজ", "600", "USD, total", "lab.svg", "research.html", [
+    ("research", "Research Paper Service", "রিসার্চ পেপার সার্ভিস", RESEARCH_PRICE, "USD, total", "lab.svg", "research.html", [
         "Literature review to publication", "Experiments, writing and submission", "Replies to reviewers"]),
-    ("higher-studies", "Higher Studies to the USA package", "উচ্চশিক্ষা (যুক্তরাষ্ট্র) প্যাকেজ", "25,000", "BDT, full mentoring", "pkg-usa.svg", "higher-studies.html", [
-        "20 tailored emails to American professors", "SOP (Statement of Purpose), CV and LOR (Letter of Recommendation)", "Single services from 1,000 BDT"]),
+    ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "25,000", "BDT, complete USA package", "pkg-usa.svg", "higher-studies.html", [
+        "USA, Europe, Canada, Australia, New Zealand", "Professor outreach, CV, SOP and LOR drafts", "Single services from 1,500 BDT"]),
+]
+INTL_PACKAGES = [
+    ("thesis-intl", "Thesis Paper", "", INTL_THESIS_PRICE or "Ask for a quote", "USD, total" if INTL_THESIS_PRICE else "", "intl-thesis.svg", "thesis.html", [
+        "Topic to final chapter", "Methods, data and analysis", "Online, in English"]),
+    ("research-intl", "Research Paper", "", RESEARCH_PRICE, "USD, total", "intl-research.svg", "research.html", [
+        "Literature review to publication", "Experiments, writing and submission", "Replies to reviewers"]),
 ]
 
-def package_cards(images=True):
+def package_cards(packages, images=True):
     out = []
-    for pid, name, bn, price, unit, img, link, pts in PACKAGES:
+    for pid, name, bn, price, unit, img, link, pts in packages:
         unit_html = f" <small>{unit}</small>" if unit else ""
         li = "".join(f"<li>{x}</li>" for x in pts)
         img_html = f'<img src="assets/{img}" alt="" loading="lazy">' if images else ""
         out.append(f"""<article class="card package-card">
   {img_html}
   <div class="package-body">
-    <p class="bn-inline">{bn}</p>
+    {f'<p class="bn-inline">{bn}</p>' if bn else ''}
     <h3>{name}</h3>
     <div class="price">{price}{unit_html}</div>
     <ul>{li}</ul>
-    <div class="btn-row"><a class="btn btn-navy" href="{link}">See the package</a><a class="btn btn-light" href="book.html?service={pid}">Book a free call</a></div>
+    <div class="btn-row"><a class="btn btn-navy" href="{link}">See the service</a><a class="btn btn-light" href="book.html?service={pid}">Book a free call</a></div>
   </div>
 </article>""")
     return "\n".join(out)
 
 def service_options():
-    opts = [("free-call", "Free 15-minute call"), ("thesis", "Thesis Paper package"), ("research", "Research Paper package"), ("higher-studies", "Higher Studies to the USA package")]
+    opts = [("free-call", "Free 15-minute call"), ("thesis", "Thesis Service"), ("research", "Research Paper Service"), ("higher-studies", "Higher Studies Service")]
     opts += [(sid, "Higher studies: " + name) for sid, name, *_ in SERVICES if sid != "free-call"]
+    opts += [("thesis-intl", "International: Thesis Paper"), ("research-intl", "International: Research Paper")]
     return "\n".join(f'<option value="{v}">{t}</option>' for v, t in opts)
 
 booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" rel="noopener">Pick a time on my calendar</a>'
                if BOOKING_URL else "")
 
 # ---------------- Home ----------------
-page("index.html", "ReseArchPro | Mentoring for funded master's and PhD study in the USA",
-     "ReseArchPro helps students worldwide plan funded master's and PhD applications in the USA: SOP and CV feedback, professor outreach coaching, LOR guidance and full mentoring.",
+page("index.html", "ReseArchPro | Thesis, research paper and higher studies mentoring",
+     "ReseArchPro: thesis and research paper guidance for students in Bangladesh and worldwide, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
 <section class="hero">
   <div class="container hero-grid">
@@ -271,7 +286,7 @@ f"""
       <h1>Your research and <span class="gold">study-abroad mentor</span></h1>
       <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
       <p class="bn-sub">একটি ফ্রি ১৫ মিনিটের কলে আপনার প্রোফাইল দেখে পরবর্তী ধাপের পরিকল্পনা করে দেব।</p>
-      <p class="lead">Thesis, research papers and funded master's or PhD (Doctor of Philosophy) study in the USA. I guide students in Bangladesh and around the world through every step, one to one.</p>
+      <p class="lead">Thesis and research paper guidance for students in Bangladesh and around the world, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="services.html">See services and prices</a>
@@ -285,9 +300,8 @@ f"""
     <div class="hero-card">
       <img class="hero-art" src="assets/network.svg" alt="Neural network illustration" width="420" height="300">
       <ul>
-        <li>Thesis Paper package</li>
-        <li>Research Paper package</li>
-        <li>Higher Studies to the USA package</li>
+        <li><a href="local.html">Students in Bangladesh</a>: thesis, research papers, higher studies</li>
+        <li><a href="international.html">International students</a>: thesis and research papers</li>
       </ul>
     </div>
   </div>
@@ -296,10 +310,27 @@ f"""
 
 <section class="soft">
   <div class="container">
-    <h2>Three packages</h2>
-    <p class="section-intro">Pick the package that fits where you are. Every package's scope is agreed in writing before we start.</p>
-    <div class="package-grid">
-{package_cards()}
+    <h2>Where are you studying from?</h2>
+    <p class="section-intro">Choose your group to see the services and prices for you.</p>
+    <div class="audience-grid">
+      <a class="card audience" href="local.html">
+        <img src="assets/aud-bd.svg" alt="Bangladesh flag and graduation cap" loading="lazy">
+        <div class="audience-body">
+          <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
+          <h3>Students in Bangladesh</h3>
+          <ul><li>Thesis Service</li><li>Research Paper Service</li><li>Higher Studies Service: USA, Europe, Canada, Australia, New Zealand</li></ul>
+          <span class="btn btn-navy">See services in BDT</span>
+        </div>
+      </a>
+      <a class="card audience" href="international.html">
+        <img src="assets/aud-world.svg" alt="Globe with connections around the world" loading="lazy">
+        <div class="audience-body">
+          <p class="bn-inline">&nbsp;</p>
+          <h3>International students</h3>
+          <ul><li>Thesis Paper</li><li>Research Paper</li><li>Online, one to one, in English</li></ul>
+          <span class="btn btn-navy">See services in USD</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -315,7 +346,7 @@ f"""
       <div class="research-price card">
         <span class="badge">For thesis and research papers</span>
         <p>Every step, from choosing a topic to answering reviewers.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper package</a><a class="btn btn-light" href="thesis.html">Thesis Paper package</a></div>
+        <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Service</a><a class="btn btn-light" href="thesis.html">Thesis Service</a></div>
       </div>
     </div>
     <img class="research-path" src="assets/research-path.svg" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="250" loading="lazy">
@@ -359,7 +390,7 @@ f"""
       <ul class="list-check">
         <li>You're a final-year student or graduate, in Bangladesh or anywhere else.</li>
         <li>You're writing a thesis or a research paper and feel stuck.</li>
-        <li>You want a funded master's or PhD in the USA, but don't know where to start.</li>
+        <li>You want a funded master's or PhD abroad, but don't know where to start.</li>
         <li>You've emailed professors and heard nothing back.</li>
         <li>Your SOP feels generic and you're not sure how to fix it.</li>
       </ul>
@@ -367,7 +398,7 @@ f"""
     <div class="card">
       <span class="badge">Launch offer</span>
       <h3>Launch prices for my first 10 students</h3>
-      <p>Single services start at 1,000 BDT, and the first call is always free.</p>
+      <p>Higher studies services start at 1,500 BDT, and the first call is always free.</p>
       <a class="btn btn-gold" href="services.html">See the prices</a>
     </div>
   </div>
@@ -403,14 +434,69 @@ f"""
 """)
 
 
+
+# ---------------- Bangladesh (local) ----------------
+page("local.html", "Students in Bangladesh",
+     "ReseArchPro services for students in Bangladesh: Thesis Service, Research Paper Service and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
+    <h1>Services for students in Bangladesh</h1>
+    <p>Thesis help, research paper guidance and higher studies mentoring, with prices in BDT (Bangladeshi taka) and payment by bKash or Nagad.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="package-grid">
+{package_cards(LOCAL_PACKAGES)}
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Not sure which service fits?</h2>
+    <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
+    <a class="btn btn-gold" href="book.html">Book a free call</a>
+  </div>
+</section>
+""")
+
+# ---------------- International ----------------
+page("international.html", "International students",
+     "ReseArchPro for international students: thesis and research paper guidance, online and one to one.",
+f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Services for international students</h1>
+    <p>Thesis and research paper guidance, online and one to one, wherever you study. Prices in USD.</p>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="package-grid package-grid-2">
+{package_cards(INTL_PACKAGES)}
+    </div>
+    <p class="muted" style="margin-top:20px">Sessions run online over WhatsApp or a video call. Message me on WhatsApp to arrange payment.</p>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container">
+    <h2>Start with a free 15-minute call</h2>
+    <p>Tell me about your thesis or paper and I'll suggest a plan.</p>
+    <a class="btn btn-gold" href="book.html?service=research-intl">Book a free call</a>
+  </div>
+</section>
+""")
+
 # ---------------- Research ----------------
-page("research.html", "Research Paper package",
+page("research.html", "Research Paper Service",
      "ReseArchPro research paper guidance: from topic and literature review to methodology, experiments, writing and answering reviewers. 600 USD in total.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
-    <h1>Research Paper package: from literature review to publication</h1>
+    <h1>Research Paper Service: from literature review to publication</h1>
     <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service=research">Book a free call</a>
@@ -440,8 +526,8 @@ f"""
       </ul>
     </div>
     <div class="card price-card featured">
-      <span class="badge">Research Paper package</span>
-      <div class="price">600 <small>USD, total</small></div>
+      <span class="badge">Research Paper Service</span>
+      <div class="price">{RESEARCH_PRICE} <small>USD, total</small></div>
       <p>From literature review to publishing your research paper. Scope agreed in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service=research">Book your free call</a>
     </div>
@@ -468,13 +554,14 @@ TSTEPS = [
     ("Writing the chapters", "থিসিস লেখা", "Write every chapter clearly, from introduction to conclusion."),
 ]
 thesis_price = (THESIS_PRICE + f" <small>{THESIS_UNIT}</small>") if THESIS_PRICE else "Ask for a quote"
-page("thesis.html", "Thesis Paper package",
+intl_thesis_price = (INTL_THESIS_PRICE + " <small>USD, total</small>") if INTL_THESIS_PRICE else "Ask for a quote"
+page("thesis.html", "Thesis Service",
      "ReseArchPro Thesis Paper package: help with your thesis from topic and proposal to literature review, methodology, experiments, analysis and writing.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">থিসিস নিয়ে চিন্তিত? একা লড়ার দরকার নেই।</p>
-    <h1>Thesis Paper package</h1>
+    <h1>Thesis Service</h1>
     <p>From choosing a topic to writing the final chapter, I work with you through every stage of your undergraduate or master's thesis.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service=thesis">Book a free call</a>
@@ -501,8 +588,8 @@ f"""
       </ul>
     </div>
     <div class="card price-card featured">
-      <span class="badge">Thesis Paper package</span>
-      <div class="price">{thesis_price}</div>
+      <span class="badge">Thesis Service</span>
+      <div class="price-split"><div><small>In Bangladesh</small><div class="price">{thesis_price}</div></div><div><small>International</small><div class="price">{intl_thesis_price}</div></div></div>
       <p>Every stage, from topic to final chapter. Scope agreed in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service=thesis">Book your free call</a>
     </div>
@@ -518,70 +605,80 @@ f"""
 """)
 
 # ---------------- Higher studies ----------------
-page("higher-studies.html", "Higher Studies to the USA package",
-     "ReseArchPro Higher Studies to the USA package: shortlisting, SOP, CV and LOR help, 20 tailored professor emails and full mentoring for funded master's and PhD study.",
+DESTINATIONS = [
+    ("USA", "Funded master's and PhD (Doctor of Philosophy) programs, RA (Research Assistant) and TA (Teaching Assistant) funding", "#13244d"),
+    ("Europe", "Funded PhD posts and scholarship master's programs", "#1f4580"),
+    ("Canada", "Research-based master's and PhD programs with funding", "#c0392b"),
+    ("Australia", "Research degrees and scholarships", "#0b6e4f"),
+    ("New Zealand", "Research degrees and scholarships", "#3b78b8"),
+]
+dest_html = "".join(f'<div class="dest" style="border-top-color:{c}"><h3>{n}</h3><p>{d}</p></div>' for n, d, c in DESTINATIONS)
+page("higher-studies.html", "Higher Studies Service",
+     "ReseArchPro Higher Studies Service for students in Bangladesh: USA, Europe, Canada, Australia and New Zealand. Professor outreach, academic CV, SOP and LOR drafts, and a complete USA package.",
 f"""
 <section class="page-hero">
   <div class="container">
-    <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
-    <h1>Higher Studies to the USA package</h1>
-    <p>Funded master's and PhD (Doctor of Philosophy) applications, step by step: shortlisting, your profile, professor outreach and strong applications.</p>
+    <p class="bn">বিদেশে ফুল ফান্ডেড পিএইচডি বা মাস্টার্স করতে চান?</p>
+    <h1>Higher Studies Service</h1>
+    <p>For students in Bangladesh aiming at funded study in the USA, Europe, Canada, Australia or New Zealand.</p>
     <div class="btn-row" style="margin-top:22px">
-      <a class="btn btn-gold" href="book.html?service=full-mentoring">Book a free call</a>
+      <a class="btn btn-gold" href="book.html?service=higher-studies">Book a free call</a>
     </div>
   </div>
 </section>
 <section>
   <div class="container">
-    <h2>Your road to the USA</h2>
-    <img class="roadmap" src="assets/roadmap.svg" alt="Roadmap: 1 shortlist, 2 profile, 3 outreach, 4 apply" width="960" height="300">
-    <ol class="steps">
-      <li><h3>Shortlist</h3><p>Funded programs and professors that match your profile.</p></li>
-      <li><h3>Profile</h3><p>A strong SOP (Statement of Purpose), CV and LOR (Letter of Recommendation) plan.</p></li>
-      <li><h3>Outreach</h3><p>Highly tailored emails to American professors.</p></li>
-      <li><h3>Apply</h3><p>Strong, complete applications.</p></li>
-    </ol>
+    <h2>Five destinations</h2>
+    <div class="dest-grid">{dest_html}</div>
   </div>
 </section>
 <section class="soft">
   <div class="container">
-    <h2>Choose what you need</h2>
-    <p class="section-intro">Launch prices for my first 10 students, in BDT (Bangladeshi taka).</p>
+    <h2>USA services and prices</h2>
+    <p class="section-intro">Launch prices in BDT (Bangladeshi taka). Pick single services or the Complete USA Package.</p>
+    <img class="roadmap" src="assets/roadmap.svg" alt="Roadmap: 1 shortlist, 2 profile, 3 outreach, 4 apply" width="960" height="300">
     <div class="grid grid-3">
 {price_cards()}
     </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2>Europe, Canada, Australia and New Zealand</h2>
+    <p class="section-intro">The same services and prices apply. The shortlist covers each country's own funded programs and scholarships, and the CV and SOP follow that country's style.</p>
+    <a class="btn btn-navy" href="book.html?service=higher-studies">Ask about your country</a>
   </div>
 </section>
 <section class="cta-band">
   <div class="container">
     <h2>Start with a free 15-minute call</h2>
     <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
-    <a class="btn btn-gold" href="book.html">Book a free call</a>
+    <a class="btn btn-gold" href="book.html?service=higher-studies">Book a free call</a>
   </div>
 </section>
 """)
 
 # ---------------- Services ----------------
-page("services.html", "Packages and prices",
-     "ReseArchPro packages and prices: Thesis Paper package, Research Paper package and Higher Studies to the USA package.",
+page("services.html", "Prices",
+     "ReseArchPro prices for students in Bangladesh (BDT) and international students (USD).",
 f"""
 <section class="page-hero">
   <div class="container">
-    <h1>Packages and prices</h1>
-    <p>Three packages. Every package's scope is confirmed in writing before we start.</p>
+    <h1>Prices</h1>
+    <p>Students in Bangladesh pay in BDT (Bangladeshi taka). International students pay in USD. Every service's scope is confirmed in writing before we start.</p>
   </div>
 </section>
 <section>
   <div class="container">
+    <h2>Students in Bangladesh</h2>
     <div class="package-grid">
-{package_cards(images=False)}
+{package_cards(LOCAL_PACKAGES, images=False)}
     </div>
   </div>
 </section>
 <section class="soft">
   <div class="container">
-    <h2>Higher Studies to the USA: prices</h2>
-    <p class="section-intro">Launch prices for my first 10 students, in BDT (Bangladeshi taka).</p>
+    <h2>Higher Studies Service: USA prices</h2>
     <div class="grid grid-3">
 {price_cards()}
     </div>
@@ -589,20 +686,27 @@ f"""
 </section>
 <section>
   <div class="container">
+    <h2>International students</h2>
+    <div class="package-grid package-grid-2">
+{package_cards(INTL_PACKAGES, images=False)}
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="container">
     <h2>How payment works</h2>
     <ul class="list-check">
-      <li>We agree the package and its scope in writing first.</li>
+      <li>We agree the service and its scope in writing first.</li>
       <li>In Bangladesh, you pay by bKash or Nagad. I share the payment number directly with you on WhatsApp.</li>
       <li>Outside Bangladesh? Message me on WhatsApp and we'll arrange payment.</li>
-      <li>Full mentoring is paid in three parts as we move through the intake.</li>
-      <li>Prices are package prices, not hourly rates.</li>
+      <li>The Complete USA Package is paid in three parts as we move through the intake.</li>
     </ul>
   </div>
 </section>
 <section class="cta-band">
   <div class="container">
-    <h2>Not sure which package fits?</h2>
-    <p>Book the free call and I'll suggest the smallest package that gets you where you want to go.</p>
+    <h2>Not sure which service fits?</h2>
+    <p>Book the free call and I'll suggest what you actually need.</p>
     <a class="btn btn-gold" href="book.html">Book a free call</a>
   </div>
 </section>
@@ -624,6 +728,12 @@ f"""
       <h2 class="mt-0">Your details</h2>
       <form data-wa="Hi Junaid, I would like to book a free 15-minute call with ReseArchPro.">
         <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="based">Where you're based</label>
+          <select id="based" name="based" required>
+            <option value="">Choose one</option>
+            <option>Bangladesh</option>
+            <option>Another country</option>
+          </select></div>
         <div class="field"><label for="level">Where you are now</label>
           <select id="level" name="level" required>
             <option value="">Choose one</option>
@@ -635,11 +745,16 @@ f"""
         <div class="field"><label for="goal">What you're aiming for</label>
           <select id="goal" name="goal" required>
             <option value="">Choose one</option>
-            <option>Master's in the USA</option>
-            <option>PhD (Doctor of Philosophy) in the USA</option>
+            <option>Master's abroad</option>
+            <option>PhD (Doctor of Philosophy) abroad</option>
             <option>Help with my thesis</option>
             <option>Help with a research paper</option>
             <option>Not sure yet</option>
+          </select></div>
+        <div class="field"><label for="dest">Destination, for higher studies (optional)</label>
+          <select id="dest" name="dest">
+            <option value="">Choose one</option>
+            <option>USA</option><option>Europe</option><option>Canada</option><option>Australia</option><option>New Zealand</option>
           </select></div>
         <div class="field"><label for="field">Your subject or field</label><input id="field" name="field" placeholder="For example, Computer Science" required></div>
         <div class="field"><label for="intake">Target intake (optional)</label><input id="intake" name="intake" placeholder="For example, Fall 2027"></div>
