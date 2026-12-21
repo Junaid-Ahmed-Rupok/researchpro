@@ -465,3 +465,4 @@ html[lang="en"] .bn, html[lang="en"] .bn-light, html[lang="en"] .bn-dark, html[l
   .founder-card { grid-template-columns: 1fr; padding: 24px; }
   .founder-mark { width: 84px; height: 84px; font-size: 1.9rem; }
 }
+@media (max-width: 880px) { .about-hero { padding-bottom: 72px; } }
