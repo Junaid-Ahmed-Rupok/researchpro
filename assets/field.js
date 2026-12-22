@@ -6,7 +6,14 @@
 (function () {
   var cv = document.createElement("canvas"); cv.className = "contours"; cv.setAttribute("aria-hidden", "true");
   var gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
-  if (!gl || !gl.getExtension("OES_standard_derivatives")) return;
+  // Devices without WebGL get a drawn version of the same lines, which drifts as the page scrolls
+  function plain() {
+    var d = document.createElement("div"); d.className = "contours contours-plain"; d.setAttribute("aria-hidden", "true"); document.body.insertBefore(d, document.body.firstChild);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function move() { var y = "0 " + -Math.round(window.pageYOffset * 0.35) + "px"; d.style.webkitMaskPosition = y; d.style.maskPosition = y; }
+    window.addEventListener("scroll", move, { passive: true }); move();
+  }
+  if (!gl || !gl.getExtension("OES_standard_derivatives")) return plain();
   var vs = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   var fs = "#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform vec2 r;uniform float t,s,b;uniform vec3 c;" +
     "float n1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}" +
@@ -21,7 +28,7 @@
     "gl_FragColor=vec4(base+c*l*(.075+.075*five+.06*sh)*(.65+.5*b),1.);}";
   function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return plain();
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
   var U = {}; "r t s b c".split(" ").forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });

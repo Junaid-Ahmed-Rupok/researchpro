@@ -1226,3 +1226,7 @@ body[class] #main .trail a.trail-a[aria-current] { color: var(--accent); }
 body[class] #main .dest-pkg { border-top-color: var(--accent) !important; }
 #main h1, #main h2, .next-q { text-wrap: balance; }
 .nowrap { white-space: nowrap; }
+.contours-plain { background: var(--accent); -webkit-mask: url("contours.webp") 0 0 / 1300px 1300px repeat; mask: url("contours.webp") 0 0 / 1300px 1300px repeat; opacity: .13; animation: field-breath 10s ease-in-out infinite; }
+@keyframes field-breath { 50% { opacity: .2; } }
+.calm .contours-plain { animation: none; }
+@media (prefers-reduced-motion: reduce) { .contours-plain { animation: none; } }
