@@ -15,7 +15,7 @@
   }
   if (!gl || !gl.getExtension("OES_standard_derivatives")) return plain();
   var vs = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
-  var fs = "#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform vec2 r;uniform float t,s,b;uniform vec3 c;" +
+  var fs = "#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform vec2 r;uniform float t,s,b,m;uniform vec3 c;" +
     "float n1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}" +
     "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(n1(i),n1(i+vec2(1,0)),f.x),mix(n1(i+vec2(0,1)),n1(i+vec2(1,1)),f.x),f.y);}" +
     // Each octave is 0.66 as strong as the last (2^-0.6), which gives contour lines a dimension near 1.4
@@ -25,16 +25,21 @@
     "float z=h*17.-t*.05-s*.9,w=max(fwidth(z),.0001),l=1.-smoothstep(0.,1.25,abs(fract(z-.5)-.5)/w);l*=1.-smoothstep(.35,.9,w);" +
     "float five=step(.8,fract(floor(z+.001)/5.+.01));float sh=smoothstep(.25,.75,h);" +
     "vec3 base=mix(vec3(.066,.063,.058),vec3(.098,.093,.084),sh)+c*.05*sh*sh*(.6+.6*b);" +
-    "gl_FragColor=vec4(base+c*l*(.075+.075*five+.06*sh)*(.65+.5*b),1.);}";
+    "vec3 day=mix(vec3(.957,.933,.886),vec3(.976,.957,.918),sh);" +
+    "float k2=l*(.075+.075*five+.06*sh)*(.65+.5*b);gl_FragColor=vec4(mix(base+c*k2,mix(day,c,k2*1.5),m),1.);}";
   function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return plain();
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-  var U = {}; "r t s b c".split(" ").forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+  var U = {}; "r t s b c m".split(" ").forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
   document.body.insertBefore(cv, document.body.firstChild);
-  var hex = (getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#e2b866").slice(1);
-  gl.uniform3f(U.c, parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
+  function colours() {
+    var hex = (getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#e2b866").slice(1);
+    gl.uniform3f(U.c, parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
+    gl.uniform1f(U.m, document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0);
+  }
+  colours(); document.addEventListener("rp-theme", function () { colours(); paint(); });
   var still = window.matchMedia("(prefers-reduced-motion: reduce)"), root = document.documentElement;
   // The clock carries on from page to page, so the lines do not jump
   var t0 = 0; try { t0 = +sessionStorage.getItem("rp-t") || 0; } catch (e) {}

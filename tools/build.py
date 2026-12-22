@@ -110,6 +110,15 @@ def next_page(filename):
   </div>
 </section>"""
 
+SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>'
+MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+# Visitor counter (GoatCounter: free, no cookies). Put the code chosen at goatcounter.com between the quotes to turn it on.
+GOATCOUNTER_CODE = ""
+def counter():
+    if not GOATCOUNTER_CODE:
+        return ""
+    return f'<script data-goatcounter="https://{GOATCOUNTER_CODE}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+
 _SECTION = ["common"]
 def set_section(name):
     _SECTION[0] = name
@@ -136,6 +145,7 @@ def page(filename, title, description, body):
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-image.jpg?v={_ver('og-image.jpg')}">
 <meta name="theme-color" content="#171614">
+<script>try{{if(localStorage.getItem("rp-theme")==="light"){{document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#fbf7ee"}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v={_ver('favicon-32.png')}">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v={_ver('icon-180.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,6 +163,7 @@ def page(filename, title, description, body):
       <span>ReseArch<span class="brand-pro">Pro</span></span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language"><a href="{filename}" lang="en" aria-current="true">EN</a><a href="bn/{filename}" lang="bn">BN</a></div>
+    <button class="theme-toggle" type="button" aria-label="Switch between dark and light mode"><span class="t-sun">{SUN}</span><span class="t-moon">{MOON}</span></button>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
@@ -196,7 +207,7 @@ def page(filename, title, description, body):
 <script src="assets/field.js?v={FIELD_V}"></script>
 <script src="assets/site.js?v={JS_V}"></script>
 <script src="assets/chat.js?v={CHAT_V}" defer></script>{scene_scripts(filename)}
-</body>
+{counter()}</body>
 </html>
 """
     # Button wording in the visitor's own voice, and a reassurance line under every closing call to action
@@ -206,9 +217,10 @@ def page(filename, title, description, body):
                 "intl-thesis.html": "International students", "intl-research.html": "International students", "book.html": "Free first call",
                 "contact.html": "Get in touch", "resources.html": "Free guides", "services.html": "Our services",
                 "404.html": "Page not found"}
+    PARENT = {"thesis.html": "local.html", "research.html": "local.html", "higher-studies.html": "local.html", "intl-thesis.html": "international.html", "intl-research.html": "international.html"}
     if filename in EYEBROWS and '<section class="page-hero' in html:
         html = re.sub(r'(<section class="page-hero[^"]*">(?:(?!</section>).)*?)(<h1)',
-                      lambda m: m.group(1) + f'<p class="hero-eyebrow">{EYEBROWS[filename]}</p>\n    ' + m.group(2), html, count=1, flags=re.S)
+                      lambda m: m.group(1) + (f'<a class="hero-eyebrow back" href="{PARENT[filename]}">{EYEBROWS[filename]}</a>' if filename in PARENT else f'<p class="hero-eyebrow">{EYEBROWS[filename]}</p>') + '\n    ' + m.group(2), html, count=1, flags=re.S)
     html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
     html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
                   lambda m: m.group(1) + '\n    <p class="reassure">Free · 15 minutes · No obligation</p>' + m.group(2), html, flags=re.S)
@@ -861,18 +873,20 @@ f"""
             <option>Help with a research paper</option>
             <option>Not sure yet</option>
           </select></div>
-        <div class="field"><label for="dest">Destination, for higher studies (optional)</label>
-          <select id="dest" name="dest">
-            <option value="">Choose one</option>
-            <option>USA</option><option>Europe</option><option>Canada</option><option>Australia</option><option>New Zealand</option>
-          </select></div>
         <div class="field"><label for="field">Your subject or field</label><input id="field" name="field" placeholder="For example, Computer Science" required></div>
-        <div class="field"><label for="intake">Target intake (optional)</label><input id="intake" name="intake" placeholder="For example, Fall 2027"></div>
         <div class="field"><label for="service">Service you're interested in</label>
           <select id="service" name="service">
 {service_options()}
           </select></div>
-        <div class="field"><label for="time">Days and times that suit you (optional)</label><input id="time" name="time" placeholder="For example, weekdays after 8 PM"></div>
+        <details class="more-fields"><summary>Add more details (optional)</summary>
+        <div class="field"><label for="dest">Destination, for higher studies</label>
+          <select id="dest" name="dest">
+            <option value="">Choose one</option>
+            <option>USA</option><option>Europe</option><option>Canada</option><option>Australia</option><option>New Zealand</option>
+          </select></div>
+        <div class="field"><label for="intake">Target intake</label><input id="intake" name="intake" placeholder="For example, Fall 2027"></div>
+        <div class="field"><label for="time">Days and times that suit you</label><input id="time" name="time" placeholder="For example, weekdays after 8 PM"></div>
+        </details>
         <button class="btn btn-wa" type="submit">{WA_ICON} Send on WhatsApp</button>
         <p class="form-hint">Opens WhatsApp. Nothing is stored here.</p>
       </form>

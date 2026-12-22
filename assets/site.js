@@ -12,6 +12,24 @@
     });
   }
 
+  // Escape closes the phone menu
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav && nav.classList.contains("open")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+  });
+
+  // Dark and light mode; the choice is remembered on this device
+  var theme = document.querySelector(".theme-toggle"), rootEl = document.documentElement;
+  if (theme) theme.addEventListener("click", function () {
+    var light = rootEl.getAttribute("data-theme") !== "light";
+    function apply() {
+      if (light) rootEl.setAttribute("data-theme", "light"); else rootEl.removeAttribute("data-theme");
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? "#fbf7ee" : "#171614";
+      document.dispatchEvent(new Event("rp-theme"));
+    }
+    try { localStorage.setItem("rp-theme", light ? "light" : "dark"); } catch (e) {}
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply); else apply();
+  });
+
   // Footer year
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
@@ -31,7 +49,7 @@
         if (!el.name || !el.value) return;
         var label = form.querySelector('label[for="' + el.id + '"]');
         var name = label ? label.textContent.replace(/\s*\(optional\)\s*/i, "").trim() : el.name;
-        lines.push(name + ": " + el.value.trim());
+        lines.push(name + ": " + (el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value).trim());
       });
       window.open(waLink(lines.join("\n")), "_blank", "noopener");
     });
