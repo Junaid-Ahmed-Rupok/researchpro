@@ -32,27 +32,28 @@
   function ring(from, to, alpha) {
     ctx.beginPath();
     for (var i = 0; i <= 60; i++) { var p = orbit(from + (to - from) * i / 60); ctx.lineTo(p[0], p[1]); }
-    ctx.strokeStyle = "rgba(240,180,41," + alpha + ")"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = (document.documentElement.getAttribute("data-theme") === "light" ? "rgba(176,120,16," : "rgba(240,180,41,") + alpha + ")"; ctx.lineWidth = 1.2; ctx.stroke();
   }
   function draw() {
+    var day = document.documentElement.getAttribute("data-theme") === "light";
     var R = H * 0.36, cx = W / 2, cy = H / 2, spin = clock * TAU / 48 - 1.4, i, p, g;
     var breath = 0.5 + 0.5 * Math.sin(clock * TAU / 8);
     ctx.clearRect(0, 0, W, H);
 
     // Breathing halo
     g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * (1.5 + 0.18 * breath));
-    g.addColorStop(0, "rgba(64,214,168," + (0.3 + 0.14 * breath) + ")"); g.addColorStop(1, "rgba(64,214,168,0)");
+    g.addColorStop(0, "rgba(64,214,168," + (day ? 0.42 : 0.3 + 0.14 * breath) + ")"); g.addColorStop(1, "rgba(64,214,168,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     ring(Math.PI, TAU, 0.28);
 
     // Globe
     g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R);
-    g.addColorStop(0, "#33524a"); g.addColorStop(0.6, "#1c302b"); g.addColorStop(1, "#0e1715");
+    g.addColorStop(0, day ? "#2f8f76" : "#33524a"); g.addColorStop(0.6, day ? "#1c6a58" : "#1c302b"); g.addColorStop(1, day ? "#0f4a3e" : "#0e1715");
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = g; ctx.fill();
     ctx.strokeStyle = "rgba(120,235,200,0.5)"; ctx.lineWidth = 1; ctx.stroke();
     var dot = Math.max(0.8, R / 74);
-    ctx.fillStyle = "#7ff0c8";
+    ctx.fillStyle = day ? "#c9f5e2" : "#7ff0c8";
     for (i = 0; i < P.length; i += 2) {
       p = project(P[i], P[i + 1], spin);
       if (p[2] < 0.04) continue;
@@ -110,4 +111,5 @@
   }
   stage.classList.add("live");
   size(); draw(); run();
+  document.addEventListener("rp-theme", function () { draw(); });
 })();

@@ -1157,7 +1157,7 @@ body.page-higher-studies { --accent: #f2a65c; } body.page-resources { --accent: 
 body.page-faq { --accent: #84ccb9; } body.page-about { --accent: #e6ad90; }
 body.page-contact { --accent: #ddb48a; }
 .contours { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
-#main, .site-footer { position: relative; z-index: 1; } .site-header { z-index: 50; background: rgba(19,18,16,.97); }
+#main, .site-footer { position: relative; z-index: 1; } .site-header { z-index: 50; background: #131210; }
 body[class] #main { --accent: inherit; background: none; }
 .site-footer { background: rgba(14,13,12,.88); }
 /* Type */
@@ -1264,7 +1264,7 @@ section[id], article[id] { scroll-margin-top: 84px; }
 [data-theme="light"] body.page-higher-studies { --accent: #9a4a0c; } [data-theme="light"] body.page-resources { --accent: #625c0e; }
 [data-theme="light"] body.page-faq { --accent: #1a6a5a; } [data-theme="light"] body.page-about { --accent: #93492a; } [data-theme="light"] body.page-contact { --accent: #85521f; }
 [data-theme="light"] .contours-plain { opacity: .13; animation: none; }
-[data-theme="light"] .site-header { background: rgba(251,247,238,.97); color: #26221b; box-shadow: 0 1px 0 rgba(70,50,15,.18); }
+[data-theme="light"] .site-header { background: #fbf7ee; color: #26221b; box-shadow: 0 1px 0 rgba(70,50,15,.18); }
 [data-theme="light"] .site-header .brand, [data-theme="light"] .main-nav a, [data-theme="light"] .lang-switch a, [data-theme="light"] .nav-toggle, [data-theme="light"] .theme-toggle { color: #26221b; }
 [data-theme="light"] .brand-pro { color: #0f7a57; }
 [data-theme="light"] .lang-switch, [data-theme="light"] .nav-toggle, [data-theme="light"] .theme-toggle { border-color: rgba(70,50,15,.4); }
@@ -1303,17 +1303,12 @@ section[id], article[id] { scroll-margin-top: 84px; }
 [data-theme="light"] body[class] #main .tier-table :is(tr, th, td) { border-color: rgba(70,50,15,.16); } [data-theme="light"] #main .tier-table tr:nth-child(odd) { background: rgba(70,50,15,.06); }
 [data-theme="light"] #main .guide .tidy li::before { background: rgba(20,115,90,.14); color: #14654f; } [data-theme="light"] #main .guide .tidy.mistakes li::before { background: rgba(176,48,75,.12); color: #a02a44; }
 [data-theme="light"] body[class] #main .guide .glossary .term.on { background: #fae3c8; border-left-color: #b85c12; } [data-theme="light"] #main .timeline li::before { background: #fbf1d9; border-color: #fff; }
-[data-theme="light"] #main .steps-img .step-img, [data-theme="light"] #main .steps-img li:nth-child(even) .step-img { filter: sepia(.8) saturate(.75); mix-blend-mode: multiply; background: transparent; border-bottom-color: rgba(70,50,15,.14); }
-[data-theme="light"] #main .steps-img .step-img:is([src*="step-idea"], [src*="theorems"]) { filter: invert(1) hue-rotate(180deg) sepia(.6); mix-blend-mode: multiply; }
 [data-theme="light"] #main .roadmap { filter: sepia(.9) saturate(.8); mix-blend-mode: multiply; }
 [data-theme="light"] .next-page { border-top-color: rgba(70,50,15,.18); } [data-theme="light"] .next-q { color: #26221b; } [data-theme="light"] .next-link:hover .next-q { color: var(--accent); }
 [data-theme="light"] body[class] #main .trail a.trail-a { color: #665c4b; } [data-theme="light"] body[class] #main .trail a.trail-a.seen { color: #26221b; } [data-theme="light"] body[class] #main .trail a.trail-a[aria-current] { color: var(--accent); }
-/* Moving title pictures drawn in light colours are turned dark for paper */
-[data-theme="light"] canvas:is([data-scene="vortex"], [data-scene="rivers"], [data-scene="aurora"], [data-scene="bubbles"], [data-scene="clock15"], [data-scene="rosette"], [data-scene="tunnel"], [data-scene="drift"], [data-scene="pendulums"], [data-scene="fork"], [data-scene="sunflower"]) { filter: invert(1) hue-rotate(180deg) saturate(1.5); }
 [data-theme="light"] .chat-panel, [data-theme="light"] .chat-form, [data-theme="light"] .chat-chips, [data-theme="light"] .chat-foot { background: #fbf7ee !important; color: #26221b; } [data-theme="light"] .chat-log { background: #f4eee2 !important; }
 [data-theme="light"] .chat-bot { background: #fffdf8; border-color: rgba(70,50,15,.18); color: #26221b; } [data-theme="light"] .chat-bot a { color: #855a0c; } [data-theme="light"] .chat-foot { color: #554d3f; }
 [data-theme="light"] .chat-chips button { background: rgba(70,50,15,.07); border-color: rgba(70,50,15,.25); color: #26221b; } [data-theme="light"] .chat-form input { color-scheme: light; background: #fffdf8 !important; color: #26221b; border-color: rgba(70,50,15,.42); }
-[data-theme="light"] canvas[data-scene="voice"] { filter: brightness(.82) saturate(1.3); }
 [data-theme="light"] body[class] #main .page-hero p a, [data-theme="light"] body[class] #main .page-hero p a.nowrap { color: var(--accent) !important; }
 @media (max-width: 600px) { [data-theme="light"] .theme-toggle .t-moon { display: grid; } }
 @media (max-width: 380px) { .site-header .lang-switch a[aria-current="true"] { display: none; } .site-header .brand { font-size: 1rem; } }
@@ -1324,3 +1319,25 @@ section[id], article[id] { scroll-margin-top: 84px; }
 body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after, .contours-plain { animation: none !important; }
 .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after { display: none; }
 @media (min-width: 881px) { canvas[data-scene="road"] { -webkit-mask-image: linear-gradient(90deg, transparent 53%, #000 72%); mask-image: linear-gradient(90deg, transparent 53%, #000 72%); } }
+
+/* Light mode pictures: daylight backgrounds behind the card scenes */
+[data-theme="light"] .scene-thesis { background: radial-gradient(circle at 50% 78%, #fbe7b4 0%, #f4e2bd 55%, #ecd9b4 100%); }
+[data-theme="light"] .scene-research { background: radial-gradient(circle at 50% 50%, #e6f4ea 0%, #d3e9db 60%, #c4dfcf 100%); }
+[data-theme="light"] .scene-balloons { background: linear-gradient(180deg, #f6d9a2 0%, #fbe9c8 65%, #fdf3de 100%); }
+[data-theme="light"] .scene-talk { background: radial-gradient(circle at 50% 50%, #e2f3e8 0%, #cbe5d6 100%); }
+[data-theme="light"] .scene-scale { background: radial-gradient(circle at 50% 50%, #fdeec6 0%, #f0dbb0 100%); }
+[data-theme="light"] .scene-tree { background: linear-gradient(180deg, #f3ecd2 0%, #dcebd8 65%, #bcdcc6 100%); }
+[data-theme="light"] .scene-blueprint { background: linear-gradient(135deg, #f7e5c0 0%, #ecd8b4 100%); }
+[data-theme="light"] .scene-silk { background: radial-gradient(circle at 50% 50%, #fdf0cf 0%, #f3dcae 100%); }
+[data-theme="light"] .scene-gem { background: radial-gradient(circle at 50% 50%, #fdeee0 0%, #f2d8c2 100%); }
+[data-theme="light"] .scene-moons { background: linear-gradient(180deg, #4b392f 0%, #7d5c45 60%, #b58763 100%); }
+[data-theme="light"] .scene-lanterns { background: linear-gradient(180deg, #57423a 0%, #96634a 45%, #dc9058 76%, #4f4338 76%); }
+[data-theme="light"] body[class] .scene-globe, [data-theme="light"] body[class] .audience .orbit { background: radial-gradient(circle at 50% 50%, #eef7ee 0%, #dcebdd 55%, #cfe2d2 100%); }
+[data-theme="light"] #main .steps-img .step-img, [data-theme="light"] #main .steps-img li:nth-child(even) .step-img { filter: grayscale(1) contrast(1.1) sepia(.5) brightness(1.05); mix-blend-mode: multiply; background: transparent; border-bottom-color: rgba(70,50,15,.14); }
+[data-theme="light"] #main .steps-img .step-img:is([src*="step-idea"], [src*="theorems"]) { filter: invert(1) grayscale(1) contrast(1.4) sepia(.5) brightness(1.1); mix-blend-mode: multiply; }
+[data-theme="light"] #main .roadmap { filter: grayscale(1) contrast(1.25) sepia(.5) brightness(1.05); }
+[data-theme="light"] body[class] #main .btn-gold, [data-theme="light"] body[class] #main .light-path b { box-shadow: 0 4px 12px rgba(140,95,15,.2); }
+[data-theme="light"] body[class] #main .faq-search { box-shadow: 0 6px 18px rgba(90,65,20,.12); }
+[data-theme="light"] body[class] #main .faq-group .faq-item[open] { background: linear-gradient(100deg, var(--tint) 0%, transparent 60%), #fbf7ee; }
+html:not([data-theme="light"]) body[class] #main .faq-group .faq-item[open] { background: linear-gradient(100deg, var(--tint) 0%, transparent 60%), #211f1c; }
+[data-theme="light"] .scene-observatory canvas { filter: brightness(1.35) saturate(1.1); } [data-theme="light"] .scene-lighthouse canvas { filter: brightness(1.12); }
