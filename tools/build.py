@@ -480,7 +480,7 @@ f"""
     <div>
     <p class="eyebrow">03 · Why us</p>
     <h2>Why work with us</h2>
-    <p class="section-intro">Led by Junaid Ahmed, a machine learning researcher from Dhaka.</p>
+    <p class="section-intro">Led by Junaid Ahmed, a machine learning researcher, and Arafat Ashrafi Talha, a cyber security engineer.</p>
     <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
@@ -1117,7 +1117,7 @@ f"""
 
 # ---------------- About ----------------
 page("about.html", "About us",
-     "About ReseArchPro and its founder, Junaid Ahmed, a machine learning researcher from Dhaka.",
+     "About ReseArchPro and its founders, Junaid Ahmed and Arafat Ashrafi Talha.",
 f"""
 <section class="page-hero about-hero">
   <div class="container about-hero-grid">
@@ -1126,7 +1126,7 @@ f"""
       <p>Theses, papers and study abroad.</p>
       <div class="btn-row" style="margin-top:22px">
         <a class="btn btn-gold" href="book.html">Book a free call</a>
-        <a class="btn btn-outline" href="#founder">Meet our founder</a>
+        <a class="btn btn-outline" href="#founder">Meet our founders</a>
       </div>
     </div>
     <div class="about-mark"><canvas data-scene="sunflower" aria-hidden="true"></canvas><img src="assets/about-mark.png" alt="ReseArchPro logo" width="150" height="150"></div>
@@ -1143,11 +1143,14 @@ f"""
   </div>
 </section>
 <section id="founder">
-  <div class="container founder-card card">
+  <div class="container">
+  <h2>Our founders</h2>
+  <div class="founders">
+  <div class="founder-card card">
     <div class="founder-ring"><img class="founder-photo" src="assets/founder.jpg" alt="Illustration of Junaid Ahmed, founder of ReseArchPro" width="160" height="160"></div>
     <div>
-      <p class="eyebrow">Our founder</p>
-      <h2>Junaid Ahmed</h2>
+      <p class="eyebrow">Founder</p>
+      <h3>Junaid Ahmed</h3>
       <p>Machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University. Graduate of RUET (Rajshahi University of Engineering &amp; Technology).</p>
       <ul class="chip-list">
         <li>IEEE (Institute of Electrical and Electronics Engineers) papers</li>
@@ -1158,6 +1161,23 @@ f"""
       </ul>
       <p class="founder-links"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">{brand("github")}GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">{brand("linkedin")}LinkedIn</a></p>
     </div>
+  </div>
+  <div class="founder-card card">
+    <div class="founder-ring"><span class="founder-photo founder-initials" aria-hidden="true">AT</span></div>
+    <div>
+      <p class="eyebrow">Co-founder</p>
+      <h3>Arafat Ashrafi Talha</h3>
+      <p>Identity Security Engineer at Eitekh Canada Inc. MSc (Master of Science) in Advanced Networking &amp; Cyber Security, Brainware University, Kolkata.</p>
+      <ul class="chip-list">
+        <li>MSc gold medalist</li>
+        <li>CRC Press (Taylor &amp; Francis) book chapter</li>
+        <li>CEH (Certified Ethical Hacker) v12</li>
+        <li>AI (Artificial Intelligence) and blockchain security</li>
+      </ul>
+      <p class="founder-links"><a href="https://www.arafatashrafi.com/" target="_blank" rel="noopener">Website</a> · <a href="https://github.com/Arafatgithubcst" target="_blank" rel="noopener">{brand("github")}GitHub</a> · <a href="https://www.linkedin.com/in/arafat-ashrafi-talha" target="_blank" rel="noopener">{brand("linkedin")}LinkedIn</a></p>
+    </div>
+  </div>
+  </div>
   </div>
 </section>
 <section class="soft">

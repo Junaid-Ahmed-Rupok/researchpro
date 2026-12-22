@@ -1340,3 +1340,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 [data-theme="light"] .scene-compass { background: radial-gradient(circle at 50% 45%, #fdf1cf 0%, #f1dcae 100%); }
 [data-theme="light"] .scene-layers { background: radial-gradient(circle at 50% 55%, #e4f3e7 0%, #c3decf 100%); }
 [data-theme="light"] .scene-signing { background: radial-gradient(circle at 40% 35%, #f3dcb8 0%, #dcbb8c 100%); }
+/* Two founders side by side */
+.founders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+#main .founders .founder-card { grid-template-columns: 1fr; gap: 20px; padding: 32px; align-content: start; }
+.founders .founder-ring { width: 150px; height: 150px; } .founders .founder-ring .founder-photo { width: 136px; height: 136px; }
+#main .founders h3 { font-family: "Newsreader", "Noto Serif Bengali", Georgia, serif; font-weight: 500; font-size: 1.9rem; line-height: 1.2; margin: 0 0 10px; }
+#main .founder-initials { display: grid; place-items: center; box-sizing: border-box; font-family: "Newsreader", "Noto Serif Bengali", Georgia, serif; font-size: 3rem; color: #f6e6c0; background: linear-gradient(145deg, #1f7d5f, #0c3f31); }
+[data-theme="light"] #main .founder-ring .founder-photo { border-color: #fbf7ee; }
+@media (max-width: 880px) { .founders { grid-template-columns: 1fr; } #main .founders .founder-card { padding: 26px; } }

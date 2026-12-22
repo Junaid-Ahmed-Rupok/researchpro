@@ -20,7 +20,7 @@
 
   var KB = [
     { id: "greet", keys: ["hi", "hello", "hey", "salam", "assalamu", "good morning", "good evening", "হাই", "হ্যালো", "আসসালামু", "সালাম"],
-      ans: L("Hello! Ask us about our services, prices, the free call, contact details or our founder.", "হ্যালো! আমাদের সার্ভিস, দাম, ফ্রি কল, যোগাযোগ বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন।") },
+      ans: L("Hello! Ask us about our services, prices, the free call, contact details or our founders.", "হ্যালো! আমাদের সার্ভিস, দাম, ফ্রি কল, যোগাযোগ বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন।") },
     { id: "phone", keys: ["phone", "number", "call you", "whatsapp", "contact", "reach", "mobile", "messenger", "ফোন", "নম্বর", "নাম্বার", "যোগাযোগ", "হোয়াটসঅ্যাপ", "মোবাইল"],
       ans: L(brand("whatsapp") + "WhatsApp: <b>+880 1718-200525</b>, " + a(WA, "message us here", true) + "<br>" + brand("messenger") + a("https://m.me/61597562558855", "Messenger", true) + "<br>" + "<span class=\"nowrap\">" + brand("gmail") + "<b>junaidahmedrupok@gmail.com</b></span>",
              brand("whatsapp") + "হোয়াটসঅ্যাপ: <b>+৮৮০ ১৭১৮-২০০৫২৫</b>, " + a(WA, "এখানে মেসেজ দিন", true) + "<br>" + brand("messenger") + a("https://m.me/61597562558855", "মেসেঞ্জার", true) + "<br>" + "<span class=\"nowrap\">" + brand("gmail") + "<b>junaidahmedrupok@gmail.com</b></span>") },
@@ -54,9 +54,9 @@
       ans: SEC === "intl"
         ? L("Message us on " + a(WA, "WhatsApp", true) + " and we'll arrange payment with you. We agree the scope and price in writing first.", a(WA, "হোয়াটসঅ্যাপে", true) + " মেসেজ দিন, পেমেন্টের ব্যবস্থা আমরা একসাথে ঠিক করব। আগে লিখিতভাবে কাজ ও দাম ঠিক হয়।")
         : L("In Bangladesh you pay by bKash or Nagad, after we agree the scope and price in writing. The higher studies Complete Package is paid in three parts. Students abroad can message us on " + a(WA, "WhatsApp", true) + " to arrange payment.", "বাংলাদেশে বিকাশ বা নগদে পেমেন্ট করবেন, লিখিতভাবে কাজ ও দাম ঠিক হওয়ার পর। উচ্চশিক্ষার কমপ্লিট প্যাকেজ তিন ধাপে দেওয়া যায়। বিদেশ থেকে হলে " + a(WA, "হোয়াটসঅ্যাপে", true) + " মেসেজ দিন।") },
-    { id: "founder", keys: ["qualification", "qualified", "founder", "who are you", "who is", "experience", "expert", "background", "award", "junaid", "team", "credential", "about you", "about us", "যোগ্যতা", "প্রতিষ্ঠাতা", "অভিজ্ঞতা", "কে আপনি", "জুনাইদ", "পুরস্কার", "আমাদের সম্পর্কে"],
-      ans: L("ReseArchPro was founded by <b>Junaid Ahmed</b>, a machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka, and a Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology). He has 11 conference papers with IEEE (Institute of Electrical and Electronics Engineers) and Springer, 1 journal article, 2 best paper awards, and has mentored students since 2019. " + a("about.html", "More about us"),
-             "ReseArchPro-এর প্রতিষ্ঠাতা <b>জুনাইদ আহমেদ</b>, সাউথইস্ট ইউনিভার্সিটির CAIR-এ মেশিন লার্নিং গবেষক এবং রুয়েট থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং গ্র্যাজুয়েট। আইইইই ও স্প্রিঙ্গারে তাঁর ১১টি কনফারেন্স পেপার, ১টি জার্নাল আর্টিকেল ও ২টি বেস্ট পেপার অ্যাওয়ার্ড আছে, আর ২০১৯ থেকে শিক্ষার্থীদের গাইড করছেন। " + a("about.html", "আমাদের সম্পর্কে আরও")) },
+    { id: "founder", keys: ["qualification", "qualified", "founder", "who are you", "who is", "experience", "expert", "background", "award", "junaid", "arafat", "talha", "cofounder", "co-founder", "team", "credential", "about you", "about us", "যোগ্যতা", "প্রতিষ্ঠাতা", "অভিজ্ঞতা", "কে আপনি", "জুনাইদ", "আরাফাত", "তালহা", "পুরস্কার", "আমাদের সম্পর্কে"],
+      ans: L("ReseArchPro was founded by <b>Junaid Ahmed</b>, a machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka, and a Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology). He has 11 conference papers with IEEE (Institute of Electrical and Electronics Engineers) and Springer, 1 journal article, 2 best paper awards, and has mentored students since 2019. The co-founder is <b>Arafat Ashrafi Talha</b>, Identity Security Engineer at Eitekh Canada Inc., with an MSc (Master of Science) in Advanced Networking &amp; Cyber Security from Brainware University, Kolkata. " + a("about.html", "More about us"),
+             "ReseArchPro-এর প্রতিষ্ঠাতা <b>জুনাইদ আহমেদ</b>, সাউথইস্ট ইউনিভার্সিটির CAIR-এ মেশিন লার্নিং গবেষক এবং রুয়েট থেকে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং গ্র্যাজুয়েট। আইইইই ও স্প্রিঙ্গারে তাঁর ১১টি কনফারেন্স পেপার, ১টি জার্নাল আর্টিকেল ও ২টি বেস্ট পেপার অ্যাওয়ার্ড আছে, আর ২০১৯ থেকে শিক্ষার্থীদের গাইড করছেন। সহ-প্রতিষ্ঠাতা <b>আরাফাত আশরাফি তালহা</b>, Eitekh Canada Inc.-এর আইডেন্টিটি সিকিউরিটি ইঞ্জিনিয়ার, কলকাতার ব্রেনওয়্যার ইউনিভার্সিটি থেকে সাইবার সিকিউরিটিতে MSc করেছেন। " + a("about.html", "আমাদের সম্পর্কে আরও")) },
     { id: "book", keys: ["book", "free call", "appointment", "consult", "meeting", "schedule", "talk", "start", "বুক", "কল", "অ্যাপয়েন্টমেন্ট", "পরামর্শ", "শুরু"],
       ans: L("The first call is free: 15 minutes on WhatsApp or video, with no obligation. " + a("book.html", "Book your free call here") + ".", "প্রথম কল ফ্রি: হোয়াটসঅ্যাপ বা ভিডিওতে ১৫ মিনিট, কোনো বাধ্যবাধকতা নেই। " + a("book.html", "এখানে ফ্রি কল বুক করুন") + "।") },
     { id: "ownwork", keys: ["write my", "write it for", "write for me", "do my thesis", "do my paper", "do my research", "ghostwrit", "complete my", "plagiarism", "cheating", "লিখে দ", "থিসিস করে দ", "পেপার করে দ"],
@@ -72,7 +72,7 @@
                    "এর উত্তর এখানে নেই। " + a(waLink("Hi ReseArchPro team, I have a question."), "হোয়াটসঅ্যাপে", true) + " মেসেজ দিন, আমরা সরাসরি উত্তর দেব।");
   var CHIPS = [
     [L("Services", "সার্ভিস"), "services"], [L("Prices", "দাম"), "price"], [L("Phone and email", "ফোন ও ইমেইল"), "phone"],
-    [L("Location", "লোকেশন"), "location"], [L("Founder's qualifications", "প্রতিষ্ঠাতার যোগ্যতা"), "founder"], [L("Book a free call", "ফ্রি কল বুক"), "book"]
+    [L("Location", "লোকেশন"), "location"], [L("Founders' qualifications", "প্রতিষ্ঠাতাদের যোগ্যতা"), "founder"], [L("Book a free call", "ফ্রি কল বুক"), "book"]
   ];
 
   function norm(s) { return (" " + s.toLowerCase().replace(/[?!.,;:()]/g, " ") + " ").replace(/\s+/g, " "); }
@@ -130,7 +130,7 @@
   var greeted = false;
   function openChat(open) {
     panel.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); btn.classList.toggle("is-open", open);
-    if (open && !greeted) { greeted = true; botSay(L("Hi! 👋 Ask us anything about ReseArchPro: services, prices, contact details, location or our founder.", "হ্যালো! 👋 ReseArchPro সম্পর্কে যা জানতে চান জিজ্ঞেস করুন: সার্ভিস, দাম, যোগাযোগ, লোকেশন বা প্রতিষ্ঠাতা।")); }
+    if (open && !greeted) { greeted = true; botSay(L("Hi! 👋 Ask us anything about ReseArchPro: services, prices, contact details, location or our founders.", "হ্যালো! 👋 ReseArchPro সম্পর্কে যা জানতে চান জিজ্ঞেস করুন: সার্ভিস, দাম, যোগাযোগ, লোকেশন বা প্রতিষ্ঠাতা।")); }
     if (open) setTimeout(function () { input.focus(); }, 50);
   }
   btn.addEventListener("click", function () { openChat(panel.hidden); });
