@@ -765,16 +765,16 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
 @media (max-width: 600px) { .offer-grid { grid-template-columns: 1fr; gap: 12px; } .offer { flex-direction: row; padding: 16px; } .offer p { margin-bottom: 10px; } }
 
 /* Brand logos beside contact names */
-.brand { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 9px; border-radius: 50%; background: #fff; vertical-align: middle; flex: none; }
-.brand img { width: 16px; height: 16px; object-fit: contain; }
-.brand-researchpro { overflow: hidden; }
-.brand-researchpro img { width: 100%; height: 100%; object-fit: cover; }
+.blogo { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 9px; border-radius: 50%; background: #fff; vertical-align: middle; flex: none; }
+.blogo img { width: 16px; height: 16px; object-fit: contain; }
+.blogo-researchpro { overflow: hidden; }
+.blogo-researchpro img { width: 100%; height: 100%; object-fit: cover; }
 .footer-contact li { margin: 9px 0; }
 .footer-contact a, .footer-brand { display: flex; align-items: center; width: fit-content; }
-.btn-light .brand { width: 20px; height: 20px; margin-right: 0; }
-.btn-light .brand img { width: 20px; height: 20px; }
+.btn-light .blogo { width: 20px; height: 20px; margin-right: 0; }
+.btn-light .blogo img { width: 20px; height: 20px; }
 .btn-outline svg { width: 20px; height: 20px; vertical-align: -4px; }
-.page-hero p .brand { width: 22px; height: 22px; margin-right: 6px; }
-.chat-msg .brand { width: 22px; height: 22px; margin: 2px 7px 2px 0; }
+.page-hero p .blogo { width: 22px; height: 22px; margin-right: 6px; }
+.chat-msg .blogo { width: 22px; height: 22px; margin: 2px 7px 2px 0; }
 .nowrap { white-space: nowrap; }
 .chat-msg .nowrap { font-size: .93em; }

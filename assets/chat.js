@@ -9,7 +9,7 @@
   function L(en, bn) { return BN ? bn : en; }
   function a(href, text, ext) { return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + text + "</a>"; }
 
-  function brand(n) { return '<span class="brand"><img src="' + (BN ? "../" : "") + "assets/brands/" + n + '.svg" alt="" width="16" height="16"></span>'; }
+  function brand(n) { return '<span class="blogo"><img src="' + (BN ? "../" : "") + "assets/brands/" + n + '.svg" alt="" width="16" height="16"></span>'; }
 
   var PRICE_BD = L(
     "<b>Prices for students in Bangladesh (BDT):</b><ul><li>Thesis: undergraduate 20,000 to 30,000; MS (Master of Science) 40,000 to 50,000; PhD (Doctor of Philosophy) negotiable</li><li>Research paper: 10,000 to 50,000, depending on the project</li><li>Higher studies complete package: 40,000. Single services from 1,500</li></ul>" + a("local.html", "See all services"),

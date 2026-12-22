@@ -28,7 +28,7 @@ WA_ICON = ('<svg viewBox="0 0 448 512" aria-hidden="true" fill="currentColor"><p
 # Brand logos (Font Awesome Free brands and Simple Icons), shown beside each name
 def brand(name):
     src = "assets/icon-180.png" if name == "researchpro" else f"assets/brands/{name}.svg"
-    return f'<span class="brand brand-{name}"><img src="{src}" alt="" width="16" height="16"></span>'
+    return f'<span class="blogo blogo-{name}"><img src="{src}" alt="" width="16" height="16"></span>'
 
 FOOTER_TEXT = {
     "common": "Thesis, research paper and higher studies guidance for students in Bangladesh, and thesis and research paper guidance for international students.",
