@@ -365,6 +365,7 @@ f"""
           <p class="bn-inline">&nbsp;</p>
           <h3>International students</h3>
           <ul><li>Thesis Paper</li><li>Research Paper</li><li>Online, one to one, in English</li></ul>
+          <ul class="flag-list"><li><img src="assets/flags/us.svg" alt="" width="40" height="30"><span>USA</span></li><li><img src="assets/flags/eu.svg" alt="" width="40" height="30"><span>Europe</span></li><li><img src="assets/flags/ca.svg" alt="" width="40" height="30"><span>Canada</span></li><li><img src="assets/flags/au.svg" alt="" width="40" height="30"><span>Australia</span></li><li><img src="assets/flags/nz.svg" alt="" width="40" height="30"><span>New Zealand</span></li></ul>
           <span class="btn btn-navy">See services</span>
         </div>
       </a>
