@@ -206,7 +206,7 @@ def page(filename, title, description, body):
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">&copy; <span id="year">2026</span> ReseArchPro, run by Junaid Ahmed, Dhaka, Bangladesh.</div>
+    <div class="footer-bottom">&copy; <span id="year">2026</span> All rights reserved by ReseArchPro, Dhaka, Bangladesh.</div>
   </div>
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
