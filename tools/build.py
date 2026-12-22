@@ -32,8 +32,8 @@ FOOTER_TEXT = {
 }
 FOOTER_LINKS = {
     "common": [("index.html", "Home"), ("local.html", "Students in Bangladesh"), ("international.html", "International students"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("faq.html", "FAQ"), ("about.html", "About us")],
-    "bd": [("local.html", "Services in Bangladesh"), ("thesis.html", "Thesis Service"), ("research.html", "Research Paper Service"), ("higher-studies.html", "Higher Studies Service"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("about.html", "About us")],
-    "intl": [("international.html", "International services"), ("intl-thesis.html", "Thesis Paper"), ("intl-research.html", "Research Paper"), ("book.html", "Book a free call"), ("faq.html", "FAQ"), ("about.html", "About us")],
+    "bd": [("local.html", "Services in Bangladesh"), ("thesis.html", "Thesis Mentoring"), ("research.html", "Research Paper Mentoring"), ("higher-studies.html", "Higher Studies Service"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("about.html", "About us")],
+    "intl": [("international.html", "International services"), ("intl-thesis.html", "Thesis Mentoring"), ("intl-research.html", "Research Paper Mentoring"), ("book.html", "Book a free call"), ("faq.html", "FAQ"), ("about.html", "About us")],
 }
 def footer_links(section):
     return "\n          ".join(f'<li><a href="{h}">{t}</a></li>' for h, t in FOOTER_LINKS[section])
@@ -117,7 +117,7 @@ def page(filename, title, description, body):
       <div>
         <h4>ReseArchPro</h4>
         <p>{FOOTER_TEXT[section]}</p>
-        <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding or a visa.</p>
+        <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding, publication or a visa.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -166,12 +166,12 @@ def page(filename, title, description, body):
 
 RSTEPS = [
     ("Topic", "টপিক বাছাই", "Choose a topic that fits your interests, your background and the time you have."),
-    ("Research gap", "রিসার্চ গ্যাপ", "Read the key papers in your area together and pin down a gap worth filling."),
-    ("Methodology", "মেথডলজি", "Design a method that answers your research question, before any time goes into experiments."),
-    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "Plan the experiments, find the right dataset and run them. If something fails, we find out why and fix it."),
-    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse the results properly, with the right statistics and clear figures."),
-    ("Paper writing", "পেপার লেখা", "Write a clear paper, section by section, in your own voice."),
-    ("Reviewer responses", "রিভিউয়ারের জবাব", "Choose the right journal or conference, submit, and answer reviewers' comments point by point."),
+    ("Research gap", "রিসার্চ গ্যাপ", "Read the key papers in your area. We discuss them with you and help you pin down a gap worth filling."),
+    ("Methodology", "মেথডলজি", "Design your method, and we check that it answers your research question before you spend time on experiments."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run the experiments. We help you plan them, review your code and work out why something failed."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse your results. We help you choose the right statistics and make clear, honest figures."),
+    ("Paper writing", "পেপার লেখা", "You write the paper in your own voice. We give feedback on each section."),
+    ("Reviewer responses", "রিভিউয়ারের জবাব", "We help you choose a suitable journal or conference and review your replies to the reviewers."),
 ]
 FIELDS = [
     ("theorems.jpg", "Mathematics", "Proofs, theorems and applied maths"),
@@ -236,9 +236,9 @@ SERVICES = [
         "A research-focused academic CV (Curriculum Vitae)",
         "Europass CV for Europe: 2,500 BDT more",
         "One round of changes"], ""),
-    ("sop", "SOP Writing", "5,000", "BDT, first university", [
-        "SOP (Statement of Purpose) built around your research story",
-        "Tailored to the program and its professors",
+    ("sop", "SOP Mentoring", "5,000", "BDT, first university", [
+        "You write your SOP (Statement of Purpose), and we help you plan it",
+        "Feedback on fit with the program and its professors",
         "Each extra university: 1,500 BDT"], "Most popular"),
     ("lor", "LOR Drafting", "1,500", "BDT per letter", [
         "A draft LOR (Letter of Recommendation) for each referee",
@@ -250,7 +250,7 @@ SERVICES = [
         "You review everything and press submit"], ""),
     ("complete", "Complete Package", "40,000", "BDT, in three parts", [
         "Shortlisting, 20 professor emails and application completion",
-        "CV, SOP for up to 5 universities and 3 LOR drafts",
+        "CV, SOP mentoring for up to 5 universities and 3 LOR drafts",
         "Any destination; Europass CV included for Europe"], "Best value"),
 ]
 
@@ -272,18 +272,18 @@ def price_cards(limit=None):
 
 LOCAL_PACKAGES = [
     # id, name, bangla, price, unit, image, link, points
-    ("thesis", "Thesis Service", "থিসিস সার্ভিস", "From 20,000", "BDT", "reader.svg", "thesis.html", [
+    ("thesis", "Thesis Mentoring", "থিসিস মেন্টরিং", "From 20,000", "BDT", "reader.svg", "thesis.html", [
         "Undergraduate: 20,000 to 30,000 BDT", "MS (Master of Science): 40,000 to 50,000 BDT", "PhD (Doctor of Philosophy): negotiable"]),
-    ("research", "Research Paper Service", "রিসার্চ পেপার সার্ভিস", "10,000 to 50,000", "BDT", "lab.svg", "research.html", [
-        "Literature review to publication", "Price depends on the project and task type", "Replies to reviewers included"]),
+    ("research", "Research Paper Mentoring", "রিসার্চ পেপার মেন্টরিং", "10,000 to 50,000", "BDT", "lab.svg", "research.html", [
+        "From literature review to submission", "Price depends on the project and task type", "Help with answering reviewers"]),
     ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "40,000", "BDT, complete package", "pkg-usa.svg", "higher-studies.html", [
-        "USA, Europe, Canada, Australia, New Zealand", "Shortlisting, professor emails, CV, SOP, LOR drafts, applications", "Single services from 1,500 BDT"]),
+        "USA, Europe, Canada, Australia, New Zealand", "Shortlisting, professor emails, CV, SOP mentoring, LOR drafts, applications", "Single services from 1,500 BDT"]),
 ]
 INTL_PACKAGES = [
-    ("thesis-intl", "Thesis Paper", "", INTL_THESIS_PRICE, "", "intl-thesis.svg", "intl-thesis.html", [
-        "Undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses", "Topic to final chapter", "Online, in English"]),
-    ("research-intl", "Research Paper", "", "2,000 to 3,000", "USD", "intl-research.svg", "intl-research.html", [
-        "Literature review to publication", "Price depends on the project and task type", "Replies to reviewers included"]),
+    ("thesis-intl", "Thesis Mentoring", "", INTL_THESIS_PRICE, "", "intl-thesis.svg", "intl-thesis.html", [
+        "Undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses", "Feedback from topic to final chapter", "Online, in English"]),
+    ("research-intl", "Research Paper Mentoring", "", "2,000 to 3,000", "USD", "intl-research.svg", "intl-research.html", [
+        "From literature review to submission", "Price depends on the project and task type", "Help with answering reviewers"]),
 ]
 
 def package_cards(packages, images=True):
@@ -305,9 +305,9 @@ def package_cards(packages, images=True):
     return "\n".join(out)
 
 def service_options():
-    opts = [("free-call", "Free 15-minute call"), ("thesis", "Thesis Service"), ("research", "Research Paper Service"), ("higher-studies", "Higher Studies Service")]
+    opts = [("free-call", "Free 15-minute call"), ("thesis", "Thesis Mentoring"), ("research", "Research Paper Mentoring"), ("higher-studies", "Higher Studies Service")]
     opts += [(sid, "Higher studies: " + name) for sid, name, *_ in SERVICES if sid != "free-call"]
-    opts += [("thesis-intl", "International: Thesis Paper"), ("research-intl", "International: Research Paper")]
+    opts += [("thesis-intl", "International: Thesis Mentoring"), ("research-intl", "International: Research Paper Mentoring")]
     return "\n".join(f'<option value="{v}">{t}</option>' for v, t in opts)
 
 booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" rel="noopener">Pick a time on our calendar</a>'
@@ -356,7 +356,7 @@ f"""
         <div class="audience-body">
           <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
           <h3>Students in Bangladesh</h3>
-          <ul><li>Thesis Service</li><li>Research Paper Service</li><li>Higher Studies Service: USA, Europe, Canada, Australia, New Zealand</li></ul>
+          <ul><li>Thesis Mentoring</li><li>Research Paper Mentoring</li><li>Higher Studies Service: USA, Europe, Canada, Australia, New Zealand</li></ul>
           <span class="btn btn-navy">See services</span>
         </div>
       </a>
@@ -365,7 +365,7 @@ f"""
         <div class="audience-body">
           <p class="bn-inline">&nbsp;</p>
           <h3>International students</h3>
-          <ul><li>Thesis Paper</li><li>Research Paper</li><li>Online, one to one, in English</li></ul>
+          <ul><li>Thesis Mentoring</li><li>Research Paper Mentoring</li><li>Online, one to one, in English</li></ul>
           <ul class="orbit-names"><li>USA</li><li>Europe</li><li>Canada</li><li>Australia</li><li>New Zealand</li></ul>
           <span class="btn btn-navy">See services</span>
         </div>
@@ -380,13 +380,13 @@ f"""
       <div>
         <p class="bn-dark">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা? একা লড়ার দরকার নেই।</p>
         <p class="eyebrow">02 · Research, step by step</p>
-        <h2>From literature review to a published research paper</h2>
-        <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. We work with you through every one of them, for your thesis or research paper.</p>
+        <h2>From literature review to a paper ready to submit</h2>
+        <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. You do the work, and we guide you, review your drafts and give feedback at every step.</p>
       </div>
       <div class="research-price card">
         <span class="badge">For thesis and research papers</span>
-        <p>Every step, from choosing a topic to answering reviewers.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Service</a><a class="btn btn-light" href="thesis.html">Thesis Service</a></div>
+        <p>Guidance and feedback at every step, from choosing a topic to answering reviewers.</p>
+        <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Mentoring</a><a class="btn btn-light" href="thesis.html">Thesis Mentoring</a></div>
       </div>
     </div>
     <img class="research-path" src="assets/research-path.svg?v={_ver('research-path.svg')}" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="200" loading="lazy">
@@ -420,7 +420,7 @@ f"""
       <li><h3>Book a free call</h3><p>Send us a message on WhatsApp or through the booking form.</p></li>
       <li><h3>Get a plan</h3><p>In 15 minutes we look at your profile and decide what you need.</p></li>
       <li><h3>Agree the scope</h3><p>We confirm in writing what the package includes and its price.</p></li>
-      <li><h3>Work together</h3><p>We meet online and work through each step until the job is done.</p></li>
+      <li><h3>Work together</h3><p>We meet online, go through your work and give feedback at each step.</p></li>
     </ol>
   </div>
 </section>
@@ -459,7 +459,7 @@ f"""
 
 <section>
   <div class="container">
-    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding or a visa, and we never will. What we promise is careful, honest guidance.</div>
+    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding, publication or a visa, and we never will. What we promise is careful, honest guidance.</div>
   </div>
 </section>
 
@@ -481,13 +481,13 @@ f"""
 # ---------------- Bangladesh (local) ----------------
 set_section("bd")
 page("local.html", "Students in Bangladesh",
-     "ReseArchPro services for students in Bangladesh: Thesis Service, Research Paper Service and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
+     "ReseArchPro services for students in Bangladesh: Thesis Mentoring, Research Paper Mentoring and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
     <h1>Services for students in Bangladesh</h1>
-    <p>Finish your thesis, publish your paper or plan your study abroad, with one-to-one help. Prices in BDT (Bangladeshi taka), payment by bKash or Nagad.</p>
+    <p>One-to-one mentoring while you write your thesis, prepare your paper or plan your study abroad. Prices in BDT (Bangladeshi taka), payment by bKash or Nagad.</p>
   </div>
 </section>
 <section>
@@ -537,13 +537,13 @@ f"""
 # ---------------- Research ----------------
 def research_page(fname, intl):
     svc = "research-intl" if intl else "research"
-    page(fname, "Research Paper Service" if not intl else "Research Paper",
-     "ReseArchPro research paper guidance: from topic and literature review to methodology, experiments, writing and answering reviewers.",
+    page(fname, "Research Paper Mentoring",
+     "ReseArchPro research paper mentoring: guidance and feedback on your topic, literature review, methodology, experiments, writing and replies to reviewers.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
-    <h1>{"Research Paper" if intl else "Research Paper Service"}: from literature review to publication</h1>
+    <h1>{"Research Paper Mentoring"}: from literature review to submission</h1>
     <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
@@ -554,7 +554,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
-    <p class="section-intro">ResearchPro stays with your research paper from the first idea to the reviewers' last comment.</p>
+    <p class="section-intro">It's your paper. We mentor you from the first idea to the reviewers' last comment.</p>
     <ol class="steps steps-research steps-img">{step_items(RSTEPS, RESEARCH_IMAGES)}</ol>
   </div>
 </section>
@@ -563,17 +563,18 @@ f"""
     <div>
       <h2>What's included</h2>
       <ul class="list-check">
-        <li>Topic selection and a focused literature review</li>
-        <li>Finding a clear research gap and question</li>
-        <li>Methodology and experimental design</li>
-        <li>Choosing datasets and running experiments</li>
-        <li>Results analysis, statistics and figures</li>
-        <li>Paper writing, section by section</li>
-        <li>Choosing a journal or conference, submission and responses to reviewers</li>
+        <li>Guidance on your topic and literature review</li>
+        <li>Help with finding a clear research gap and question</li>
+        <li>Advice on methodology and experimental design</li>
+        <li>Advice on datasets, plus reviews of your code and experiments</li>
+        <li>Advice on statistics, analysis and figures</li>
+        <li>Feedback on every section you write</li>
+        <li>Help with choosing a journal or conference and answering reviewers</li>
       </ul>
+      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We guide, review and give feedback. We don't write theses or papers, or run experiments, for you. Please check your university's rules on outside help.</div>
     </div>
     <div class="card price-card featured">
-      <span class="badge">{"Research Paper" if intl else "Research Paper Service"}</span>
+      <span class="badge">{"Research Paper Mentoring"}</span>
       <div class="price">{"2,000 to 3,000" if intl else "10,000 to 50,000"} <small>{"USD" if intl else "BDT"}</small></div>
       <p>The price depends on the project and the type of task. We agree the scope and price in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
@@ -600,25 +601,25 @@ set_section("bd")
 # ---------------- Thesis ----------------
 TSTEPS = [
     ("Topic", "টপিক বাছাই", "Choose a thesis topic that fits your interests, your supervisor and your time."),
-    ("Proposal", "প্রপোজাল", "Shape a clear research question and a proposal your supervisor can approve."),
-    ("Literature review", "লিটারেচার রিভিউ", "Read and organise the key papers, and write a literature review chapter that shows the gap."),
-    ("Methodology", "মেথডলজি", "Design the method and plan the experiments before any time goes into running them."),
-    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "Find the right data, run the experiments and fix what fails."),
-    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse the results with the right statistics and clear figures."),
-    ("Writing the chapters", "থিসিস লেখা", "Write every chapter clearly, from introduction to conclusion."),
+    ("Proposal", "প্রপোজাল", "Shape a clear research question. We give feedback on your proposal before it goes to your supervisor."),
+    ("Literature review", "লিটারেচার রিভিউ", "Learn to read and organise the key papers, and get feedback on your literature review chapter."),
+    ("Methodology", "মেথডলজি", "Design your method and plan your experiments. We review the plan before you start."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run the experiments. We help you find suitable data, review your code and solve problems."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse your results. We help you choose the right statistics and present them clearly."),
+    ("Writing the chapters", "থিসিস লেখা", "You write every chapter. We give feedback on structure, clarity and argument."),
 ]
 tier_rows = "".join(f'<tr><th scope="row">{lvl}</th><td>{pr}</td></tr>' for lvl, pr in THESIS_TIERS)
 def thesis_page(fname, intl):
     svc = "thesis-intl" if intl else "thesis"
     price_block = ('<div class="price">' + INTL_THESIS_PRICE + '</div><p>For undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses.</p>') if intl else f'<table class="tier-table"><tbody>{tier_rows}</tbody></table>'
-    page(fname, "Thesis Paper" if intl else "Thesis Service",
-     "ReseArchPro Thesis Service: help with your undergraduate, MS or PhD thesis from topic and proposal to literature review, methodology, experiments, analysis and writing.",
+    page(fname, "Thesis Mentoring",
+     "ReseArchPro Thesis Mentoring: guidance and feedback on your own undergraduate, MS or PhD thesis, from topic and proposal to analysis and writing.",
 f"""
 <section class="page-hero">
   <div class="container">
     <p class="bn">থিসিস নিয়ে চিন্তিত? একা লড়ার দরকার নেই।</p>
-    <h1>{"Thesis Paper" if intl else "Thesis Service"}</h1>
-    <p>From choosing a topic to writing the final chapter, we work with you through every stage of your undergraduate, MS (Master of Science) or PhD (Doctor of Philosophy) thesis.</p>
+    <h1>{"Thesis Mentoring"}</h1>
+    <p>You write your thesis, and we mentor you through it. Get guidance and feedback at every stage of your undergraduate, MS (Master of Science) or PhD (Doctor of Philosophy) thesis.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like help with my thesis.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
@@ -636,15 +637,16 @@ f"""
     <div>
       <h2>What's included</h2>
       <ul class="list-check">
-        <li>Choosing a topic and writing the proposal</li>
-        <li>A literature review chapter that shows the gap</li>
-        <li>Methodology and experimental design</li>
-        <li>Datasets, experiments and results analysis</li>
-        <li>Writing every chapter, from introduction to conclusion</li>
+        <li>Guidance on your topic, and feedback on your proposal</li>
+        <li>Feedback on your literature review</li>
+        <li>Advice on methodology and experimental design</li>
+        <li>Reviews of your code, experiments and results</li>
+        <li>Feedback on every chapter you write</li>
       </ul>
+      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We guide, review and give feedback. We don't write theses or papers, or run experiments, for you. Please check your university's rules on outside help.</div>
     </div>
     <div class="card price-card featured">
-      <span class="badge">{"Thesis Paper" if intl else "Thesis Service"}</span>
+      <span class="badge">{"Thesis Mentoring"}</span>
       {price_block}
       <p class="muted">We agree the scope and price in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
@@ -668,7 +670,7 @@ thesis_page("intl-thesis.html", True)
 set_section("bd")
 
 # ---------------- Higher studies ----------------
-CORE_ITEMS = ["University shortlisting", "Emailing professors", "CV making", "SOP (Statement of Purpose) writing", "LOR (Letter of Recommendation) drafting", "Completing your applications"]
+CORE_ITEMS = ["University shortlisting", "Emailing professors", "CV making", "SOP (Statement of Purpose) mentoring", "LOR (Letter of Recommendation) drafting", "Completing your applications"]
 DESTINATIONS = [
     ("USA", "Funded master's and PhD (Doctor of Philosophy) programs, RA (Research Assistant) and TA (Teaching Assistant) funding", "#13244d", CORE_ITEMS),
     ("Europe", "Funded PhD posts and scholarship master's programs", "#1f4580", CORE_ITEMS[:3] + ["Europass CV making"] + CORE_ITEMS[3:]),
@@ -710,6 +712,7 @@ f"""
     <div class="grid grid-3">
 {price_cards()}
     </div>
+    <div class="note" style="margin-top:24px"><strong>You write your own SOP.</strong> We help you plan it, then give feedback on your drafts. We don't write it for you.</div>
   </div>
 </section>
 <section>
@@ -952,6 +955,8 @@ f"""
 
 # ---------------- FAQ ----------------
 faqs = [
+    ("Will you write my thesis, paper or SOP for me?",
+     "<p>No. You write it, and it stays your own work. We guide you, review your drafts and code, and give feedback. Rules on outside help differ, so please check your university's policy first.</p>"),
     ("Can you guarantee admission, funding or a visa?",
      "<p>No. No one can honestly guarantee admission, funding or a visa, and you should be careful of anyone who does. We promise careful, honest guidance and help you put forward your strongest application.</p>"),
     ("Who writes my recommendation letters?",
@@ -973,7 +978,7 @@ faqs = [
 ]
 GROUPS = [
     ("start", "Getting started", ["How does the free call work?", "Is it online or in person?", "Which subjects do you help with?"]),
-    ("services", "Our services", ["Can you guarantee admission, funding or a visa?", "Who writes my recommendation letters?", "Which countries do you help with?", "Do I need the GRE?"]),
+    ("services", "Our services", ["Will you write my thesis, paper or SOP for me?", "Can you guarantee admission, funding or a visa?", "Who writes my recommendation letters?", "Which countries do you help with?", "Do I need the GRE?"]),
     ("pay", "Payment and privacy", ["How do I pay?", "Do you share my documents with anyone?"]),
 ]
 FAQ_ICONS = {'start': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>', 'services': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9 12 4l9 5-9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>', 'pay': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/><path d="M8 11v5M16 11v5" stroke="currentColor" stroke-width="1.5" opacity=".0"/><circle cx="16.5" cy="15" r="1.6" fill="currentColor"/></svg>'}
