@@ -1263,7 +1263,7 @@ section[id], article[id] { scroll-margin-top: 84px; }
 [data-theme="light"] body.page-research { --accent: #46651c; } [data-theme="light"] body.page-intl-research { --accent: #7d5714; }
 [data-theme="light"] body.page-higher-studies { --accent: #9a4a0c; } [data-theme="light"] body.page-resources { --accent: #625c0e; }
 [data-theme="light"] body.page-faq { --accent: #1a6a5a; } [data-theme="light"] body.page-about { --accent: #93492a; } [data-theme="light"] body.page-contact { --accent: #85521f; }
-[data-theme="light"] .contours-plain { opacity: .22; animation: none; }
+[data-theme="light"] .contours-plain { opacity: .13; animation: none; }
 [data-theme="light"] .site-header { background: rgba(251,247,238,.97); color: #26221b; box-shadow: 0 1px 0 rgba(70,50,15,.18); }
 [data-theme="light"] .site-header .brand, [data-theme="light"] .main-nav a, [data-theme="light"] .lang-switch a, [data-theme="light"] .nav-toggle, [data-theme="light"] .theme-toggle { color: #26221b; }
 [data-theme="light"] .brand-pro { color: #0f7a57; }
