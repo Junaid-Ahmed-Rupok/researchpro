@@ -633,7 +633,7 @@
   var KIND = { vortex: vortex, river: river, silkflags: silkflags, landscape: landscape, drift: drift, thesis: thesis, research: research, aurora: aurora, silk: silk, gem: gem, moons: moons, lanterns: lanterns, ask: ask, talk: talk, rivers: rivers, balloons: balloons, lighthouse: lighthouse, observatory: observatory, bubbles: bubbles, sunflower: sunflower, scale: scale, tree: tree, blueprint: blueprint, voice: voice, clock15: clock15, pendulums: pendulums, stairs: stairs, rosette: rosette, tunnel: tunnel, road: road, fork: fork };
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"), function (cv, n) {
     var c = cv.getContext && cv.getContext("2d"); if (!c) return;
-    var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, paint;
+    var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, left = 12, paint;
     function render() { c.clearRect(0, 0, W, H); if (W && H) paint(c, W, H, clock); }
     function size() {
       var d = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
@@ -641,15 +641,15 @@
     }
     function tick(now) {
       raf = 0; var dt = Math.min((now - last) / 1000, 0.05); last = now;
-      speed += (target - speed) * Math.min(1, dt * 3); clock += dt * speed; render(); run();
+      speed += (target - speed) * Math.min(1, dt * 3); clock += dt * speed; if (area) { left -= dt; if (left <= 0) target = 0; } render(); if (target || speed > 0.02) run();
     }
     function run() { if (!raf && seen && !still.matches && !calm && !document.hidden) raf = requestAnimationFrame(tick); }
     paint = KIND[cv.getAttribute("data-scene")](function () { if (paint) render(); });
     var area = cv.closest(".package-card, .guide, .faq-help, .value-card, .audience");
-    // Slows right down while someone points at or tabs into its card
+    // Pictures inside cards play for 12 seconds, then come to rest beside the text. Pointing at or opening the card plays them again.
     if (area) {
-      area.addEventListener("mouseenter", function () { target = 0.25; }); area.addEventListener("mouseleave", function () { target = 1; });
-      area.addEventListener("focusin", function () { target = 0.25; }); area.addEventListener("focusout", function () { target = 1; });
+      var again = function () { target = 1; left = 12; run(); };
+      area.addEventListener("mouseenter", again); area.addEventListener("focusin", again); area.addEventListener("touchstart", again, { passive: true });
     }
     document.addEventListener("rp-calm", run);
     document.addEventListener("visibilitychange", run); window.addEventListener("resize", size);

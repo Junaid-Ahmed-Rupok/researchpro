@@ -1,7 +1,7 @@
 // The living background: contour lines of a slowly shifting landscape.
 // - The lines have mid-range natural complexity (fractal dimension about 1.4, like coastlines and clouds).
 // - The light swells and fades once every 10 seconds, the pace of calm breathing. Nothing flashes.
-// - Scrolling makes the lines flow, so moving down the page feels alive.
+// - The lines move only while the page title is on screen. Below that they rest, so nothing moves behind text, prices or forms.
 // It stops for "Pause animations", reduced-motion settings and hidden tabs, and steps down on slow devices.
 (function () {
   var cv = document.createElement("canvas"); cv.className = "contours"; cv.setAttribute("aria-hidden", "true");
@@ -44,7 +44,7 @@
   // The clock carries on from page to page, so the lines do not jump
   var t0 = 0; try { t0 = +sessionStorage.getItem("rp-t") || 0; } catch (e) {}
   var clock = t0 || 40, last = 0, sc = 0, budget = 1300000, slow = 0, frames = 0, raf = 0;
-  function moving() { return !still.matches && !root.classList.contains("calm") && !document.hidden; }
+  function moving() { return window.pageYOffset < window.innerHeight * 0.55 && !still.matches && !root.classList.contains("calm") && !document.hidden; }
   function want() { return window.pageYOffset / 900; }
   function size() {
     var w = window.innerWidth, h = window.innerHeight, d = Math.min(window.devicePixelRatio || 1, 1.5); d = Math.min(d, Math.sqrt(budget / (w * h)));
@@ -62,6 +62,6 @@
   }
   function run() { if (!raf && moving()) raf = requestAnimationFrame(tick); }
   sc = want(); size(); run();
-  window.addEventListener("resize", size); document.addEventListener("rp-calm", run); document.addEventListener("visibilitychange", run);
+  window.addEventListener("resize", size); window.addEventListener("scroll", function () { if (!raf) last = performance.now(); run(); }, { passive: true }); document.addEventListener("rp-calm", run); document.addEventListener("visibilitychange", run);
   window.addEventListener("pagehide", function () { try { sessionStorage.setItem("rp-t", clock % 100000); } catch (e) {} });
 })();

@@ -114,6 +114,7 @@ SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentCo
 MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
 # Visitor counter (GoatCounter: free, no cookies). Put the code chosen at goatcounter.com between the quotes to turn it on.
 GOATCOUNTER_CODE = ""
+SITE = "https://junaid-ahmed-rupok.github.io/researchpro/"
 def counter():
     if not GOATCOUNTER_CODE:
         return ""
@@ -133,8 +134,10 @@ def page(filename, title, description, body):
     nav_items.append(f'<li><a class="nav-cta" href="book.html"{cta_cur}>Book a free call</a></li>')
     email_line = f'<li><a href="mailto:{EMAIL}">{brand("gmail")}{EMAIL}</a></li>' if EMAIL else ""
     full_title = title if filename == "index.html" else f"{title} | ReseArchPro"
+    url = "" if filename == "index.html" else filename
+    alternates = "" if filename == "404.html" else f'\n<link rel="alternate" hreflang="en" href="{SITE}{url}">\n<link rel="alternate" hreflang="bn" href="{SITE}bn/{url}">'
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -143,14 +146,17 @@ def page(filename, title, description, body):
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og-image.jpg?v={_ver('og-image.jpg')}">
-<meta name="theme-color" content="#171614">
-<script>try{{if(localStorage.getItem("rp-theme")==="light"){{document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#fbf7ee"}}}}catch(e){{}}</script>
+<meta property="og:site_name" content="ReseArchPro">
+<meta property="og:url" content="{SITE}{url}">
+<meta property="og:image" content="{SITE}assets/og-image.jpg?v={_ver('og-image.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{url}">{alternates}
+<meta name="theme-color" content="#fbf7ee">
+<script>try{{if(localStorage.getItem("rp-theme")==="dark"){{document.documentElement.removeAttribute("data-theme");document.querySelector('meta[name="theme-color"]').content="#171614"}}}}catch(e){{}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v={_ver('favicon-32.png')}">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v={_ver('icon-180.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 </head>
@@ -306,7 +312,7 @@ SERVICES = [
     ("sop", "SOP Mentoring", "5,000", "BDT, first university", [
         "You write your SOP (Statement of Purpose), and we help you plan it",
         "Feedback on fit with the program and its professors",
-        "Each extra university: 1,500 BDT"], "Most popular"),
+        "Each extra university: 1,500 BDT"], "Recommended"),
     ("lor", "LOR Drafting", "1,500", "BDT per letter", [
         "A draft LOR (Letter of Recommendation) for each referee",
         "Based on your work with that referee",
@@ -318,7 +324,7 @@ SERVICES = [
     ("complete", "Complete Package", "40,000", "BDT, in three parts", [
         "Shortlisting, 20 professor emails and application completion",
         "CV, SOP mentoring for up to 5 universities and 3 LOR drafts",
-        "Any destination; Europass CV included for Europe"], "Best value"),
+        "Any destination; Europass CV included for Europe"], "All in one"),
 ]
 
 def price_cards(limit=None):
@@ -1194,3 +1200,8 @@ for _d in ("", "bn"):
             _n = re.sub(r"(<h[12][^>]*>[^<]*)15-minute", r'\1<span class="nowrap">15-minute</span>', _t)
             if _n != _t:
                 open(_p, "w", encoding="utf-8").write(_n)
+
+# List of pages for search engines
+_urls = [("" if f == "index.html" else f) for f in sorted(os.listdir(ROOT)) if f.endswith(".html") and f != "404.html"]
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as _f:
+    _f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{l}{u}</loc></url>\n" for l in ("", "bn/") for u in _urls) + "</urlset>\n")

@@ -1318,3 +1318,9 @@ section[id], article[id] { scroll-margin-top: 84px; }
 @media (max-width: 600px) { [data-theme="light"] .theme-toggle .t-moon { display: grid; } }
 @media (max-width: 380px) { .site-header .lang-switch a[aria-current="true"] { display: none; } .site-header .brand { font-size: 1rem; } }
 .lang-switch a { min-height: 40px; } .page-index #main .home-hero .trust li { font-size: .92rem; }
+@font-face { font-family: "Noto Sans Bengali"; src: url("fonts/noto-sans-bengali.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
+/* Keep movement away from text, prices and buttons */
+.light-path::after { display: none; }
+body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after, .contours-plain { animation: none !important; }
+.home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after { display: none; }
+@media (min-width: 881px) { canvas[data-scene="road"] { -webkit-mask-image: linear-gradient(90deg, transparent 53%, #000 72%); mask-image: linear-gradient(90deg, transparent 53%, #000 72%); } }
