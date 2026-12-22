@@ -61,7 +61,15 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
-GLOBE_V = _ver("globe.js")
+GLOBE_V, LAND_V, SCENES_V = _ver("globe.js"), _ver("land.js"), _ver("scenes.js")
+def scene_scripts(filename):
+    if filename == "index.html":
+        files = [("land.js", LAND_V), ("globe.js", GLOBE_V)]
+    elif filename in ("local.html", "international.html"):
+        files = [("land.js", LAND_V), ("scenes.js", SCENES_V)]
+    else:
+        files = []
+    return "".join(f'\n<script src="assets/{f}?v={v}" defer></script>' for f, v in files)
 
 _SECTION = ["common"]
 def set_section(name):
@@ -146,7 +154,7 @@ def page(filename, title, description, body):
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
 <script src="assets/site.js?v={JS_V}"></script>
-<script src="assets/chat.js?v={CHAT_V}" defer></script>{f'{chr(10)}<script src="assets/globe.js?v={GLOBE_V}" defer></script>' if filename == "index.html" else ""}
+<script src="assets/chat.js?v={CHAT_V}" defer></script>{scene_scripts(filename)}
 </body>
 </html>
 """
@@ -157,8 +165,8 @@ def page(filename, title, description, body):
                 "intl-thesis.html": "International students", "intl-research.html": "International students", "book.html": "Free first call",
                 "contact.html": "Get in touch", "resources.html": "Free guides", "services.html": "Our services",
                 "404.html": "Page not found"}
-    if filename in EYEBROWS and '<section class="page-hero">' in html:
-        html = re.sub(r'(<section class="page-hero">(?:(?!</section>).)*?)(<h1)',
+    if filename in EYEBROWS and '<section class="page-hero' in html:
+        html = re.sub(r'(<section class="page-hero[^"]*">(?:(?!</section>).)*?)(<h1)',
                       lambda m: m.group(1) + f'<p class="hero-eyebrow">{EYEBROWS[filename]}</p>\n    ' + m.group(2), html, count=1, flags=re.S)
     html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
     html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
@@ -293,7 +301,8 @@ def package_cards(packages, images=True):
     for pid, name, bn, price, unit, img, link, pts in packages:
         unit_html = f" <small>{unit}</small>" if unit else ""
         li = "".join(f"<li>{x}</li>" for x in pts)
-        img_html = f'<img src="assets/{img}" alt="" loading="lazy">' if images else ""
+        kind = "thesis" if "thesis" in pid else "research" if "research" in pid else "abroad"
+        img_html = f'<div class="scene scene-{kind}" aria-hidden="true"><canvas data-scene="{kind}"></canvas></div>' if images else ""
         out.append(f"""<article class="card package-card">
   {img_html}
   <div class="package-body">
@@ -508,7 +517,8 @@ set_section("bd")
 page("local.html", "Students in Bangladesh",
      "ReseArchPro services for students in Bangladesh: Thesis Mentoring, Research Paper Mentoring and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
-<section class="page-hero">
+<section class="page-hero hero-wave">
+  <canvas data-scene="wave" aria-hidden="true"></canvas>
   <div class="container">
     <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
     <h1>Services for students in Bangladesh</h1>
@@ -536,7 +546,8 @@ set_section("intl")
 page("international.html", "International students",
      "ReseArchPro for international students: thesis and research paper guidance, online and one to one.",
 f"""
-<section class="page-hero">
+<section class="page-hero hero-wave">
+  <canvas data-scene="wave" aria-hidden="true"></canvas>
   <div class="container">
     <h1>Services for international students</h1>
     <p>Online thesis and paper mentoring. Prices in USD.</p>
