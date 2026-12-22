@@ -745,3 +745,21 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
 .audience:hover .scene-bd i, .audience:focus .scene-bd i { animation-play-state: paused; }
 @media (max-width: 560px) { .orbit img { width: 36px; height: 36px; } .scene-bd img, .scene-bd i { width: 74px; } .audience-body .orbit-names { gap: 6px 12px; font-size: .86rem; } }
 @media (prefers-reduced-motion: reduce) { .scene-bd i { animation: none; } .scene-bd i:nth-child(2) { transform: scale(2.8); } .scene-bd i:nth-child(3) { transform: scale(3.6); } }
+
+/* Founder's admission results (home, Why us) */
+.offers { margin-top: 52px; }
+.offers h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; margin: 0 0 6px; }
+.offers-intro { color: #d5deef; margin: 0 0 24px; max-width: 700px; }
+.offers-intro strong { color: var(--gold); font-size: 1.35em; line-height: 1; }
+.offer-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.offer { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.offer-top { background: linear-gradient(160deg, rgba(240,180,41,.16), rgba(255,255,255,.05) 60%); border-color: rgba(240,180,41,.5); }
+.offer img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.85); flex: none; }
+.offer > div { display: flex; flex-direction: column; flex: 1; }
+.offer h4 { color: #fff; font-size: 1.04rem; line-height: 1.35; margin: 0 0 6px; }
+.offer p { color: #c3cee4; font-size: .92rem; line-height: 1.5; margin: 0 0 14px; }
+.offer-tag { margin-top: auto; align-self: flex-start; padding: 4px 11px; border-radius: 12px; font-size: .82rem; font-weight: 700; line-height: 1.4; color: #a5f0d3; background: rgba(25,176,125,.2); }
+.offer-top .offer-tag { color: #13244d; background: var(--gold); }
+.offers-note { color: #b4c0d8; font-size: .9rem; margin: 20px 0 0; max-width: 760px; }
+@media (max-width: 1000px) { .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .offer-grid { grid-template-columns: 1fr; gap: 12px; } .offer { flex-direction: row; padding: 16px; } .offer p { margin-bottom: 10px; } }

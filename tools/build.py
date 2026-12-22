@@ -313,6 +313,22 @@ def service_options():
 booking_btn = (f'<a class="btn btn-gold" href="{BOOKING_URL}" target="_blank" rel="noopener">Pick a time on our calendar</a>'
                if BOOKING_URL else "")
 
+# ---------------- Founder's own admission results (from his letters) ----------------
+# flag, university, program, result, highlight
+OFFERS = [
+    ("us", "University of Colorado Colorado Springs", "PhD (Doctor of Philosophy), Electrical Engineering", "Admitted", True),
+    ("us", "Southern Illinois University Carbondale", "PhD (Doctor of Philosophy), Computer Science", "Admitted", True),
+    ("us", "University of Virginia", "Master of Engineering, Systems Engineering", "Offer", False),
+    ("us", "Northeastern University, Boston", "Master of Science, Data Science", "Offer", False),
+    ("us", "Clarkson University", "Master of Science, Electrical and Computer Engineering", "Offer with 46% tuition scholarship", True),
+    ("us", "Southern Illinois University Edwardsville", "Master of Science, Environmental Sciences", "Program approved, with tuition award", True),
+    ("gb", "University of Kent", "Master of Science, Data Science", "Conditional offer", False),
+    ("gb", "University of Kent", "Master of Science, Artificial Intelligence", "Conditional offer", False),
+]
+offers_html = "".join(
+    f'<li class="offer{" offer-top" if hot else ""}"><img src="assets/flags/{fl}.svg" alt="{"USA" if fl == "us" else "United Kingdom"}" width="34" height="34" loading="lazy">'
+    f'<div><h4>{u}</h4><p>{prog}</p><span class="offer-tag">{res}</span></div></li>' for fl, u, prog, res, hot in OFFERS)
+
 # ---------------- Home ----------------
 page("index.html", "ReseArchPro | Thesis, research paper and higher studies mentoring",
      "ReseArchPro: thesis and research paper guidance for students in Bangladesh and worldwide, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.",
@@ -408,6 +424,12 @@ f"""
     <p class="muted" style="margin-top:18px">B.Sc. in Computer Science and Engineering, RUET (Rajshahi University of Engineering &amp; Technology). Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. <a href="about.html">More about us</a>.</p>
       </div>
     <img class="why-art" src="assets/landscape.png" alt="3D optimisation landscape, like the ones machine learning models are trained on" width="658" height="720" loading="lazy">
+  </div>
+  <div class="container offers">
+    <h3>Our founder has done this himself</h3>
+    <p class="offers-intro"><strong>8</strong> graduate programs at <strong>7</strong> universities in the USA and the UK have said yes to Junaid's own applications.</p>
+    <ul class="offer-grid">{offers_html}</ul>
+    <p class="offers-note">These are Junaid's own results, not student results. Conditional offers and program approvals still need final documents. Your result will depend on your own profile.</p>
   </div>
 </section>
 
