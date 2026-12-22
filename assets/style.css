@@ -751,7 +751,7 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
 .offers h3 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; margin: 0 0 6px; }
 .offers-intro { color: #d5deef; margin: 0 0 24px; max-width: 700px; }
 .offers-intro strong { color: var(--gold); font-size: 1.35em; line-height: 1; }
-.offer-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.offer-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .offer { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
 .offer-top { background: linear-gradient(160deg, rgba(240,180,41,.16), rgba(255,255,255,.05) 60%); border-color: rgba(240,180,41,.5); }
 .offer img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.85); flex: none; }

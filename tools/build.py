@@ -324,6 +324,7 @@ OFFERS = [
     ("us", "Southern Illinois University Edwardsville", "Master of Science, Environmental Sciences", "Program approved, with tuition award", True),
     ("gb", "University of Kent", "Master of Science, Data Science", "Conditional offer", False),
     ("gb", "University of Kent", "Master of Science, Artificial Intelligence", "Conditional offer", False),
+    ("gb", "University of Wolverhampton", "Master of Science, Cyber Security", "Conditional offer", False),
 ]
 offers_html = "".join(
     f'<li class="offer{" offer-top" if hot else ""}"><img src="assets/flags/{fl}.svg" alt="{"USA" if fl == "us" else "United Kingdom"}" width="34" height="34" loading="lazy">'
@@ -427,7 +428,7 @@ f"""
   </div>
   <div class="container offers">
     <h3>Our admission success</h3>
-    <p class="offers-intro"><strong>8</strong> graduate programs at <strong>7</strong> universities in the USA and the UK have said yes.</p>
+    <p class="offers-intro"><strong>{len(OFFERS)}</strong> graduate programs at <strong>{len({o[1] for o in OFFERS})}</strong> universities in the USA and the UK have said yes.</p>
     <ul class="offer-grid">{offers_html}</ul>
     <p class="offers-note">Results from Junaid Ahmed's own applications. Conditional offers and program approvals still need final documents. Your result will depend on your own profile.</p>
   </div>
