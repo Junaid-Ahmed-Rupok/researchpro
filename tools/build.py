@@ -426,10 +426,10 @@ f"""
     <img class="why-art" src="assets/landscape.png" alt="3D optimisation landscape, like the ones machine learning models are trained on" width="658" height="720" loading="lazy">
   </div>
   <div class="container offers">
-    <h3>Our founder has done this himself</h3>
-    <p class="offers-intro"><strong>8</strong> graduate programs at <strong>7</strong> universities in the USA and the UK have said yes to Junaid's own applications.</p>
+    <h3>Our admission success</h3>
+    <p class="offers-intro"><strong>8</strong> graduate programs at <strong>7</strong> universities in the USA and the UK have said yes.</p>
     <ul class="offer-grid">{offers_html}</ul>
-    <p class="offers-note">These are Junaid's own results, not student results. Conditional offers and program approvals still need final documents. Your result will depend on your own profile.</p>
+    <p class="offers-note">Results from Junaid Ahmed's own applications. Conditional offers and program approvals still need final documents. Your result will depend on your own profile.</p>
   </div>
 </section>
 
