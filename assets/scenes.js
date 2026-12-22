@@ -495,15 +495,6 @@
   }
 
   // ---------- Questions page background ----------
-  function bubbles() {
-    return function (c, W, H, t) {
-      for (var i = 0; i < 40; i++) {
-        var n = noise(i), r = 5 + 21 * n * n, p = (noise(i + 50) + t * (0.012 + 0.014 * (1 - n))) % 1, x = W * noise(i + 100) + Math.sin(t * 0.5 + i) * 14, y = H + r - p * (H + 2 * r), a = Math.sin(p * Math.PI);
-        c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = "rgba(" + (i % 4 ? MINT : GOLD) + "," + 0.09 * a + ")"; c.fill(); c.strokeStyle = "rgba(" + (i % 4 ? MINT : GOLD) + "," + 0.42 * a + ")"; c.lineWidth = 1.2; c.stroke();
-        c.beginPath(); c.arc(x, y, r * 0.7, Math.PI * 1.1, Math.PI * 1.4); c.strokeStyle = "rgba(" + INK + "," + 0.6 * a + ")"; c.stroke();
-      }
-    };
-  }
 
   // ---------- About page ----------
   // Behind the logo: seeds of a sunflower, with light passing through them
@@ -639,7 +630,7 @@
     };
   }
 
-  var KIND = { vortex: vortex, river: river, silkflags: silkflags, landscape: landscape, drift: drift, thesis: thesis, research: research, aurora: aurora, silk: silk, gem: gem, moons: moons, lanterns: lanterns, ask: ask, talk: talk, rivers: rivers, balloons: balloons, lighthouse: lighthouse, observatory: observatory, bubbles: bubbles, sunflower: sunflower, scale: scale, tree: tree, blueprint: blueprint, voice: voice, clock15: clock15, pendulums: pendulums, stairs: stairs, rosette: rosette, tunnel: tunnel, road: road, fork: fork };
+  var KIND = { vortex: vortex, river: river, silkflags: silkflags, landscape: landscape, drift: drift, thesis: thesis, research: research, aurora: aurora, silk: silk, gem: gem, moons: moons, lanterns: lanterns, ask: ask, talk: talk, rivers: rivers, balloons: balloons, lighthouse: lighthouse, observatory: observatory, sunflower: sunflower, scale: scale, tree: tree, blueprint: blueprint, voice: voice, clock15: clock15, pendulums: pendulums, stairs: stairs, rosette: rosette, tunnel: tunnel, road: road, fork: fork };
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"), function (cv, n) {
     var c = cv.getContext && cv.getContext("2d"); if (!c) return;
     var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, left = 12, paint;

@@ -61,21 +61,20 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
-FIELD_V = _ver("field.js")
 SCENES_V, GLOBE_V, LAND_V = _ver("scenes.js"), _ver("globe.js"), _ver("land.js")
 # Title scene for each page. Every page has its own; don't use one twice.
 # "wide" scenes fill the title area, the others sit beside the text.
 HERO_SCENES = {
-    "local.html": "rivers", "international.html": "silkflags", "resources.html": "aurora", "faq.html": "bubbles",
+    "local.html": "rivers", "international.html": "silkflags", "resources.html": "aurora",
     "contact.html": "voice", "book.html": "clock15", "thesis.html": "pendulums", "intl-thesis.html": "stairs",
     "research.html": "rosette", "intl-research.html": "tunnel", "higher-studies.html": "road", "services.html": "fork",
 }
-WIDE_SCENES = ("rivers", "aurora", "bubbles")
+WIDE_SCENES = ("rivers", "aurora")
 CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "lighthouse", "research-intl": "observatory"}
 def scene_scripts(filename):
     if filename == "index.html":
         files = [("scenes.js", SCENES_V), ("land.js", LAND_V), ("globe.js", GLOBE_V)]
-    elif filename in HERO_SCENES or filename == "about.html":
+    elif filename in HERO_SCENES or filename in ("about.html", "faq.html"):
         files = [("scenes.js", SCENES_V)]
     else:
         files = []
@@ -210,7 +209,6 @@ def page(filename, title, description, body):
   </div>
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
-<script src="assets/field.js?v={FIELD_V}"></script>
 <script src="assets/site.js?v={JS_V}"></script>
 <script src="assets/chat.js?v={CHAT_V}" defer></script>{scene_scripts(filename)}
 {counter()}</body>

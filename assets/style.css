@@ -1156,7 +1156,6 @@ body.page-research { --accent: #a9cf88; } body.page-intl-research { --accent: #d
 body.page-higher-studies { --accent: #f2a65c; } body.page-resources { --accent: #d3cc7d; }
 body.page-faq { --accent: #84ccb9; } body.page-about { --accent: #e6ad90; }
 body.page-contact { --accent: #ddb48a; }
-.contours { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
 #main, .site-footer { position: relative; z-index: 1; } .site-header { z-index: 50; background: #131210; }
 body[class] #main { --accent: inherit; background: none; }
 .site-footer { background: rgba(14,13,12,.88); }
@@ -1226,10 +1225,6 @@ body[class] #main .trail a.trail-a[aria-current] { color: var(--accent); }
 body[class] #main .dest-pkg { border-top-color: var(--accent) !important; }
 #main h1, #main h2, .next-q { text-wrap: balance; }
 .nowrap { white-space: nowrap; }
-.contours-plain { background: var(--accent); -webkit-mask: url("contours.webp") 0 0 / 1300px 1300px repeat; mask: url("contours.webp") 0 0 / 1300px 1300px repeat; opacity: .13; animation: field-breath 10s ease-in-out infinite; }
-@keyframes field-breath { 50% { opacity: .2; } }
-.calm .contours-plain { animation: none; }
-@media (prefers-reduced-motion: reduce) { .contours-plain { animation: none; } }
 
 /* ---------- Easier to use: bigger tap areas, no tiny text, less in the way ---------- */
 .theme-toggle { order: 2; display: inline-flex; align-items: center; padding: 3px; gap: 2px; min-height: 40px; margin-right: 12px; border: 1px solid rgba(255,244,220,.4); border-radius: 999px; background: none; color: #f4f1eb; cursor: pointer; flex: none; }
@@ -1263,7 +1258,6 @@ section[id], article[id] { scroll-margin-top: 84px; }
 [data-theme="light"] body.page-research { --accent: #46651c; } [data-theme="light"] body.page-intl-research { --accent: #7d5714; }
 [data-theme="light"] body.page-higher-studies { --accent: #9a4a0c; } [data-theme="light"] body.page-resources { --accent: #625c0e; }
 [data-theme="light"] body.page-faq { --accent: #1a6a5a; } [data-theme="light"] body.page-about { --accent: #93492a; } [data-theme="light"] body.page-contact { --accent: #85521f; }
-[data-theme="light"] .contours-plain { opacity: .13; animation: none; }
 [data-theme="light"] .site-header { background: #fbf7ee; color: #26221b; box-shadow: 0 1px 0 rgba(70,50,15,.18); }
 [data-theme="light"] .site-header .brand, [data-theme="light"] .main-nav a, [data-theme="light"] .lang-switch a, [data-theme="light"] .nav-toggle, [data-theme="light"] .theme-toggle { color: #26221b; }
 [data-theme="light"] .brand-pro { color: #0f7a57; }
@@ -1316,7 +1310,7 @@ section[id], article[id] { scroll-margin-top: 84px; }
 @font-face { font-family: "Noto Sans Bengali"; src: url("fonts/noto-sans-bengali.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+25CC; }
 /* Keep movement away from text, prices and buttons */
 .light-path::after { display: none; }
-body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after, .contours-plain { animation: none !important; }
+body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after { animation: none !important; }
 .home-hero .btn-gold::after, .home-cta .btn-gold::after, .offer-top::after { display: none; }
 @media (min-width: 881px) { canvas[data-scene="road"] { -webkit-mask-image: linear-gradient(90deg, transparent 53%, #000 72%); mask-image: linear-gradient(90deg, transparent 53%, #000 72%); } }
 
@@ -1341,3 +1335,8 @@ body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::aft
 [data-theme="light"] body[class] #main .faq-group .faq-item[open] { background: linear-gradient(100deg, var(--tint) 0%, transparent 60%), #fbf7ee; }
 html:not([data-theme="light"]) body[class] #main .faq-group .faq-item[open] { background: linear-gradient(100deg, var(--tint) 0%, transparent 60%), #211f1c; }
 [data-theme="light"] .scene-observatory canvas { filter: brightness(1.35) saturate(1.1); } [data-theme="light"] .scene-lighthouse canvas { filter: brightness(1.12); }
+/* Still, plain page background: a soft light behind the title in the page's own colour, no lines */
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(900px 620px at 80% 8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 72%), linear-gradient(180deg, #191815 0%, #121110 100%); }
+[data-theme="light"] body::before { background: radial-gradient(900px 620px at 80% 8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 72%), linear-gradient(180deg, #faf6ed 0%, #f4eee2 100%); }
+#main .page-hero::before { display: none; }
+#main .hero-wave > canvas { -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(#000 65%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(#000 65%, transparent); mask-composite: intersect; }
