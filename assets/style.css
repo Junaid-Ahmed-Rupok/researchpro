@@ -778,3 +778,18 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
 .chat-msg .blogo { width: 22px; height: 22px; margin: 2px 7px 2px 0; }
 .nowrap { white-space: nowrap; }
 .chat-msg .nowrap { font-size: .93em; }
+
+/* Keep the phone header on one line */
+@media (max-width: 480px) {
+  .header-row { column-gap: 8px; }
+  .site-header .brand { font-size: 1.08rem; gap: 7px; }
+  .site-header .brand img { width: 32px; height: 32px; }
+  .lang-switch { margin-right: 0; }
+  .lang-switch a { padding: 6px 8px; font-size: .78rem; }
+  .nav-toggle { padding: 6px 10px; font-size: .9rem; }
+}
+@media (max-width: 350px) { .site-header .brand { font-size: .95rem; } .site-header .brand img { width: 28px; height: 28px; } .header-row { column-gap: 5px; } .nav-toggle { padding: 6px 8px; } }
+
+/* Number the home page steps 1 to 4, and align the line under closing headings */
+.steps.steps-flow { counter-reset: step flow; }
+.cta-band h2::after { margin-left: 0; margin-right: auto; }

@@ -31,9 +31,9 @@ def brand(name):
     return f'<span class="blogo blogo-{name}"><img src="{src}" alt="" width="16" height="16"></span>'
 
 FOOTER_TEXT = {
-    "common": "Thesis, research paper and higher studies guidance for students in Bangladesh, and thesis and research paper guidance for international students.",
-    "bd": "Thesis, research paper and higher studies guidance for students in Bangladesh.",
-    "intl": "Thesis and research paper guidance for students worldwide, online and one to one.",
+    "common": "Mentoring for theses, papers and study abroad.",
+    "bd": "Mentoring for theses, papers and study abroad.",
+    "intl": "Mentoring for theses and papers, worldwide.",
 }
 FOOTER_LINKS = {
     "common": [("index.html", "Home"), ("local.html", "Students in Bangladesh"), ("international.html", "International students"), ("book.html", "Book a free call"), ("resources.html", "Free resources"), ("faq.html", "FAQ"), ("about.html", "About us")],
@@ -122,7 +122,7 @@ def page(filename, title, description, body):
       <div>
         <h4 class="footer-brand">{brand("researchpro")}ReseArchPro</h4>
         <p>{FOOTER_TEXT[section]}</p>
-        <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding, publication or a visa.</p>
+        <p class="mb-0">Not a visa agent. No guarantee of admission, funding, publication or a visa.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -133,10 +133,10 @@ def page(filename, title, description, body):
       <div>
         <h4>Contact</h4>
         <ul class="footer-contact">
-          <li><a href="contact.html">{brand("researchpro")}Contact page</a></li>
-          <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{brand("whatsapp")}WhatsApp: {WHATSAPP_SHOWN}</a></li>
+          <li><a href="contact.html">{brand("researchpro")}Contact</a></li>
+          <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp {WHATSAPP_SHOWN}">{brand("whatsapp")}{WHATSAPP_SHOWN}</a></li>
           <li><a href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Messenger</a></li>
-          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}ResearchPro on Facebook</a></li>
+          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}Facebook</a></li>
           {email_line}
         </ul>
       </div>
@@ -160,9 +160,6 @@ def page(filename, title, description, body):
     if filename in EYEBROWS and '<section class="page-hero">' in html:
         html = re.sub(r'(<section class="page-hero">(?:(?!</section>).)*?)(<h1)',
                       lambda m: m.group(1) + f'<p class="hero-eyebrow">{EYEBROWS[filename]}</p>\n    ' + m.group(2), html, count=1, flags=re.S)
-        if filename not in ("404.html",):
-            chips = ('<ul class="hero-chips"><li>One-to-one help</li><li>Online, from anywhere</li><li>First call free</li></ul>')
-            html = re.sub(r'(<section class="page-hero">.*?</h1>\s*<p>.*?</p>)', lambda m: m.group(1) + '\n    ' + chips, html, count=1, flags=re.S)
     html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
     html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
                   lambda m: m.group(1) + '\n    <p class="reassure">Free · 15 minutes · No obligation</p>' + m.group(2), html, flags=re.S)
@@ -170,13 +167,13 @@ def page(filename, title, description, body):
         f.write(html)
 
 RSTEPS = [
-    ("Topic", "টপিক বাছাই", "Choose a topic that fits your interests, your background and the time you have."),
-    ("Research gap", "রিসার্চ গ্যাপ", "Read the key papers in your area. We discuss them with you and help you pin down a gap worth filling."),
-    ("Methodology", "মেথডলজি", "Design your method, and we check that it answers your research question before you spend time on experiments."),
-    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run the experiments. We help you plan them, review your code and work out why something failed."),
-    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse your results. We help you choose the right statistics and make clear, honest figures."),
-    ("Paper writing", "পেপার লেখা", "You write the paper in your own voice. We give feedback on each section."),
-    ("Reviewer responses", "রিভিউয়ারের জবাব", "We help you choose a suitable journal or conference and review your replies to the reviewers."),
+    ("Topic", "টপিক বাছাই", "Choose one that fits your interests and time."),
+    ("Research gap", "রিসার্চ গ্যাপ", "You read key papers. We help you find the gap."),
+    ("Methodology", "মেথডলজি", "You design it. We check it fits your question."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run them. We help you plan and debug."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "We advise on statistics and figures."),
+    ("Paper writing", "পেপার লেখা", "You write. We give feedback on each section."),
+    ("Reviewer responses", "রিভিউয়ারের জবাব", "We review your replies before you send them."),
 ]
 FIELDS = [
     ("theorems.jpg", "Mathematics", "Proofs, theorems and applied maths"),
@@ -280,15 +277,15 @@ LOCAL_PACKAGES = [
     ("thesis", "Thesis Mentoring", "থিসিস মেন্টরিং", "From 20,000", "BDT", "reader.svg", "thesis.html", [
         "Undergraduate: 20,000 to 30,000 BDT", "MS (Master of Science): 40,000 to 50,000 BDT", "PhD (Doctor of Philosophy): negotiable"]),
     ("research", "Research Paper Mentoring", "রিসার্চ পেপার মেন্টরিং", "10,000 to 50,000", "BDT", "lab.svg", "research.html", [
-        "From literature review to submission", "Price depends on the project and task type", "Help with answering reviewers"]),
+        "From literature review to submission", "Price depends on the project", "Help with answering reviewers"]),
     ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "40,000", "BDT, complete package", "pkg-usa.svg", "higher-studies.html", [
-        "USA, Europe, Canada, Australia, New Zealand", "Shortlisting, professor emails, CV, SOP mentoring, LOR drafts, applications", "Single services from 1,500 BDT"]),
+        "USA, Europe, Canada, Australia, New Zealand", "From shortlisting to applications", "Single services from 1,500 BDT"]),
 ]
 INTL_PACKAGES = [
     ("thesis-intl", "Thesis Mentoring", "", INTL_THESIS_PRICE, "", "intl-thesis.svg", "intl-thesis.html", [
         "Undergraduate, MS (Master of Science) and PhD (Doctor of Philosophy) theses", "Feedback from topic to final chapter", "Online, in English"]),
     ("research-intl", "Research Paper Mentoring", "", "2,000 to 3,000", "USD", "intl-research.svg", "intl-research.html", [
-        "From literature review to submission", "Price depends on the project and task type", "Help with answering reviewers"]),
+        "From literature review to submission", "Price depends on the project", "Help with answering reviewers"]),
 ]
 
 def package_cards(packages, images=True):
@@ -345,7 +342,7 @@ f"""
       <h1>Your research and <span class="gold">study-abroad team</span></h1>
       <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
       <p class="bn-sub">একটি ফ্রি ১৫ মিনিটের কলে আপনার প্রোফাইল দেখে পরবর্তী ধাপের পরিকল্পনা করে দেব।</p>
-      <p class="lead">Stuck on a thesis, a research paper or a study-abroad plan? Get one-to-one help from researchers who publish, plus higher studies guidance for the USA, Europe, Canada, Australia and New Zealand.</p>
+      <p class="lead">One-to-one mentoring for your thesis, research paper or study-abroad plan.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="#paths">Choose your path</a>
@@ -371,14 +368,14 @@ f"""
   <div class="container">
     <p class="eyebrow">01 · Choose your path</p>
     <h2>Where are you studying from?</h2>
-    <p class="section-intro">Choose your group to see the services and prices for you.</p>
+    <p class="section-intro">Choose your group to see services and prices.</p>
     <div class="audience-grid">
       <a class="card audience" href="local.html">
         <div class="scene scene-bd"><i></i><i></i><i></i><img src="assets/flags/bd.svg" alt="" width="96" height="96"></div>
         <div class="audience-body">
           <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
           <h3>Students in Bangladesh</h3>
-          <ul><li>Thesis Mentoring</li><li>Research Paper Mentoring</li><li>Higher Studies Service: USA, Europe, Canada, Australia, New Zealand</li></ul>
+          <ul><li>Thesis Mentoring</li><li>Research Paper Mentoring</li><li>Higher Studies Service</li></ul>
           <span class="btn btn-navy">See services</span>
         </div>
       </a>
@@ -403,11 +400,11 @@ f"""
         <p class="bn-dark">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা? একা লড়ার দরকার নেই।</p>
         <p class="eyebrow">02 · Research, step by step</p>
         <h2>From literature review to a paper ready to submit</h2>
-        <p class="section-intro">Choosing a topic, finding a gap, building a method, running experiments, writing and answering reviewers: each step is hard alone. You do the work, and we guide you, review your drafts and give feedback at every step.</p>
+        <p class="section-intro">You do the work. We guide you and give feedback at every step.</p>
       </div>
       <div class="research-price card">
         <span class="badge">For thesis and research papers</span>
-        <p>Guidance and feedback at every step, from choosing a topic to answering reviewers.</p>
+        <p>From topic to reviewer replies.</p>
         <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Mentoring</a><a class="btn btn-light" href="thesis.html">Thesis Mentoring</a></div>
       </div>
     </div>
@@ -419,7 +416,7 @@ f"""
     <div>
     <p class="eyebrow">03 · Why us</p>
     <h2>Why work with us</h2>
-    <p class="section-intro">ReseArchPro is led by Junaid Ahmed, a machine learning researcher from Dhaka who has been through every step we guide you through.</p>
+    <p class="section-intro">Led by Junaid Ahmed, a machine learning researcher from Dhaka.</p>
     <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
@@ -435,7 +432,7 @@ f"""
     <h3>Our admission success</h3>
     <p class="offers-intro"><strong>{len(OFFERS)}</strong> graduate programs at <strong>{len({o[1] for o in OFFERS})}</strong> universities in the USA and the UK have said yes.</p>
     <ul class="offer-grid">{offers_html}</ul>
-    <p class="offers-note">Results from Junaid Ahmed's own applications. Conditional offers and program approvals still need final documents. Your result will depend on your own profile.</p>
+    <p class="offers-note">Results from Junaid Ahmed's own applications. Some offers still need final documents, and your result may differ.</p>
   </div>
 </section>
 
@@ -445,10 +442,10 @@ f"""
     <p class="eyebrow">04 · How it works</p>
     <h2>Four simple steps</h2>
     <ol class="steps steps-flow">
-      <li><h3>Book a free call</h3><p>Send us a message on WhatsApp or through the booking form.</p></li>
-      <li><h3>Get a plan</h3><p>In 15 minutes we look at your profile and decide what you need.</p></li>
-      <li><h3>Agree the scope</h3><p>We confirm in writing what the package includes and its price.</p></li>
-      <li><h3>Work together</h3><p>We meet online, go through your work and give feedback at each step.</p></li>
+      <li><h3>Book a free call</h3><p>Message us or use the form.</p></li>
+      <li><h3>Get a plan</h3><p>We review your profile together.</p></li>
+      <li><h3>Agree the scope</h3><p>Services and price, in writing.</p></li>
+      <li><h3>Work together</h3><p>Online meetings, with feedback at each step.</p></li>
     </ol>
   </div>
 </section>
@@ -459,11 +456,11 @@ f"""
       <p class="eyebrow">05 · Is this for you?</p>
       <h2>Is this for you?</h2>
       <ul class="list-check">
-        <li>You're a final-year student or graduate, in Bangladesh or anywhere else.</li>
-        <li>You're writing a thesis or a research paper and feel stuck.</li>
-        <li>You want a funded master's or PhD abroad, but don't know where to start.</li>
-        <li>You've emailed professors and heard nothing back.</li>
-        <li>Your SOP feels generic and you're not sure how to fix it.</li>
+        <li>You're a final-year student or graduate.</li>
+        <li>You're stuck on a thesis or paper.</li>
+        <li>You want a funded master's or PhD abroad.</li>
+        <li>Professors aren't replying to you.</li>
+        <li>Your SOP feels generic.</li>
       </ul>
     </div>
     <div class="card offer-card">
@@ -479,7 +476,7 @@ f"""
   <div class="container guides">
     <div>
       <h2>Free guides to start with</h2>
-      <p class="section-intro">How to spot a funded PhD, five SOP mistakes, a Fall intake timeline and funding words to know.</p>
+      <p class="section-intro">Funded PhDs, SOP mistakes, timeline and funding words.</p>
     </div>
     <a class="btn btn-navy" href="resources.html">Read the free guides</a>
   </div>
@@ -487,7 +484,7 @@ f"""
 
 <section>
   <div class="container">
-    <div class="note-navy"><strong>An honest note.</strong> No one can guarantee admission, funding, publication or a visa, and we never will. What we promise is careful, honest guidance.</div>
+    <div class="note-navy"><strong>An honest note.</strong> We can't guarantee admission, funding, publication or a visa. No one can.</div>
   </div>
 </section>
 
@@ -495,7 +492,7 @@ f"""
   <div class="container">
     <h2>Start with a free 15-minute call</h2>
     <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>
-    <p>Tell us where you are now and where you want to go. We'll tell you honestly what we think your next steps should be.</p>
+    <p>Tell us your goal. We'll suggest your next steps.</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="book.html">Book a free call</a>
       <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I would like to book a free 15-minute call.')}" target="_blank" rel="noopener">{WA_ICON} Message on WhatsApp</a>
@@ -515,7 +512,7 @@ f"""
   <div class="container">
     <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
     <h1>Services for students in Bangladesh</h1>
-    <p>One-to-one mentoring while you write your thesis, prepare your paper or plan your study abroad. Prices in BDT (Bangladeshi taka), payment by bKash or Nagad.</p>
+    <p>Prices in BDT (Bangladeshi taka). Pay by bKash or Nagad.</p>
   </div>
 </section>
 <section>
@@ -542,7 +539,7 @@ f"""
 <section class="page-hero">
   <div class="container">
     <h1>Services for international students</h1>
-    <p>Expert, one-to-one guidance for your thesis or research paper, online, wherever you study. Prices in USD.</p>
+    <p>Online thesis and paper mentoring. Prices in USD.</p>
   </div>
 </section>
 <section>
@@ -550,7 +547,7 @@ f"""
     <div class="package-grid package-grid-2">
 {package_cards(INTL_PACKAGES)}
     </div>
-    <p class="muted" style="margin-top:20px">Sessions run online over WhatsApp or a video call. Research paper prices depend on the project and task type. Message us on WhatsApp to arrange payment.</p>
+    <p class="muted" style="margin-top:20px">Sessions are on WhatsApp or video call. Message us to arrange payment.</p>
   </div>
 </section>
 <section class="cta-band">
@@ -572,7 +569,7 @@ f"""
   <div class="container">
     <p class="bn">রিসার্চ মানেই কি শুধু কষ্ট আর অনিশ্চয়তা?</p>
     <h1>{"Research Paper Mentoring"}: from literature review to submission</h1>
-    <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
+    <p>You write the paper. We mentor you at every step.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like research paper guidance.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
@@ -582,7 +579,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
-    <p class="section-intro">It's your paper. We mentor you from the first idea to the reviewers' last comment.</p>
+    <p class="section-intro">From first idea to reviewer replies.</p>
     <ol class="steps steps-research steps-img">{step_items(RSTEPS, RESEARCH_IMAGES)}</ol>
   </div>
 </section>
@@ -591,20 +588,20 @@ f"""
     <div>
       <h2>What's included</h2>
       <ul class="list-check">
-        <li>Guidance on your topic and literature review</li>
-        <li>Help with finding a clear research gap and question</li>
-        <li>Advice on methodology and experimental design</li>
-        <li>Advice on datasets, plus reviews of your code and experiments</li>
-        <li>Advice on statistics, analysis and figures</li>
-        <li>Feedback on every section you write</li>
-        <li>Help with choosing a journal or conference and answering reviewers</li>
+        <li>Topic and literature review guidance</li>
+        <li>Research gap and question</li>
+        <li>Method and experiment advice</li>
+        <li>Dataset advice and code review</li>
+        <li>Statistics and figures advice</li>
+        <li>Feedback on every section</li>
+        <li>Journal choice and reviewer replies</li>
       </ul>
-      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We guide, review and give feedback. We don't write theses or papers, or run experiments, for you. Please check your university's rules on outside help.</div>
+      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We don't write or run experiments for you. Check your university's rules on outside help.</div>
     </div>
     <div class="card price-card featured">
       <span class="badge">{"Research Paper Mentoring"}</span>
       <div class="price">{"2,000 to 3,000" if intl else "10,000 to 50,000"} <small>{"USD" if intl else "BDT"}</small></div>
-      <p>The price depends on the project and the type of task. We agree the scope and price in writing before we start.</p>
+      <p>Depends on the project. Agreed in writing first.</p>
       <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
     </div>
   </div>
@@ -628,13 +625,13 @@ set_section("bd")
 
 # ---------------- Thesis ----------------
 TSTEPS = [
-    ("Topic", "টপিক বাছাই", "Choose a thesis topic that fits your interests, your supervisor and your time."),
-    ("Proposal", "প্রপোজাল", "Shape a clear research question. We give feedback on your proposal before it goes to your supervisor."),
-    ("Literature review", "লিটারেচার রিভিউ", "Learn to read and organise the key papers, and get feedback on your literature review chapter."),
-    ("Methodology", "মেথডলজি", "Design your method and plan your experiments. We review the plan before you start."),
-    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run the experiments. We help you find suitable data, review your code and solve problems."),
-    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "Analyse your results. We help you choose the right statistics and present them clearly."),
-    ("Writing the chapters", "থিসিস লেখা", "You write every chapter. We give feedback on structure, clarity and argument."),
+    ("Topic", "টপিক বাছাই", "Choose one that fits you and your supervisor."),
+    ("Proposal", "প্রপোজাল", "We give feedback before your supervisor sees it."),
+    ("Literature review", "লিটারেচার রিভিউ", "Learn to organise papers and show the gap."),
+    ("Methodology", "মেথডলজি", "You plan it. We review it before you start."),
+    ("Experiments and data", "এক্সপেরিমেন্ট ও ডেটা", "You run them. We help with data and code review."),
+    ("Results analysis", "রেজাল্ট বিশ্লেষণ", "We advise on statistics and presentation."),
+    ("Writing the chapters", "থিসিস লেখা", "You write. We give feedback on every chapter."),
 ]
 tier_rows = "".join(f'<tr><th scope="row">{lvl}</th><td>{pr}</td></tr>' for lvl, pr in THESIS_TIERS)
 def thesis_page(fname, intl):
@@ -647,7 +644,7 @@ f"""
   <div class="container">
     <p class="bn">থিসিস নিয়ে চিন্তিত? একা লড়ার দরকার নেই।</p>
     <h1>{"Thesis Mentoring"}</h1>
-    <p>You write your thesis, and we mentor you through it. Get guidance and feedback at every stage of your undergraduate, MS (Master of Science) or PhD (Doctor of Philosophy) thesis.</p>
+    <p>You write your thesis. We mentor you at every stage.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
       <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like help with my thesis.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
@@ -665,18 +662,18 @@ f"""
     <div>
       <h2>What's included</h2>
       <ul class="list-check">
-        <li>Guidance on your topic, and feedback on your proposal</li>
-        <li>Feedback on your literature review</li>
-        <li>Advice on methodology and experimental design</li>
-        <li>Reviews of your code, experiments and results</li>
-        <li>Feedback on every chapter you write</li>
+        <li>Topic and proposal feedback</li>
+        <li>Literature review feedback</li>
+        <li>Method and experiment advice</li>
+        <li>Code and results review</li>
+        <li>Feedback on every chapter</li>
       </ul>
-      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We guide, review and give feedback. We don't write theses or papers, or run experiments, for you. Please check your university's rules on outside help.</div>
+      <div class="note" style="margin-top:20px"><strong>You write and own your work.</strong> We don't write or run experiments for you. Check your university's rules on outside help.</div>
     </div>
     <div class="card price-card featured">
       <span class="badge">{"Thesis Mentoring"}</span>
       {price_block}
-      <p class="muted">We agree the scope and price in writing before we start.</p>
+      <p class="muted">Agreed in writing before we start.</p>
       <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
     </div>
   </div>
@@ -719,7 +716,7 @@ f"""
   <div class="container">
     <p class="bn">বিদেশে ফুল ফান্ডেড পিএইচডি বা মাস্টার্স করতে চান?</p>
     <h1>Higher Studies Service</h1>
-    <p>For students in Bangladesh aiming at funded study in the USA, Europe, Canada, Australia or New Zealand.</p>
+    <p>Funded study in the USA, Europe, Canada, Australia or New Zealand.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service=higher-studies">Book a free call</a>
     </div>
@@ -728,25 +725,25 @@ f"""
 <section>
   <div class="container">
     <h2>Five destination packages</h2>
-    <p class="section-intro">Each package covers everything from shortlisting universities to completing your applications.</p>
+    <p class="section-intro">From shortlist to finished applications.</p>
     <div class="dest-pkg-grid">{dest_html}</div>
   </div>
 </section>
 <section class="soft">
   <div class="container">
     <h2>Single services and prices</h2>
-    <p class="section-intro">Launch prices in BDT (Bangladeshi taka), for any destination. Pick single services or the Complete Package.</p>
+    <p class="section-intro">Launch prices in BDT (Bangladeshi taka), for any destination.</p>
     <img class="roadmap" src="assets/roadmap.svg" alt="Roadmap: 1 shortlist, 2 profile, 3 outreach, 4 apply" width="960" height="300">
     <div class="grid grid-3">
 {price_cards()}
     </div>
-    <div class="note" style="margin-top:24px"><strong>You write your own SOP.</strong> We help you plan it, then give feedback on your drafts. We don't write it for you.</div>
+    <div class="note" style="margin-top:24px"><strong>You write your own SOP.</strong> We help you plan it and give feedback on your drafts.</div>
   </div>
 </section>
 <section>
   <div class="container">
     <h2>Not sure which country fits you?</h2>
-    <p class="section-intro">In the free call we compare destinations for your field, budget and goals.</p>
+    <p class="section-intro">We compare your options in the free call.</p>
     <a class="btn btn-navy" href="book.html?service=higher-studies">Ask about your options</a>
   </div>
 </section>
@@ -767,7 +764,7 @@ page("services.html", "Services and prices",
 <section class="page-hero">
   <div class="container">
     <h1>Services and prices</h1>
-    <p>Choose your group to see the services and prices for you.</p>
+    <p>Choose your group to see services and prices.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="local.html">Students in Bangladesh</a>
       <a class="btn btn-outline" href="international.html">International students</a>
@@ -783,7 +780,7 @@ f"""
 <section class="page-hero">
   <div class="container">
     <h1>Book a free 15-minute call</h1>
-    <p>Fill in the short form and it opens WhatsApp with your details ready to send. We'll reply with a time that suits you.</p>
+    <p>Fill in the form and send it on WhatsApp.</p>
   </div>
 </section>
 <section>
@@ -828,21 +825,21 @@ f"""
           </select></div>
         <div class="field"><label for="time">Days and times that suit you (optional)</label><input id="time" name="time" placeholder="For example, weekdays after 8 PM"></div>
         <button class="btn btn-wa" type="submit">{WA_ICON} Send on WhatsApp</button>
-        <p class="form-hint">Nothing is stored on this website. The form only opens WhatsApp with your message, and you choose whether to send it.</p>
+        <p class="form-hint">Opens WhatsApp. Nothing is stored here.</p>
       </form>
     </div>
     <div>
       <h2>Other ways to book</h2>
       <div class="btn-row" style="margin-bottom:20px">
         {booking_btn}
-        <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I would like to book a free 15-minute call.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
+        <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I would like to book a free 15-minute call.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a>
         <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Message on Messenger</a>
       </div>
       <h3>What happens in the call</h3>
       <ul class="list-check">
-        <li>We look at your grades, test scores, research and goals.</li>
-        <li>We tell you honestly where your profile is strong and where it needs work.</li>
-        <li>You leave with clear next steps, whether or not you choose a package.</li>
+        <li>We look at your profile and goals.</li>
+        <li>We tell you what's strong and what isn't.</li>
+        <li>You leave with clear next steps.</li>
       </ul>
       <div class="note" style="margin-top:20px">The call is free and there's no pressure to buy anything.</div>
     </div>
@@ -857,7 +854,7 @@ f"""
 <section class="page-hero">
   <div class="container">
     <h1>Contact</h1>
-    <p>The fastest way to reach us is WhatsApp. We usually reply within a day.</p>
+    <p>WhatsApp is fastest. We usually reply within a day.</p>
   </div>
 </section>
 <section>
@@ -865,9 +862,9 @@ f"""
     <div>
       <h2>Message us directly</h2>
       <div class="btn-row" style="margin-bottom:20px">
-        <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
+        <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp</a>
         <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Messenger</a>
-        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}ResearchPro on Facebook</a>
+        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}Facebook</a>
       </div>
       <p class="muted">Want to book the free 15-minute call? Use the <a href="book.html">booking form</a>.</p>
     </div>
@@ -877,7 +874,7 @@ f"""
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="c-msg">Your question</label><textarea id="c-msg" name="message" required></textarea></div>
         <button class="btn btn-wa" type="submit">{WA_ICON} Send on WhatsApp</button>
-        <p class="form-hint">This opens WhatsApp with your message ready. Nothing is stored on this website.</p>
+        <p class="form-hint">Opens WhatsApp. Nothing is stored here.</p>
       </form>
     </div>
   </div>
@@ -909,7 +906,7 @@ f"""
   <div class="container hero-split">
     <div>
       <h1>Free resources</h1>
-      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}ResearchPro on Facebook</a> for new tips every week.</p>
+      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}Facebook</a> for new tips every week.</p>
     </div>
     <img class="hero-side" src="assets/graduate.svg" alt="Graduate throwing a cap in celebration" width="280" height="420">
   </div>
@@ -1082,7 +1079,7 @@ f"""
     <div>
       <p class="eyebrow">Our founder</p>
       <h2>Junaid Ahmed</h2>
-      <p>Machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. Computer Science and Engineering graduate of RUET (Rajshahi University of Engineering &amp; Technology). Mentoring students since 2019.</p>
+      <p>Machine learning researcher at CAIR (Center for Artificial Intelligence and Robotics), Southeast University. Graduate of RUET (Rajshahi University of Engineering &amp; Technology).</p>
       <ul class="chip-list">
         <li>IEEE (Institute of Electrical and Electronics Engineers) papers</li>
         <li>Springer papers</li>
@@ -1098,9 +1095,9 @@ f"""
   <div class="container">
     <h2>How we work</h2>
     <div class="grid grid-3">
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Honest</h3><p>We tell you honestly where you stand. We never promise admission, funding or a visa.</p></div>
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Built on your record</h3><p>Your CV, SOP and papers come from your real work.</p></div>
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="currentColor"/></svg></span><h3>Clear scope</h3><p>Scope and price are agreed in writing before we start.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Honest</h3><p>No false promises.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Built on your record</h3><p>Everything comes from your real work.</p></div>
+      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="currentColor"/></svg></span><h3>Clear scope</h3><p>Agreed in writing first.</p></div>
     </div>
     <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
   </div>
