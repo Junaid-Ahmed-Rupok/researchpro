@@ -94,15 +94,15 @@
     clock += dt * speed;
     draw(); run();
   }
-  function run() { if (!raf && seen && !still.matches && !document.hidden) raf = requestAnimationFrame(tick); }
+  function run() { if (!raf && seen && !still.matches && !document.documentElement.classList.contains("calm") && !document.hidden) raf = requestAnimationFrame(tick); }
 
-  // Comes to rest while someone points at or tabs to the card
+  // Slows down while someone points at or tabs to the card
   var card = stage.closest("a");
-  card.addEventListener("mouseenter", function () { target = 0; });
+  card.addEventListener("mouseenter", function () { target = 0.25; });
   card.addEventListener("mouseleave", function () { target = 1; });
-  card.addEventListener("focus", function () { target = 0; });
+  card.addEventListener("focus", function () { target = 0.25; });
   card.addEventListener("blur", function () { target = 1; });
-  document.addEventListener("visibilitychange", run);
+  document.addEventListener("visibilitychange", run); document.addEventListener("rp-calm", run);
   if (still.addEventListener) still.addEventListener("change", run);
   window.addEventListener("resize", function () { size(); draw(); });
   if ("IntersectionObserver" in window) {

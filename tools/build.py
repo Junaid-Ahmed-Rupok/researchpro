@@ -73,7 +73,7 @@ WIDE_SCENES = ("rivers", "aurora", "bubbles")
 CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "blocks", "research-intl": "lens"}
 def scene_scripts(filename):
     if filename == "index.html":
-        files = [("land.js", LAND_V), ("globe.js", GLOBE_V)]
+        files = [("scenes.js", SCENES_V), ("land.js", LAND_V), ("globe.js", GLOBE_V)]
     elif filename in HERO_SCENES or filename == "about.html":
         files = [("scenes.js", SCENES_V)]
     else:
@@ -358,8 +358,9 @@ offers_html = "".join(
 page("index.html", "ReseArchPro | Thesis, research paper and higher studies mentoring",
      "ReseArchPro: thesis and research paper guidance for students in Bangladesh and worldwide, and higher studies mentoring for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
-<section class="hero">
-  <div class="container hero-grid">
+<section class="hero home-hero">
+  <canvas data-scene="vortex" aria-hidden="true"></canvas>
+  <div class="container">
     <div>
       <h1>Your research and <span class="gold">study-abroad team</span></h1>
       <p class="bn">আমেরিকায় ফুল ফান্ডেড পিএইচডি বা এমএস করতে চান?</p>
@@ -375,13 +376,6 @@ f"""
         <li>Mentoring since <strong>2019</strong></li>
       </ul>
     </div>
-    <div class="hero-card">
-      <img class="hero-art" src="assets/network.svg" alt="Neural network illustration" width="420" height="300">
-      <ul>
-        <li><a href="local.html">Students in Bangladesh</a>: thesis, research papers, higher studies</li>
-        <li><a href="international.html">International students</a>: thesis and research papers</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -393,7 +387,7 @@ f"""
     <p class="section-intro">Choose your group to see services and prices.</p>
     <div class="audience-grid">
       <a class="card audience" href="local.html">
-        <div class="scene scene-bd"><i></i><i></i><i></i><img src="assets/flags/bd.svg" alt="" width="96" height="96"></div>
+        <div class="scene scene-shapla" aria-hidden="true"><canvas data-scene="shapla"></canvas></div>
         <div class="audience-body">
           <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
           <h3>Students in Bangladesh</h3>
@@ -430,7 +424,7 @@ f"""
         <div class="btn-row"><a class="btn btn-gold" href="research.html">Research Paper Mentoring</a><a class="btn btn-light" href="thesis.html">Thesis Mentoring</a></div>
       </div>
     </div>
-    <img class="research-path" src="assets/research-path.svg?v={_ver('research-path.svg')}" alt="Research path: topic, research gap, methodology, experiments, analysis, writing, reviewers" width="1260" height="200" loading="lazy">
+    <ol class="light-path"><li><b>1</b><span>Topic</span></li><li><b>2</b><span>Research gap</span></li><li><b>3</b><span>Methodology</span></li><li><b>4</b><span>Experiments</span></li><li><b>5</b><span>Analysis</span></li><li><b>6</b><span>Writing</span></li><li><b>7</b><span>Reviewers</span></li></ol>
   </div>
 </section>
 <section class="navy-band">
@@ -448,7 +442,7 @@ f"""
     </div>
     <p class="muted" style="margin-top:18px">B.Sc. in Computer Science and Engineering, RUET (Rajshahi University of Engineering &amp; Technology). Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. <a href="about.html">More about us</a>.</p>
       </div>
-    <img class="why-art" src="assets/landscape.png" alt="3D optimisation landscape, like the ones machine learning models are trained on" width="658" height="720" loading="lazy">
+    <div class="why-live" aria-hidden="true"><canvas data-scene="landscape"></canvas></div>
   </div>
   <div class="container offers">
     <h3>Our admission success</h3>
@@ -489,7 +483,7 @@ f"""
       <span class="badge">Launch offer</span>
       <h3>Launch prices for our first 10 students</h3>
       <p>Higher studies services start at 1,500 BDT, and the first call is always free.</p>
-      <a class="btn btn-gold" href="local.html">See the prices</a>
+      <a class="btn btn-gold" href="higher-studies.html">See the prices</a>
     </div>
   </div>
 </section>
@@ -511,6 +505,7 @@ f"""
 </section>
 
 <section class="cta-band home-cta">
+  <canvas data-scene="drift" aria-hidden="true"></canvas>
   <div class="container">
     <h2>Start with a free 15-minute call</h2>
     <p class="bn-light">আজই ফ্রি ১৫ মিনিটের কল বুক করুন</p>

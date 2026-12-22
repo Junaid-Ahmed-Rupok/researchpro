@@ -6,6 +6,17 @@
   var base = (document.currentScript && document.currentScript.src || "").replace(/scenes\.js.*$/, "");
   var GOLD = "255,205,86", MINT = "127,240,200", SKY = "120,190,255";
   var VIOLET = "190,165,255", ROSE = "255,150,170", WHITE = "255,255,255";
+  // "Pause animations" button in the footer; the choice is remembered on this device
+  var root = document.documentElement, calm = false;
+  try { calm = localStorage.getItem("rp-calm") === "1"; } catch (e) {}
+  root.classList.toggle("calm", calm);
+  (function () {
+    var foot = document.querySelector(".footer-bottom"); if (!foot || still.matches) return;
+    var b = document.createElement("button"), bn = root.lang === "bn"; b.type = "button"; b.className = "calm-toggle";
+    function label() { b.textContent = calm ? (bn ? "অ্যানিমেশন চালু করুন" : "Play animations") : (bn ? "অ্যানিমেশন থামান" : "Pause animations"); }
+    b.addEventListener("click", function () { calm = !calm; root.classList.toggle("calm", calm); try { localStorage.setItem("rp-calm", calm ? "1" : "0"); } catch (e) {} label(); document.dispatchEvent(new Event("rp-calm")); });
+    label(); foot.appendChild(b);
+  })();
   function noise(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function glow(c, x, y, r, rgb, a) {
     var g = c.createRadialGradient(x, y, 0, x, y, r);
@@ -251,6 +262,80 @@
   // Where a title scene sits: right of the text on wide screens, under it on phones
   function spot(W, H) { return W > 880 ? [W / 2 + Math.min(W, 1160) * 0.335, H * 0.47, Math.min(H * 0.39, 128)] : [W / 2, H - 138, 74]; }
 
+  // ---------- Home page ----------
+  // Title: a ring of light that keeps turning inside out
+  function vortex() {
+    var K = 74, M = 40;
+    return function (c, W, H, t) {
+      var wide = W > 880, cx = wide ? W / 2 + Math.min(W, 1240) * 0.27 : W / 2, cy = wide ? H * 0.47 : H - 190, S = wide ? Math.min(H * 0.235, W * 0.128, 166) : 96, i, j;
+      var rx = 0.62 + 0.2 * Math.sin(t * 0.16), rz = -0.42 + 0.12 * Math.sin(t * 0.11), cxr = Math.cos(rx), sxr = Math.sin(rx), cz = Math.cos(rz), sz = Math.sin(rz), breath = 0.5 + 0.5 * Math.sin(t * TAU / 9);
+      glow(c, cx, cy, S * 2.1, "90,120,255", 0.22); glow(c, cx, cy, S * (0.95 + 0.15 * breath), GOLD, 0.42 + 0.16 * breath);
+      c.save(); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+      for (i = 0; i < K; i++) {
+        var u0 = i / K * TAU + t * 0.05, px = 0, py = 0, has = false;
+        for (j = 0; j <= M; j++) {
+          var v = j / M * TAU, u = u0 + v * 0.55, r = 0.66 + 0.035 * Math.sin(u * 3 + t * 0.5), q = 1.04 + r * Math.cos(v), x = q * Math.cos(u), y = q * Math.sin(u), z = r * Math.sin(v);
+          var Y = y * cxr - z * sxr, Z = y * sxr + z * cxr, s = 1 / (1 - Z * 0.17), X = (x * cz - Y * sz) * S * s + cx, YY = (x * sz + Y * cz) * S * s + cy;
+          if (has) {
+            var w = Math.pow(0.5 + 0.5 * Math.sin(v * 2 - t * 0.95 + u0 * 4), 3), d = (Z + 1.7) / 3.4, hue = 212 + 190 * Math.pow(0.5 - 0.5 * Math.cos(v), 0.9) + 16 * Math.sin(u0 * 2 + t * 0.2);
+            c.strokeStyle = "hsla(" + hue + ",88%," + (48 + 22 * w) + "%," + (0.09 + 0.66 * w) * (0.25 + 0.75 * d) + ")"; c.lineWidth = (0.6 + 1.7 * w * d) * S / 160;
+            c.beginPath(); c.moveTo(px, py); c.lineTo(X, YY); c.stroke();
+          } px = X; py = YY; has = true;
+        }
+      }
+      for (i = 0; i < 90; i++) { var n = noise(i), a = noise(i + 40) * TAU + t * (0.05 + 0.1 * n), R = S * (1.75 + 1.15 * noise(i + 80)); dot(c, cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.62, 0.6 + 1.3 * n, i % 3 ? SKY : GOLD, 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t + i))); }
+      c.restore();
+    };
+  }
+  // Students in Bangladesh: a shapla, the national flower, opens and closes on still water
+  function shapla() {
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H * 0.52, S = H * 0.45, o = 0.5 - 0.5 * Math.cos(t * TAU / 13), i, l, k;
+      for (i = 0; i < 6; i++) { var g = (t / 16 + i / 6) % 1; c.beginPath(); c.ellipse(cx, cy + S * 0.1, S * (0.7 + 2.3 * g), S * (0.42 + 1.4 * g), 0, 0, TAU); c.strokeStyle = "rgba(190,255,225," + 0.34 * (1 - g) * Math.min(1, g * 6) + ")"; c.lineWidth = 1.4; c.stroke(); }
+      [[-1.75, 0.34, 0.62, 0.5], [1.7, -0.25, 0.7, 3.6], [1.32, 0.78, 0.42, 5.2], [-1.3, -0.62, 0.45, 2.2]].forEach(function (p, n) {
+        var x = cx + p[0] * S + Math.sin(t * 0.3 + n) * 4, y = cy + p[1] * S + Math.cos(t * 0.27 + n) * 3, r = p[2] * S, a = p[3] + Math.sin(t * 0.13 + n) * 0.12; c.save(); c.translate(x, y); c.scale(1, 0.6); c.rotate(a);
+        var f = c.createRadialGradient(0, 0, r * 0.1, 0, 0, r); f.addColorStop(0, "#3fae74"); f.addColorStop(1, "#12704d"); c.fillStyle = f; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, 0.22, TAU - 0.22); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(210,255,225,.25)"; c.lineWidth = 1; for (k = 1; k < 12; k++) { var b = 0.22 + k * (TAU - 0.44) / 12; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(b) * r * 0.94, Math.sin(b) * r * 0.94); c.stroke(); } c.restore();
+      });
+      glow(c, cx, cy, S * 1.7, "255,190,205", 0.28 + 0.2 * o);
+      c.save(); c.translate(cx, cy); c.scale(1, 0.84);
+      for (l = 0; l < 5; l++) {
+        var n = [14, 13, 11, 9, 7][l], open = 0.6 + 0.4 * smooth(o * 1.5 - l * 0.12), L = S * [1.16, 1, 0.82, 0.64, 0.47][l] * open, w = L * (0.27 + 0.05 * l) * (0.8 + 0.2 * open), turn = t * 0.035 * (l % 2 ? -1 : 1) + l * 0.33;
+        for (i = 0; i < n; i++) {
+          c.save(); c.rotate(turn + i / n * TAU); var g2 = c.createLinearGradient(0, 0, L, 0); g2.addColorStop(0, ["#e98fae", "#ee9db8", "#f3aec4", "#f8c2d2", "#fcd5df"][l]); g2.addColorStop(0.55, "#fff1f5"); g2.addColorStop(1, ["#f7b3c8", "#f9bfd0", "#fbcddb", "#fddbe5", "#fff"][l]);
+          c.fillStyle = g2; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(L * 0.28, -w, L * 0.75, -w * 0.85, L, 0); c.bezierCurveTo(L * 0.75, w * 0.85, L * 0.28, w, 0, 0); c.fill();
+          c.strokeStyle = "rgba(190,70,110,.28)"; c.lineWidth = 0.9; c.stroke(); c.beginPath(); c.moveTo(L * 0.12, 0); c.lineTo(L * 0.84, 0); c.strokeStyle = "rgba(215,110,145,.22)"; c.stroke(); c.restore();
+        }
+      }
+      for (i = 0; i < 26; i++) { var a2 = i * 2.39996 + t * 0.06, r2 = S * (0.17 + 0.07 * (i % 3)); c.strokeStyle = "rgba(240,180,41,.75)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2); c.stroke(); dot(c, Math.cos(a2) * r2, Math.sin(a2) * r2, S * 0.02, GOLD, 1); }
+      var sun = c.createRadialGradient(-S * 0.05, -S * 0.06, 0, 0, 0, S * 0.17); sun.addColorStop(0, "#ff6b72"); sun.addColorStop(1, "#e0203a"); c.fillStyle = sun; c.beginPath(); c.arc(0, 0, S * 0.155, 0, TAU); c.fill(); c.restore();
+    };
+  }
+  // Why us: a turning loss landscape; each light rolls down to the lowest point, as training does
+  function landscape() {
+    var G = 30, E = 1.5; function z(x, y) { return 0.3 * (x * x + y * y) + 0.2 * Math.sin(2.6 * x + 0.6) * Math.cos(2.3 * y) - 0.32 * Math.exp(-((x - 0.35) * (x - 0.35) + (y + 0.25) * (y + 0.25)) * 3); }
+    var runs = [[-1.35, 1.2], [1.4, 1.25], [-1.25, -1.35], [1.38, -1.2], [-0.2, 1.42]].map(function (p) { var x = p[0], y = p[1], vx = 0, vy = 0, out = []; for (var i = 0; i < 260; i++) { out.push([x, y]); var h = 0.01, gx = (z(x + h, y) - z(x - h, y)) / (2 * h), gy = (z(x, y + h) - z(x, y - h)) / (2 * h); vx = vx * 0.955 - gx * 0.0019; vy = vy * 0.955 - gy * 0.0019; x += vx; y += vy; } return out; });
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H * 0.68, S = Math.min(W * 0.226, H * 0.31), a = t * TAU / 52, ca = Math.cos(a), sa = Math.sin(a), tl = 0.62 + 0.08 * Math.sin(t * 0.17), ct = Math.cos(tl), st = Math.sin(tl), cells = [], i, j;
+      function pr(x, y, h) { var X = x * ca - y * sa, Y = x * sa + y * ca, s = 1 / (1 - Y * 0.13); return [cx + X * S * s, cy + (Y * st - (h - 0.28) * ct * 1.12) * S * s, Y]; }
+      glow(c, cx, H * 0.55, H * 0.5, "170,110,255", 0.32);
+      var P = []; for (i = 0; i <= G; i++) { P.push([]); for (j = 0; j <= G; j++) { var x = (i / G - 0.5) * 2 * E, y = (j / G - 0.5) * 2 * E, h = z(x, y); P[i].push([pr(x, y, h), h]); } }
+      for (i = 0; i < G; i++) for (j = 0; j < G; j++) cells.push([P[i][j][0][2] + P[i + 1][j + 1][0][2], i, j]); cells.sort(function (m, n) { return m[0] - n[0]; });
+      cells.forEach(function (q) {
+        var A = P[q[1]][q[2]], B = P[q[1] + 1][q[2]], C = P[q[1] + 1][q[2] + 1], D = P[q[1]][q[2] + 1], h = (A[1] + C[1]) / 2, k = Math.max(0, Math.min(1, (h + 0.36) / 1.75)), band = Math.pow(0.5 + 0.5 * Math.sin(h * 17 - t * 1.1), 6), sl = (C[1] - A[1]) * 0.9;
+        c.fillStyle = "hsl(" + (232 + 176 * Math.pow(k, 0.8)) + "," + (62 + 24 * k) + "%," + Math.max(14, 27 + 31 * k + 17 * band + sl * 14) + "%)"; c.beginPath(); c.moveTo(A[0][0], A[0][1]); c.lineTo(B[0][0], B[0][1]); c.lineTo(C[0][0], C[0][1]); c.lineTo(D[0][0], D[0][1]); c.closePath(); c.fill(); c.strokeStyle = "rgba(255,255,255,.13)"; c.lineWidth = 0.6; c.stroke();
+      });
+      runs.forEach(function (r, n) { var hd = Math.floor(((t / 9 + n * 0.2) % 1) * 300); for (var b = 26; b >= 0; b--) { var id = Math.min(259, hd - b * 2); if (id < 0) continue; var o = r[id], e = pr(o[0], o[1], z(o[0], o[1]) + 0.045), fade = Math.min(1, (300 - hd) / 30); if (!b) glow(c, e[0], e[1], 17, GOLD, 0.95 * fade); dot(c, e[0], e[1], b ? 2.5 * (1 - b / 28) : 4.4, b ? GOLD : WHITE, fade * (b ? 0.8 * (1 - b / 27) : 1)); } });
+    };
+  }
+  // Last call: stars drift past
+  function drift() {
+    return function (c, W, H, t) {
+      var cx = W * 0.72, cy = H * 0.45; c.lineCap = "round"; glow(c, cx, cy, H * 0.75, MINT, 0.22);
+      for (var i = 0; i < 260; i++) { var p = (noise(i) + t / 26) % 1, q = p * p, a = noise(i + 500) * TAU + t * 0.012, R = Math.hypot(W, H) * 0.72, r0 = q * R, r1 = Math.pow(Math.max(0, p - 0.022), 2) * R; c.strokeStyle = "rgba(" + (i % 6 === 0 ? GOLD : i % 3 ? WHITE : MINT) + "," + Math.min(1, p * 2.4) * 0.8 + ")"; c.lineWidth = 0.5 + 2 * q; c.beginPath(); c.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.8); c.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.8); c.stroke(); }
+    };
+  }
+
   // ---------- Bangladesh page ----------
   function rivers() {
     return function (c, W, H, t) {
@@ -475,7 +560,7 @@
     };
   }
 
-  var KIND = { thesis: thesis, research: research, aurora: aurora, silk: silk, gem: gem, moons: moons, lanterns: lanterns, ask: ask, talk: talk, rivers: rivers, balloons: balloons, galaxy: galaxy, blocks: blocks, lens: lens, bubbles: bubbles, sunflower: sunflower, scale: scale, tree: tree, blueprint: blueprint, voice: voice, clock15: clock15, pendulums: pendulums, stairs: stairs, rosette: rosette, tunnel: tunnel, road: road, fork: fork };
+  var KIND = { vortex: vortex, shapla: shapla, landscape: landscape, drift: drift, thesis: thesis, research: research, aurora: aurora, silk: silk, gem: gem, moons: moons, lanterns: lanterns, ask: ask, talk: talk, rivers: rivers, balloons: balloons, galaxy: galaxy, blocks: blocks, lens: lens, bubbles: bubbles, sunflower: sunflower, scale: scale, tree: tree, blueprint: blueprint, voice: voice, clock15: clock15, pendulums: pendulums, stairs: stairs, rosette: rosette, tunnel: tunnel, road: road, fork: fork };
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"), function (cv, n) {
     var c = cv.getContext && cv.getContext("2d"); if (!c) return;
     var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, paint;
@@ -488,12 +573,15 @@
       raf = 0; var dt = Math.min((now - last) / 1000, 0.05); last = now;
       speed += (target - speed) * Math.min(1, dt * 3); clock += dt * speed; render(); run();
     }
-    function run() { if (!raf && seen && !still.matches && !document.hidden) raf = requestAnimationFrame(tick); }
+    function run() { if (!raf && seen && !still.matches && !calm && !document.hidden) raf = requestAnimationFrame(tick); }
     paint = KIND[cv.getAttribute("data-scene")](function () { if (paint) render(); });
-    // Comes to rest while someone points at or tabs into the card or title
-    var area = cv.closest(".package-card, .guide, .faq-help, .value-card, .page-hero");
-    area.addEventListener("mouseenter", function () { target = 0; }); area.addEventListener("mouseleave", function () { target = 1; });
-    area.addEventListener("focusin", function () { target = 0; }); area.addEventListener("focusout", function () { target = 1; });
+    var area = cv.closest(".package-card, .guide, .faq-help, .value-card, .audience");
+    // Slows right down while someone points at or tabs into its card
+    if (area) {
+      area.addEventListener("mouseenter", function () { target = 0.25; }); area.addEventListener("mouseleave", function () { target = 1; });
+      area.addEventListener("focusin", function () { target = 0.25; }); area.addEventListener("focusout", function () { target = 1; });
+    }
+    document.addEventListener("rp-calm", run);
     document.addEventListener("visibilitychange", run); window.addEventListener("resize", size);
     if (still.addEventListener) still.addEventListener("change", run);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }).observe(cv);
