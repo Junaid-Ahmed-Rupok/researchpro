@@ -65,7 +65,7 @@ GLOBE_V, LAND_V, SCENES_V = _ver("globe.js"), _ver("land.js"), _ver("scenes.js")
 def scene_scripts(filename):
     if filename == "index.html":
         files = [("land.js", LAND_V), ("globe.js", GLOBE_V)]
-    elif filename in ("local.html", "international.html", "resources.html"):
+    elif filename in ("local.html", "international.html", "resources.html", "faq.html"):
         files = [("land.js", LAND_V), ("scenes.js", SCENES_V)]
     else:
         files = []
@@ -993,25 +993,25 @@ f"""
 # ---------------- FAQ ----------------
 faqs = [
     ("Will you write my thesis, paper or SOP for me?",
-     "<p>No. You write it, and it stays your own work. We guide you, review your drafts and code, and give feedback. Rules on outside help differ, so please check your university's policy first.</p>"),
+     "<p>No. You write your thesis, paper or SOP (Statement of Purpose), and it stays your work. We guide you, review your drafts and give feedback. Please check your university's rules on outside help.</p>"),
     ("Can you guarantee admission, funding or a visa?",
-     "<p>No. No one can honestly guarantee admission, funding or a visa, and you should be careful of anyone who does. We promise careful, honest guidance and help you put forward your strongest application.</p>"),
+     "<p>No, and nobody honestly can. We help you put forward your strongest application.</p>"),
     ("Who writes my recommendation letters?",
-     "<p>We draft each LOR (Letter of Recommendation) from your work with that referee. Your referee then edits, finalises and signs it.</p>"),
+     "<p>We draft each LOR (Letter of Recommendation) from your work with that referee. Your referee edits, finalises and signs it.</p>"),
     ("How does the free call work?",
-     "<p>It's a 15-minute online call on WhatsApp or a video call. We look at your profile and goals, and you leave with clear next steps. There's no pressure to buy anything. <a href=\"book.html\">Book it here</a>.</p>"),
+     "<p>It's 15 minutes on WhatsApp or video. We look at your profile and suggest next steps, with no pressure to buy. <a href=\"book.html\">Book your call</a>.</p>"),
     ("How do I pay?",
-     "<p>In Bangladesh, by bKash or Nagad, after we agree the package and its scope in writing. Outside Bangladesh, message us on WhatsApp and we'll arrange payment. We share the payment number with you directly on WhatsApp. The Complete Package is paid in three parts.</p>"),
+     "<p>In Bangladesh, by bKash or Nagad, after we agree the services in writing. Anywhere else, message us on WhatsApp. The Complete Package is paid in three parts.</p>"),
     ("Is it online or in person?",
-     "<p>Online, so students anywhere in the world can join.</p>"),
+     "<p>Online, so you can join from anywhere.</p>"),
     ("Which countries do you help with?",
-     "<p>The USA, Europe, Canada, Australia and New Zealand. For Europe we also make a Europass CV.</p>"),
+     "<ul class='faq-flags'><li><img src=\"assets/flags/us.svg\" alt=\"\" width=\"26\" height=\"26\">USA</li><li><img src=\"assets/flags/eu.svg\" alt=\"\" width=\"26\" height=\"26\">Europe</li><li><img src=\"assets/flags/ca.svg\" alt=\"\" width=\"26\" height=\"26\">Canada</li><li><img src=\"assets/flags/au.svg\" alt=\"\" width=\"26\" height=\"26\">Australia</li><li><img src=\"assets/flags/nz.svg\" alt=\"\" width=\"26\" height=\"26\">New Zealand</li></ul>"),
     ("Which subjects do you help with?",
-     "<p>Our strongest fields are computer science, machine learning and statistics, and related subjects. For other subjects we help with the application process itself, and we'll tell you honestly in the free call if your field is outside what we can help with.</p>"),
+     "<p>Our strongest fields are computer science, machine learning and statistics. For other subjects, we help with applications. If your field is outside what we can do, we'll tell you in the free call.</p>"),
     ("Do I need the GRE?",
-     "<p>It depends on the program. Many programs no longer require the GRE (Graduate Record Examinations), but some still do or recommend it. Always check each program's own admissions page.</p>"),
+     "<p>It depends. Some programs still require or recommend the GRE (Graduate Record Examinations), so check each admissions page.</p>"),
     ("Do you share my documents with anyone?",
-     "<p>No. Your CV, SOP and other documents are used only to help you, and we share a student's story on this site only with their permission.</p>"),
+     "<p>No. We use them only to help you, and we share student stories only with permission.</p>"),
 ]
 GROUPS = [
     ("start", "Getting started", ["How does the free call work?", "Is it online or in person?", "Which subjects do you help with?"]),
@@ -1022,20 +1022,24 @@ FAQ_ICONS = {'start': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidd
 faq_lookup = dict(faqs)
 def faq_group(gid, title, qs, first):
     items = "".join(f'<details class="faq-item"{" open" if (first and i == 0) else ""}><summary>{q}</summary><div class="faq-answer">{faq_lookup[q]}</div></details>' for i, q in enumerate(qs))
-    return f'<div class="faq-group"><h2 class="faq-group-title"><span class="faq-icon faq-icon-{gid}">{FAQ_ICONS[gid]}</span>{title}</h2>{items}</div>'
+    return f'<div class="faq-group faq-{gid}"><h2 class="faq-group-title"><span class="faq-icon faq-icon-{gid}">{FAQ_ICONS[gid]}</span>{title}</h2>{items}</div>'
 faq_html = "".join(faq_group(g, t, q, i == 0) for i, (g, t, q) in enumerate(GROUPS))
 page("faq.html", "Frequently asked questions",
      "Answers to common questions about ReseArchPro: the free call, our services, recommendation letters, payment and privacy.",
 f"""
-<section class="page-hero faq-hero">
-  <div class="container">
+<section class="page-hero faq-hero hero-wave">
+  <canvas data-scene="wave" aria-hidden="true"></canvas>
+  <div class="container faq-hero-grid">
+    <div>
     <p class="eyebrow">Help centre</p>
     <h1>Questions? We've got answers.</h1>
-    <p>Quick, honest answers about the free call, our services and payment.</p>
+    <p>Quick, honest answers.</p>
     <div class="faq-search">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="faq-search" type="search" placeholder="Search the questions" aria-label="Search the questions">
     </div>
+    </div>
+    <div class="hero-ask" aria-hidden="true"><canvas data-scene="ask"></canvas></div>
   </div>
 </section>
 <section class="faq-section">
@@ -1046,9 +1050,9 @@ f"""
     </div>
     <aside class="faq-aside">
       <div class="card faq-help">
-        <svg class="faq-help-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="6" y="8" width="70" height="44" rx="12" fill="#13244d"/><path d="M22 52 18 66l16-14" fill="#13244d"/><circle cx="28" cy="30" r="5" fill="#f0b429"/><circle cx="41" cy="30" r="5" fill="#f0b429"/><circle cx="54" cy="30" r="5" fill="#f0b429"/><rect x="50" y="34" width="62" height="40" rx="12" fill="#19b07d"/><path d="M98 74l6 12-16-12" fill="#19b07d"/><path d="M66 54h30M66 62h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="scene scene-talk" aria-hidden="true"><canvas data-scene="talk"></canvas></div>
         <h3>Still have a question?</h3>
-        <p>Message us on WhatsApp and we'll answer you directly.</p>
+        <p>Message us and we'll reply.</p>
         <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
         <a class="btn btn-gold" href="book.html">Book a free call</a>
         <p class="reassure-dark">Free · 15 minutes · No obligation</p>

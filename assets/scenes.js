@@ -1,6 +1,7 @@
 // Slow, looping scenes on the service pages.
 // thesis: lines of text spiral up from an open book. research: ideas flow through a turning web into one paper.
 // guides, funded, mistakes, timeline, words: the free resources page.
+// ask, talk: the questions page.
 // abroad: light travels from Dhaka to each destination. wave: a drifting sea of points behind the page title.
 (function () {
   var TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -282,7 +283,57 @@
     };
   }
 
-  var KIND = { thesis: thesis, research: research, abroad: abroad, wave: wave, guides: guides, funded: funded, mistakes: mistakes, timeline: timeline, words: words };
+  // ---------- FAQ page ----------
+  // Title: a question mark made of points swirls and settles into a tick, then back
+  function ask() {
+    var N = 460;
+    function sample(draw) {
+      var o = document.createElement("canvas"); o.width = o.height = 120; var x = o.getContext("2d"), pts = [], out = [], i, j;
+      x.fillStyle = x.strokeStyle = "#fff"; draw(x); var d = x.getImageData(0, 0, 120, 120).data;
+      for (j = 0; j < 120; j += 2) for (i = 0; i < 120; i += 2) if (d[(j * 120 + i) * 4 + 3] > 120) pts.push([(i - 60) / 60, (j - 60) / 60]);
+      for (i = 0; i < N; i++) out.push(pts[Math.floor(i / N * pts.length)] || [0, 0]);
+      return out.sort(function (m, n) { return Math.atan2(m[1], m[0]) - Math.atan2(n[1], n[0]); });
+    }
+    var A = sample(function (x) { x.lineWidth = 17; x.lineCap = "round"; x.beginPath(); x.arc(60, 38, 23, Math.PI * 1.02, Math.PI * 2.28); x.quadraticCurveTo(60, 64, 60, 80); x.stroke(); x.beginPath(); x.arc(60, 105, 10.5, 0, TAU); x.fill(); });
+    var B = sample(function (x) { x.lineWidth = 19; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(18, 64); x.lineTo(47, 93); x.lineTo(102, 30); x.stroke(); });
+    function ease(v) { return v * v * (3 - 2 * v); }
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H / 2, R = H * 0.33, f = (t / 14) % 1, m, i, breath = 0.5 + 0.5 * Math.sin(t * TAU / 8);
+      m = f < 0.32 ? 0 : f < 0.5 ? ease((f - 0.32) / 0.18) : f < 0.82 ? 1 : 1 - ease((f - 0.82) / 0.18);
+      var swirl = Math.sin(m * Math.PI), dir = f < 0.6 ? 1 : -1;
+      glow(c, cx, cy, H * 0.5, m > 0.5 ? MINT : GOLD, 0.24 + 0.12 * breath);
+      for (i = 0; i < 3; i++) {
+        var a0 = t * (0.16 - i * 0.05) * (i % 2 ? -1 : 1); c.strokeStyle = "rgba(255,255,255," + (0.2 - i * 0.045) + ")"; c.lineWidth = 1;
+        c.beginPath(); c.ellipse(cx, cy, H * (0.4 + i * 0.045), H * (0.4 + i * 0.045), 0, a0, a0 + TAU * 0.78); c.stroke();
+        dot(c, cx + Math.cos(a0) * H * (0.4 + i * 0.045), cy + Math.sin(a0) * H * (0.4 + i * 0.045), 2.6, i % 2 ? MINT : GOLD, 0.95);
+      }
+      for (i = 0; i < N; i++) {
+        var x = A[i][0] + (B[i][0] - A[i][0]) * m, y = A[i][1] + (B[i][1] - A[i][1]) * m, n = noise(i);
+        var a = swirl * dir * (1.5 + 1.6 * n), k = 1 + swirl * (0.25 + 0.5 * n);
+        var px = (x * Math.cos(a) - y * Math.sin(a)) * k + Math.sin(t * 0.9 + n * 40) * 0.014, py = (x * Math.sin(a) + y * Math.cos(a)) * k + Math.cos(t * 0.8 + n * 50) * 0.014;
+        var mint = m > n; dot(c, cx + px * R, cy + py * R, (1.1 + 1.5 * n) * H / 250, mint ? MINT : GOLD, 0.55 + 0.45 * n);
+      }
+    };
+  }
+  // Side card: two people talking, with the reply being written
+  function talk() {
+    return function (c, W, H, t) {
+      var u = H / 150, cx = W / 2, cy = H / 2, f = (t / 9) % 1, i;
+      for (i = 0; i < 4; i++) { var g = (t / 11 + i / 4) % 1; c.beginPath(); c.arc(cx, cy, (28 + 110 * g) * u, 0, TAU); c.strokeStyle = "rgba(" + MINT + "," + 0.38 * (1 - g) + ")"; c.lineWidth = 1.2; c.stroke(); }
+      function bubble(x, y, w, h, col, left) {
+        c.fillStyle = col; rounded(c, x, y, w, h, 13 * u); c.fill(); c.beginPath();
+        var tx = left ? x + 16 * u : x + w - 16 * u, s = left ? 1 : -1; c.moveTo(tx, y + h - 2 * u); c.lineTo(tx - s * 5 * u, y + h + 12 * u); c.lineTo(tx + s * 15 * u, y + h - 2 * u); c.closePath(); c.fill();
+      }
+      var y1 = cy - 50 * u + Math.sin(t * 0.8) * 3 * u, y2 = cy + 0 * u + Math.sin(t * 0.8 + 2) * 3 * u;
+      bubble(cx - 74 * u, y1, 88 * u, 42 * u, "#fdf8ea", true);
+      c.fillStyle = "#13244d"; c.font = "800 " + 25 * u + "px Inter, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", cx - 30 * u, y1 + 22 * u);
+      bubble(cx - 16 * u, y2, 92 * u, 44 * u, "#19b07d", false);
+      if (f < 0.36) for (i = 0; i < 3; i++) dot(c, cx + (14 + i * 16) * u, y2 + 22 * u - Math.max(0, Math.sin(t * 4 - i * 0.8)) * 5 * u, 4 * u, "255,255,255", 0.95);
+      else { c.fillStyle = "rgba(255,255,255,.95)"; [62, 48, 56].forEach(function (w, k) { var g = Math.max(0, Math.min(1, (f - 0.36 - k * 0.12) / 0.12)); if (g) { rounded(c, cx - 1 * u, y2 + (10 + k * 10) * u, Math.max(4 * u, w * u * g), 4 * u, 2 * u); c.fill(); } }); }
+    };
+  }
+
+  var KIND = { thesis: thesis, research: research, abroad: abroad, wave: wave, guides: guides, funded: funded, mistakes: mistakes, timeline: timeline, words: words, ask: ask, talk: talk };
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"), function (cv, n) {
     var c = cv.getContext && cv.getContext("2d"); if (!c) return;
     var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, paint;
@@ -298,7 +349,7 @@
     function run() { if (!raf && seen && !still.matches && !document.hidden) raf = requestAnimationFrame(tick); }
     paint = KIND[cv.getAttribute("data-scene")](function () { if (paint) render(); });
     // Comes to rest while someone points at or tabs into the card or title
-    var area = cv.closest(".package-card, .guide, .page-hero");
+    var area = cv.closest(".package-card, .guide, .faq-help, .page-hero");
     area.addEventListener("mouseenter", function () { target = 0; }); area.addEventListener("mouseleave", function () { target = 1; });
     area.addEventListener("focusin", function () { target = 0; }); area.addEventListener("focusout", function () { target = 1; });
     document.addEventListener("visibilitychange", run); window.addEventListener("resize", size);
