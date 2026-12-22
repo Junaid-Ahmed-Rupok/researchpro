@@ -987,3 +987,28 @@ html[lang="bn"].page-index h1, html[lang="bn"] .page-index .home-hero h1 { line-
 @media (max-width: 880px) { .page-international .page-hero { padding-top: 48px; padding-bottom: 312px; } }
 @media (max-width: 700px) { .package-grid-2 .package-card .scene { height: 240px; } }
 .page-hero::after { bottom: -2px; height: 46px; }
+
+/* International page: one continuous night, no white bands */
+.page-international main { background: linear-gradient(180deg, #0d1240 0%, #17124a 26%, #0f1c4e 58%, #0a1738 100%); }
+.page-international .page-hero { padding-bottom: 46px; min-height: 420px; background: radial-gradient(circle at 74% 45%, #2b2f86 0%, #141a55 42%, transparent 78%), linear-gradient(100deg, #090d2a 0%, #0d1240 60%); }
+.page-international .page-hero::after { display: none; }
+.page-international .hero-spot > canvas { -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+.page-international main > section:nth-of-type(2) { padding: 14px 0 40px; }
+.page-international .package-card { border: 1px solid rgba(255,255,255,.16); box-shadow: 0 26px 60px rgba(3,5,25,.5); color: #fff; background: linear-gradient(180deg, #2a1c55 0%, #3b2263 55%, #2a1a50 100%); }
+.page-international .package-card:nth-child(2) { background: linear-gradient(180deg, #07141f 0%, #0e3247 55%, #0a2337 100%); }
+.page-international .package-card::before { display: none; }
+.page-international .package-card:hover { border-color: rgba(255,214,110,.6); box-shadow: 0 32px 70px rgba(3,5,25,.65); }
+.page-international .package-body { padding: 26px 28px 28px; }
+.page-international .package-body h3 { color: #fff; font-size: 1.6rem; }
+.page-international .package-body .price { color: #ffd76a; }
+.page-international .package-body .price small { color: #fff; }
+.page-international .package-body ul, .page-international .package-body ul li { color: #dfe3f8; }
+.page-international .package-body .btn-navy { background: var(--gold); color: #13244d; }
+.page-international .package-body .btn-navy:hover { background: #ffcd56; }
+.page-international .package-body .btn-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+.page-international .package-body .btn-light:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+.page-international main .muted { color: #c9d1f0; text-align: center; margin-bottom: 0; }
+.page-international .cta-band { padding: 46px 0 60px; background: radial-gradient(circle at 82% 60%, rgba(25,176,125,.32), transparent 48%); }
+@media (max-width: 880px) { .page-international .page-hero { padding-bottom: 290px; } }
+.page-international main { background: radial-gradient(760px 520px at 74% 200px, #2b2f86 0%, rgba(43,47,134,0) 100%), radial-gradient(620px 420px at 84% calc(100% - 130px), rgba(25,176,125,.3) 0%, rgba(25,176,125,0) 100%), linear-gradient(180deg, #0b1036 0%, #15124a 30%, #0f1c4e 62%, #0a1738 100%); }
+.page-international .page-hero, .page-international .cta-band { background: none; }
