@@ -61,18 +61,20 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
-SCENES_V = _ver("scenes.js")
+SCENES_V, GLOBE_V, LAND_V = _ver("scenes.js"), _ver("globe.js"), _ver("land.js")
 # Title scene for each page. Every page has its own; don't use one twice.
 # "wide" scenes fill the title area, the others sit beside the text.
 HERO_SCENES = {
-    "local.html": "rivers", "international.html": "galaxy", "resources.html": "aurora", "faq.html": "bubbles",
+    "local.html": "rivers", "international.html": "silkflags", "resources.html": "aurora", "faq.html": "bubbles",
     "contact.html": "voice", "book.html": "clock15", "thesis.html": "pendulums", "intl-thesis.html": "stairs",
     "research.html": "rosette", "intl-research.html": "tunnel", "higher-studies.html": "road", "services.html": "fork",
 }
 WIDE_SCENES = ("rivers", "aurora", "bubbles")
-CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "blocks", "research-intl": "lens"}
+CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "lighthouse", "research-intl": "observatory"}
 def scene_scripts(filename):
-    if filename in HERO_SCENES or filename in ("index.html", "about.html"):
+    if filename == "index.html":
+        files = [("scenes.js", SCENES_V), ("land.js", LAND_V), ("globe.js", GLOBE_V)]
+    elif filename in HERO_SCENES or filename == "about.html":
         files = [("scenes.js", SCENES_V)]
     else:
         files = []
@@ -394,7 +396,7 @@ f"""
         </div>
       </a>
       <a class="card audience" href="international.html">
-        <div class="scene scene-flags" aria-hidden="true"><canvas data-scene="silkflags"></canvas></div>
+        <div class="scene orbit" aria-hidden="true"><canvas></canvas><img src="assets/flags/us.svg" alt="" width="46" height="46"><img src="assets/flags/eu.svg" alt="" width="46" height="46"><img src="assets/flags/ca.svg" alt="" width="46" height="46"><img src="assets/flags/au.svg" alt="" width="46" height="46"><img src="assets/flags/nz.svg" alt="" width="46" height="46"></div>
         <div class="audience-body">
           <p class="bn-inline">&nbsp;</p>
           <h3>International students</h3>
