@@ -1,5 +1,6 @@
 // Slow, looping scenes on the service pages.
 // thesis: lines of text spiral up from an open book. research: ideas flow through a turning web into one paper.
+// guides, funded, mistakes, timeline, words: the free resources page.
 // abroad: light travels from Dhaka to each destination. wave: a drifting sea of points behind the page title.
 (function () {
   var TAU = Math.PI * 2, RAD = Math.PI / 180;
@@ -163,7 +164,125 @@
     };
   }
 
-  var KIND = { thesis: thesis, research: research, abroad: abroad, wave: wave };
+  // ---------- Resources page ----------
+  function cap(c, x, y, s, sway) {
+    c.save(); c.translate(x, y);
+    c.fillStyle = "#1d3a78"; c.beginPath(); c.moveTo(-0.52 * s, 0.05 * s); c.lineTo(-0.52 * s, 0.36 * s); c.quadraticCurveTo(0, 0.66 * s, 0.52 * s, 0.36 * s); c.lineTo(0.52 * s, 0.05 * s); c.closePath(); c.fill();
+    var g = c.createLinearGradient(-s, -0.4 * s, s, 0.4 * s); g.addColorStop(0, "#4b7fd0"); g.addColorStop(1, "#213f86");
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, -0.42 * s); c.lineTo(s, 0); c.lineTo(0, 0.42 * s); c.lineTo(-s, 0); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = Math.max(1, s * 0.02); c.stroke();
+    c.strokeStyle = "rgb(" + GOLD + ")"; c.lineWidth = Math.max(1.5, s * 0.045); c.lineCap = "round";
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0.8 * s, 0.08 * s); c.quadraticCurveTo((0.82 + sway * 0.05) * s, 0.3 * s, (0.8 + sway * 0.12) * s, 0.52 * s); c.stroke();
+    dot(c, (0.8 + sway * 0.12) * s, 0.56 * s, s * 0.075, GOLD, 1); c.restore();
+  }
+  function rounded(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function digit(n) { return document.documentElement.lang === "bn" ? "০১২৩৪৫৬৭৮৯".charAt(n) : String(n); }
+
+  // Title: four guides turning in a slow ring
+  function guides() {
+    var tint = ["#19b07d", "#e85d75", "#3b78b8", "#f0b429"];
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H * 0.5, u = H / 200, list = [];
+      glow(c, cx, cy, 105 * u, MINT, 0.26 + 0.1 * Math.sin(t * TAU / 8));
+      c.strokeStyle = "rgba(" + GOLD + ",.35)"; c.lineWidth = 1; c.beginPath(); c.ellipse(cx, cy + 40 * u, 92 * u, 20 * u, 0, 0, TAU); c.stroke();
+      for (var i = 0; i < 4; i++) { var a = t * TAU / 26 + i * TAU / 4; list.push([Math.sin(a), Math.cos(a), i]); }
+      list.sort(function (m, n) { return m[1] - n[1]; });
+      list.forEach(function (q) {
+        var k = 0.72 + 0.28 * (q[1] + 1) / 2, w = 58 * u * k * (0.5 + 0.5 * Math.abs(q[1])), h = 80 * u * k;
+        var x = cx + q[0] * 78 * u - w / 2, y = cy - h / 2 + q[1] * 12 * u + Math.sin(t * 0.8 + q[2]) * 3 * u;
+        c.globalAlpha = 0.45 + 0.55 * (q[1] + 1) / 2;
+        c.fillStyle = "#fdf8ea"; rounded(c, x, y, w, h, 5 * u); c.fill();
+        c.fillStyle = tint[q[2]]; rounded(c, x, y, w, h * 0.34, 5 * u); c.fill(); c.fillRect(x, y + h * 0.2, w, h * 0.14);
+        c.save(); c.translate(x + w / 2, y + h * 0.18); c.scale(w / (58 * u * k), 1); c.fillStyle = "#fff"; c.font = "800 " + 19 * u * k + "px Inter, 'Noto Sans Bengali', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(digit(q[2] + 1), 0, 0); c.restore();
+        c.fillStyle = "rgba(19,36,77,.3)"; for (var l = 0; l < 4; l++) c.fillRect(x + w * 0.14, y + h * (0.46 + l * 0.12), w * (l === 3 ? 0.42 : 0.72), 2.6 * u * k);
+        c.globalAlpha = 1;
+      });
+    };
+  }
+  // Guide 1: coins rise around a graduation cap
+  function funded() {
+    var N = 16;
+    return function (c, W, H, t) {
+      var cx = W / 2, u = H / 200, y0 = H * 0.5 + Math.sin(t * TAU / 7) * 5 * u, list = [], breath = 0.5 + 0.5 * Math.sin(t * TAU / 8);
+      glow(c, cx, y0, 135 * u, GOLD, 0.24 + 0.12 * breath);
+      for (var i = 0; i < N; i++) { var p = (i / N + t / 24) % 1, a = p * TAU * 2 + i * 0.4; list.push([Math.cos(a), Math.sin(a), p, i]); }
+      function coin(q) {
+        var near = 0.5 + 0.5 * q[1], r = (6.5 + 6.5 * near) * u, turn = Math.cos(t * 1.1 + q[3] * 1.7), w = Math.max(0.16, Math.abs(turn));
+        c.globalAlpha = Math.min(1, q[2] * 6) * Math.min(1, (1 - q[2]) * 5) * (0.4 + 0.6 * near);
+        c.save(); c.translate(cx + q[0] * (104 + 22 * Math.sin(q[2] * Math.PI)) * u, H * (1.02 - q[2] * 1.04) + q[1] * 13 * u); c.scale(w, 1);
+        c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "#f0b429"; c.fill(); c.beginPath(); c.arc(0, 0, r * 0.8, 0, TAU); c.fillStyle = "#ffd76a"; c.fill();
+        c.fillStyle = "#8a5d00"; c.font = "800 " + r * 1.25 + "px Inter, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("$", 0, r * 0.06); c.restore(); c.globalAlpha = 1;
+      }
+      list.filter(function (q) { return q[1] < 0; }).forEach(coin);
+      cap(c, cx, y0 - 6 * u, 62 * u, Math.sin(t * 0.9));
+      list.filter(function (q) { return q[1] >= 0; }).forEach(coin);
+    };
+  }
+  // Guide 2: a band of light passes over a draft and each crossed line comes right
+  function mistakes() {
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H / 2, u = H / 200, w = 122 * u, h = 158 * u, x = cx - w / 2, y = cy - h / 2, f = (t / 11) % 1, scan = Math.min(1, f / 0.6), i, k;
+      for (k = 0; k < 4; k++) { var g = (t / 12 + k / 4) % 1; c.beginPath(); c.arc(cx, cy, (70 + 120 * g) * u, 0, TAU); c.strokeStyle = "rgba(255,150,170," + 0.32 * (1 - g) + ")"; c.lineWidth = 1.2; c.stroke(); }
+      glow(c, cx, cy, 130 * u, "255,140,165", 0.24);
+      c.fillStyle = "#fdf8ea"; rounded(c, x, y, w, h, 7 * u); c.fill();
+      c.fillStyle = "#13244d"; c.fillRect(x + 14 * u, y + 13 * u, w * 0.5, 5 * u);
+      for (i = 0; i < 5; i++) {
+        var ly = y + (38 + i * 24) * u, here = (ly - y) / h, fix = Math.max(0, Math.min(1, (scan - here) * 12)) * (f > 0.92 ? Math.max(0, 1 - (f - 0.92) / 0.08) : 1);
+        c.strokeStyle = fix > 0.5 ? "#19b07d" : "#e85d75"; c.lineWidth = 3.4 * u; c.lineCap = "round"; c.beginPath();
+        for (k = 0; k <= 26; k++) { var lx = x + 36 * u + k / 26 * w * (0.56 + 0.06 * (i % 3 - 1)); c.lineTo(lx, ly + Math.sin(k * 1.25 + t * 1.6 + i) * 3.2 * u * (1 - fix)); } c.stroke();
+        c.lineWidth = 2.8 * u; c.lineJoin = "round"; c.beginPath(); var mx = x + 20 * u, s = 4.4 * u;
+        if (fix > 0.5) { c.moveTo(mx - s, ly); c.lineTo(mx - s * 0.2, ly + s * 0.8); c.lineTo(mx + s * 1.1, ly - s * 0.9); }
+        else { c.moveTo(mx - s * 0.8, ly - s * 0.8); c.lineTo(mx + s * 0.8, ly + s * 0.8); c.moveTo(mx + s * 0.8, ly - s * 0.8); c.lineTo(mx - s * 0.8, ly + s * 0.8); }
+        c.stroke();
+      }
+      if (f < 0.62) {
+        var sy = y + scan * h, b = c.createLinearGradient(0, sy - 26 * u, 0, sy + 3 * u); b.addColorStop(0, "rgba(" + GOLD + ",0)"); b.addColorStop(1, "rgba(" + GOLD + ",.6)");
+        c.fillStyle = b; c.fillRect(x - 12 * u, sy - 26 * u, w + 24 * u, 28 * u); c.fillStyle = "rgba(" + GOLD + ",.95)"; c.fillRect(x - 12 * u, sy, w + 24 * u, 1.8 * u);
+      }
+    };
+  }
+  // Guide 3: light climbs a winding path to the cap; the matching step lights up in the list
+  function timeline() {
+    var steps = [].slice.call(document.querySelectorAll(".timeline li")), on = -1;
+    return function (c, W, H, t) {
+      var tall = H > W, len = tall ? H : W, amp = (tall ? W : H) * 0.2, i, u = Math.min(W, H) / 230, f = Math.min(1, (t / 20 % 1) * 1.14);
+      function at(p) { var a = len * (0.1 + 0.72 * p), b = Math.sin(p * Math.PI * 2.5) * amp * (1 - 0.45 * p); return tall ? [W / 2 + b, H - a] : [a, H * 0.52 + b]; }
+      for (i = 0; i < 70; i++) dot(c, noise(i) * W, noise(i + 90) * H, 0.6 + 1.1 * noise(i + 40), "255,255,255", 0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.9 + i)));
+      var end = at(1), hat = tall ? [end[0], end[1] - H * 0.03] : [end[0] + W * 0.08, end[1]];
+      glow(c, hat[0], hat[1], (60 + 30 * f) * u, GOLD, 0.2 + 0.5 * f * f);
+      function line(from, to, col, w) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); for (var k = 0; k <= 80; k++) { var q = at(from + (to - from) * k / 80); c.lineTo(q[0], q[1]); } c.stroke(); }
+      line(0, 1, "rgba(255,255,255,.16)", 5 * u); line(0, f, "rgba(" + MINT + ",.75)", 3.2 * u);
+      for (i = 0; i < 26; i++) { var p = f - i * 0.006; if (p > 0) { var q = at(p); dot(c, q[0], q[1], (5.4 - i * 0.18) * u, GOLD, 0.5 * (1 - i / 26)); } }
+      var now = 0;
+      for (i = 0; i < 5; i++) {
+        var pos = i * 0.225, n = at(pos), hit = f >= pos - 0.005, bloom = Math.max(0, 1 - Math.abs(f - pos) / 0.09); if (hit) now = i;
+        if (bloom) glow(c, n[0], n[1], 40 * u, GOLD, 0.8 * bloom);
+        c.beginPath(); c.arc(n[0], n[1], (12 + 3 * bloom) * u, 0, TAU); c.fillStyle = hit ? "#f0b429" : "#24407c"; c.fill(); c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 1.8 * u; c.stroke();
+        c.fillStyle = hit ? "#13244d" : "#fff"; c.font = "800 " + 13 * u + "px Inter, 'Noto Sans Bengali', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(digit(i + 1), n[0], n[1] + 0.6 * u);
+      }
+      cap(c, hat[0], hat[1] - 5 * u + Math.sin(t) * 2 * u, 27 * u, Math.sin(t * 0.9));
+      if (now !== on && !still.matches) { on = now; steps.forEach(function (li, k) { li.classList.toggle("on", k === on); }); }
+    };
+  }
+  // Guide 4: the page's own funding words turn on a sphere
+  function words() {
+    var W0 = [].slice.call(document.querySelectorAll(".glossary dt")).map(function (d) { return d.textContent.split("(")[0].trim(); }), all = W0.concat(W0), N = all.length;
+    return function (c, W, H, t) {
+      var cx = W / 2, cy = H / 2, R = Math.min(W * 0.34, H * 0.4), Ry = Math.min(H * 0.38, R * 1.5), a = t * TAU / 38, list = [], i, breath = 0.5 + 0.5 * Math.sin(t * TAU / 8);
+      glow(c, cx, cy, R * 1.6, SKY, 0.2 + 0.1 * breath);
+      for (i = 0; i < 220; i++) { var y = 1 - 2 * (i + 0.5) / 220, r = Math.sqrt(1 - y * y), b = i * 2.39996 + a, z = Math.cos(b) * r; dot(c, cx + Math.sin(b) * r * R * 1.08, cy + y * Ry * 1.08, 0.8 + 0.8 * (z + 1) / 2, MINT, 0.08 + 0.34 * (z + 1) / 2); }
+      for (i = 0; i < N; i++) { var yy = 1 - 2 * (i + 0.5) / N, rr = Math.sqrt(1 - yy * yy), bb = i * 2.39996 + a; list.push([Math.sin(bb) * rr, yy, Math.cos(bb) * rr, i]); }
+      list.sort(function (m, n) { return m[2] - n[2]; });
+      c.textAlign = "center"; c.textBaseline = "middle";
+      list.forEach(function (q) {
+        var k = (q[2] + 1) / 2, fs = Math.max(9, R * (0.1 + 0.095 * k));
+        c.font = "700 " + fs + "px Inter, 'Noto Sans Bengali', sans-serif"; c.fillStyle = "rgba(" + (q[3] % 3 === 0 ? GOLD : q[3] % 3 === 1 ? "255,255,255" : MINT) + "," + (0.07 + 0.93 * k * k) + ")";
+        c.fillText(all[q[3]], cx + q[0] * R * 0.8, cy + q[1] * Ry);
+      });
+    };
+  }
+
+  var KIND = { thesis: thesis, research: research, abroad: abroad, wave: wave, guides: guides, funded: funded, mistakes: mistakes, timeline: timeline, words: words };
   [].forEach.call(document.querySelectorAll("canvas[data-scene]"), function (cv, n) {
     var c = cv.getContext && cv.getContext("2d"); if (!c) return;
     var W = 0, H = 0, clock = 6 + n * 3, last = 0, speed = 1, target = 1, seen = true, raf = 0, paint;
@@ -179,7 +298,7 @@
     function run() { if (!raf && seen && !still.matches && !document.hidden) raf = requestAnimationFrame(tick); }
     paint = KIND[cv.getAttribute("data-scene")](function () { if (paint) render(); });
     // Comes to rest while someone points at or tabs into the card or title
-    var area = cv.closest(".package-card, .page-hero");
+    var area = cv.closest(".package-card, .guide, .page-hero");
     area.addEventListener("mouseenter", function () { target = 0; }); area.addEventListener("mouseleave", function () { target = 1; });
     area.addEventListener("focusin", function () { target = 0; }); area.addEventListener("focusout", function () { target = 1; });
     document.addEventListener("visibilitychange", run); window.addEventListener("resize", size);

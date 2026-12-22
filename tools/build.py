@@ -65,7 +65,7 @@ GLOBE_V, LAND_V, SCENES_V = _ver("globe.js"), _ver("land.js"), _ver("scenes.js")
 def scene_scripts(filename):
     if filename == "index.html":
         files = [("land.js", LAND_V), ("globe.js", GLOBE_V)]
-    elif filename in ("local.html", "international.html"):
+    elif filename in ("local.html", "international.html", "resources.html"):
         files = [("land.js", LAND_V), ("scenes.js", SCENES_V)]
     else:
         files = []
@@ -913,13 +913,14 @@ time_html = "".join(f'<li><span class="when">{w}</span><p>{d}</p></li>' for w, d
 page("resources.html", "Free resources",
      "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, a Fall intake timeline and funding words to know.",
 f"""
-<section class="page-hero">
+<section class="page-hero hero-wave">
+  <canvas data-scene="wave" aria-hidden="true"></canvas>
   <div class="container hero-split">
     <div>
       <h1>Free resources</h1>
-      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}Facebook</a> for new tips every week.</p>
+      <p>Four short guides to a funded master's or PhD. Follow us on <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}Facebook</a> for new tips.</p>
     </div>
-    <img class="hero-side" src="assets/graduate.svg" alt="Graduate throwing a cap in celebration" width="280" height="420">
+    <div class="hero-guides" aria-hidden="true"><canvas data-scene="guides"></canvas></div>
   </div>
 </section>
 <section>
@@ -932,7 +933,7 @@ f"""
     </nav>
     <div class="guide-grid">
       <article class="card guide" id="funded-phd">
-        <img src="assets/guide-funded.svg" alt="Graduation cap with coins" loading="lazy">
+        <div class="scene scene-funded" aria-hidden="true"><canvas data-scene="funded"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 1</span>
           <h2>How to spot a funded PhD in the USA</h2>
@@ -947,7 +948,7 @@ f"""
         </div>
       </article>
       <article class="card guide" id="sop-mistakes">
-        <img src="assets/guide-sop.svg" alt="Document with two mistakes marked" loading="lazy">
+        <div class="scene scene-mistakes" aria-hidden="true"><canvas data-scene="mistakes"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 2</span>
           <h2>Five common SOP mistakes</h2>
@@ -962,7 +963,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="timeline">
-        <img src="assets/guide-timeline.svg" alt="Timeline toward a Fall intake" loading="lazy" style="background:#eef3fb">
+        <div class="scene scene-timeline" aria-hidden="true"><canvas data-scene="timeline"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 3</span>
           <h2>Fall intake timeline for the USA</h2>
@@ -970,7 +971,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="words">
-        <img src="assets/guide-words.svg" alt="Open glossary book" loading="lazy" style="background:#fff6df">
+        <div class="scene scene-words" aria-hidden="true"><canvas data-scene="words"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 4</span>
           <h2>Funding words to know</h2>
