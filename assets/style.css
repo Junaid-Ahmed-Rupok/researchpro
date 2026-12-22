@@ -1123,3 +1123,38 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   .page-higher-studies #main .dest-pkg-grid, .page-higher-studies #main .grid-3 { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
   .page-higher-studies #main .dest-pkg-grid > *, .page-higher-studies #main .grid-3 > * { flex: 0 0 calc((100% - 40px) / 3); margin: 0; }
 }
+
+/* =====================================================================
+   Home page: graphite, ivory and one gold accent. The header and footer
+   use the same graphite on every page so they never change between pages.
+   ===================================================================== */
+.site-header { background: #171614; box-shadow: 0 1px 0 rgba(255,255,255,.09); }
+.site-footer { background: #11100f; color: #bdb8ad; } .site-footer a { color: #ece7dc; }
+.site-footer::before { height: 1px; background: rgba(226,184,102,.55); }
+@media (max-width: 900px) { .site-header .main-nav { background: #171614; } }
+.page-index { background: #11100f; }
+.page-index #main { --muted: #cbc5b9; --ink: #f4f0e7; --line: rgba(255,255,255,.12); --accent: #e2b866; color: #f4f0e7;
+  background: linear-gradient(180deg, #171614 0%, #1d1c19 38%, #1a1917 70%, #131211 100%); }
+.page-index #main .home-hero h1 .gold { background: none; color: var(--accent); animation: none; }
+.page-index #main .eyebrow, .page-index #main .proof, .page-index #main .trust strong, .page-index #main .stat strong, .page-index #main .offers-intro strong, .page-index #main p.bn, .page-index #main .orbit-names li.on, .page-index #main a:not(.btn):not(.audience) { color: var(--accent); }
+.page-index #main .reassure { color: #cbc5b9 !important; }
+.page-index #main h2::after { background: var(--accent); height: 2px; }
+.page-index #main .home-hero .trust li { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.13); }
+.page-index #main .card, .page-index #main .steps:not(.steps-num) li, .page-index #main .stat { background: #242320; border-color: var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.page-index #main .steps-flow li, .page-index #main .steps-flow li:nth-child(n) { border-top: 2px solid var(--accent); }
+.page-index #main .audience, .page-index #main .audience:nth-child(2) { background: #242320; }
+.page-index .scene-globe, .page-index .audience .orbit { background: radial-gradient(circle at 50% 50%, #2b3b35 0%, #1b211e 50%, #121311 100%); }
+.page-index #main .light-path { background: #201f1c; border: 1px solid var(--line); box-shadow: none; }
+.page-index .light-path::before { background: var(--accent); opacity: .35; }
+.page-index .light-path li:nth-child(n) { --h: 40; color: #ece7dc; }
+.page-index #main .light-path b { color: var(--accent); background: #2b2925; border: 1.5px solid rgba(226,184,102,.6); }
+.page-index #main .offer { background: #242320; border-color: var(--line); }
+.page-index #main .offer-top { background: #2a2721; border-color: rgba(226,184,102,.45); }
+.page-index #main .offer p { color: #cbc5b9; } .page-index #main .offers-note { color: #aea89c; }
+.page-index #main .offer-tag { color: #ece7dc; background: rgba(255,255,255,.09); } .page-index #main .offer-top .offer-tag { color: #1b1a18; background: var(--accent); }
+.page-index #main .offer-card { border: 1px solid rgba(226,184,102,.6); background: #2a2721; animation: none; } .page-index #main .offer-card::before { display: none; }
+.page-index #main .note-navy { background: #242320; border-left-color: var(--accent); color: #e6e0d3; }
+.page-index .chat-panel, .page-index .chat-form, .page-index .chat-chips, .page-index .chat-foot { background: #211f1c; } .page-index .chat-log { background: #191816; }
+.page-index .chat-head, .page-index .chat-launch { background: #2b2925; } .page-index .chat-launch { border: 1px solid rgba(226,184,102,.6); }
+.page-index .chat-form input { background: #151412; }
+.page-index #main .btn-gold { box-shadow: 0 6px 18px rgba(0,0,0,.3); }

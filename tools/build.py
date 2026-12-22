@@ -105,7 +105,7 @@ def page(filename, title, description, body):
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og-image.jpg?v={_ver('og-image.jpg')}">
-<meta name="theme-color" content="#13244d">
+<meta name="theme-color" content="#171614">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v={_ver('favicon-32.png')}">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v={_ver('icon-180.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">

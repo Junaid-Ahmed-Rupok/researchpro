@@ -269,7 +269,7 @@
     return function (c, W, H, t) {
       var wide = W > 880, cx = wide ? W / 2 + Math.min(W, 1240) * 0.27 : W / 2, cy = wide ? H * 0.47 : H - 190, S = wide ? Math.min(H * 0.235, W * 0.128, 166) : 96, i, j;
       var rx = 0.62 + 0.2 * Math.sin(t * 0.16), rz = -0.42 + 0.12 * Math.sin(t * 0.11), cxr = Math.cos(rx), sxr = Math.sin(rx), cz = Math.cos(rz), sz = Math.sin(rz), breath = 0.5 + 0.5 * Math.sin(t * TAU / 9);
-      glow(c, cx, cy, S * 2.1, "90,120,255", 0.22); glow(c, cx, cy, S * (0.95 + 0.15 * breath), GOLD, 0.42 + 0.16 * breath);
+      glow(c, cx, cy, S * 2.1, "214,170,96", 0.13); glow(c, cx, cy, S * (0.95 + 0.15 * breath), "226,180,96", 0.2 + 0.1 * breath);
       c.save(); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
       for (i = 0; i < K; i++) {
         var u0 = i / K * TAU + t * 0.05, px = 0, py = 0, has = false;
@@ -277,13 +277,13 @@
           var v = j / M * TAU, u = u0 + v * 0.55, r = 0.66 + 0.035 * Math.sin(u * 3 + t * 0.5), q = 1.04 + r * Math.cos(v), x = q * Math.cos(u), y = q * Math.sin(u), z = r * Math.sin(v);
           var Y = y * cxr - z * sxr, Z = y * sxr + z * cxr, s = 1 / (1 - Z * 0.17), X = (x * cz - Y * sz) * S * s + cx, YY = (x * sz + Y * cz) * S * s + cy;
           if (has) {
-            var w = Math.pow(0.5 + 0.5 * Math.sin(v * 2 - t * 0.95 + u0 * 4), 3), d = (Z + 1.7) / 3.4, hue = 212 + 190 * Math.pow(0.5 - 0.5 * Math.cos(v), 0.9) + 16 * Math.sin(u0 * 2 + t * 0.2);
-            c.strokeStyle = "hsla(" + hue + ",88%," + (48 + 22 * w) + "%," + (0.09 + 0.66 * w) * (0.25 + 0.75 * d) + ")"; c.lineWidth = (0.6 + 1.7 * w * d) * S / 160;
+            var w = Math.pow(0.5 + 0.5 * Math.sin(v * 2 - t * 0.95 + u0 * 4), 3), d = (Z + 1.7) / 3.4, tone = Math.pow(0.5 - 0.5 * Math.cos(v), 0.9), hue = 27 + 17 * tone + 4 * Math.sin(u0 * 2 + t * 0.2);
+            c.strokeStyle = "hsla(" + hue + "," + (44 + 30 * (1 - tone)) + "%," + (44 + 20 * tone + 18 * w) + "%," + (0.09 + 0.66 * w) * (0.25 + 0.75 * d) + ")"; c.lineWidth = (0.6 + 1.7 * w * d) * S / 160;
             c.beginPath(); c.moveTo(px, py); c.lineTo(X, YY); c.stroke();
           } px = X; py = YY; has = true;
         }
       }
-      for (i = 0; i < 90; i++) { var n = noise(i), a = noise(i + 40) * TAU + t * (0.05 + 0.1 * n), R = S * (1.75 + 1.15 * noise(i + 80)); dot(c, cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.62, 0.6 + 1.3 * n, i % 3 ? SKY : GOLD, 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(t + i))); }
+      for (i = 0; i < 90; i++) { var n = noise(i), a = noise(i + 40) * TAU + t * (0.05 + 0.1 * n), R = S * (1.75 + 1.15 * noise(i + 80)); dot(c, cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.62, 0.6 + 1.3 * n, i % 3 ? "240,228,205" : GOLD, 0.12 + 0.36 * (0.5 + 0.5 * Math.sin(t + i))); }
       c.restore();
     };
   }
@@ -333,12 +333,12 @@
     return function (c, W, H, t) {
       var cx = W / 2, cy = H * 0.68, S = Math.min(W * 0.226, H * 0.31), a = t * TAU / 52, ca = Math.cos(a), sa = Math.sin(a), tl = 0.62 + 0.08 * Math.sin(t * 0.17), ct = Math.cos(tl), st = Math.sin(tl), cells = [], i, j;
       function pr(x, y, h) { var X = x * ca - y * sa, Y = x * sa + y * ca, s = 1 / (1 - Y * 0.13); return [cx + X * S * s, cy + (Y * st - (h - 0.28) * ct * 1.12) * S * s, Y]; }
-      glow(c, cx, H * 0.55, H * 0.5, "170,110,255", 0.32);
+      glow(c, cx, H * 0.55, H * 0.5, "214,170,96", 0.2);
       var P = []; for (i = 0; i <= G; i++) { P.push([]); for (j = 0; j <= G; j++) { var x = (i / G - 0.5) * 2 * E, y = (j / G - 0.5) * 2 * E, h = z(x, y); P[i].push([pr(x, y, h), h]); } }
       for (i = 0; i < G; i++) for (j = 0; j < G; j++) cells.push([P[i][j][0][2] + P[i + 1][j + 1][0][2], i, j]); cells.sort(function (m, n) { return m[0] - n[0]; });
       cells.forEach(function (q) {
         var A = P[q[1]][q[2]], B = P[q[1] + 1][q[2]], C = P[q[1] + 1][q[2] + 1], D = P[q[1]][q[2] + 1], h = (A[1] + C[1]) / 2, k = Math.max(0, Math.min(1, (h + 0.36) / 1.75)), band = Math.pow(0.5 + 0.5 * Math.sin(h * 17 - t * 1.1), 6), sl = (C[1] - A[1]) * 0.9;
-        c.fillStyle = "hsl(" + (232 + 176 * Math.pow(k, 0.8)) + "," + (62 + 24 * k) + "%," + Math.max(14, 27 + 31 * k + 17 * band + sl * 14) + "%)"; c.beginPath(); c.moveTo(A[0][0], A[0][1]); c.lineTo(B[0][0], B[0][1]); c.lineTo(C[0][0], C[0][1]); c.lineTo(D[0][0], D[0][1]); c.closePath(); c.fill(); c.strokeStyle = "rgba(255,255,255,.13)"; c.lineWidth = 0.6; c.stroke();
+        c.fillStyle = "hsl(" + (26 + 18 * k) + "," + (14 + 52 * k) + "%," + Math.max(11, 17 + 40 * k + 15 * band + sl * 12) + "%)"; c.beginPath(); c.moveTo(A[0][0], A[0][1]); c.lineTo(B[0][0], B[0][1]); c.lineTo(C[0][0], C[0][1]); c.lineTo(D[0][0], D[0][1]); c.closePath(); c.fill(); c.strokeStyle = "rgba(255,255,255,.13)"; c.lineWidth = 0.6; c.stroke();
       });
       runs.forEach(function (r, n) { var hd = Math.floor(((t / 9 + n * 0.2) % 1) * 300); for (var b = 26; b >= 0; b--) { var id = Math.min(259, hd - b * 2); if (id < 0) continue; var o = r[id], e = pr(o[0], o[1], z(o[0], o[1]) + 0.045), fade = Math.min(1, (300 - hd) / 30); if (!b) glow(c, e[0], e[1], 17, GOLD, 0.95 * fade); dot(c, e[0], e[1], b ? 2.5 * (1 - b / 28) : 4.4, b ? GOLD : WHITE, fade * (b ? 0.8 * (1 - b / 27) : 1)); } });
     };
@@ -346,8 +346,8 @@
   // Last call: stars drift past
   function drift() {
     return function (c, W, H, t) {
-      var cx = W * 0.72, cy = H * 0.45; c.lineCap = "round"; glow(c, cx, cy, H * 0.75, MINT, 0.22);
-      for (var i = 0; i < 260; i++) { var p = (noise(i) + t / 26) % 1, q = p * p, a = noise(i + 500) * TAU + t * 0.012, R = Math.hypot(W, H) * 0.72, r0 = q * R, r1 = Math.pow(Math.max(0, p - 0.022), 2) * R; c.strokeStyle = "rgba(" + (i % 6 === 0 ? GOLD : i % 3 ? WHITE : MINT) + "," + Math.min(1, p * 2.4) * 0.8 + ")"; c.lineWidth = 0.5 + 2 * q; c.beginPath(); c.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.8); c.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.8); c.stroke(); }
+      var cx = W * 0.72, cy = H * 0.45; c.lineCap = "round"; glow(c, cx, cy, H * 0.75, "214,170,96", 0.16);
+      for (var i = 0; i < 260; i++) { var p = (noise(i) + t / 26) % 1, q = p * p, a = noise(i + 500) * TAU + t * 0.012, R = Math.hypot(W, H) * 0.72, r0 = q * R, r1 = Math.pow(Math.max(0, p - 0.022), 2) * R; c.strokeStyle = "rgba(" + (i % 3 ? "240,232,216" : GOLD) + "," + Math.min(1, p * 2.4) * 0.8 + ")"; c.lineWidth = 0.5 + 2 * q; c.beginPath(); c.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.8); c.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.8); c.stroke(); }
     };
   }
 

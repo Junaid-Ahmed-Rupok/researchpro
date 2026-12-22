@@ -48,7 +48,7 @@
 
     // Globe
     g = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R);
-    g.addColorStop(0, "#1f5f86"); g.addColorStop(0.6, "#133763"); g.addColorStop(1, "#0a1a3a");
+    g.addColorStop(0, "#33524a"); g.addColorStop(0.6, "#1c302b"); g.addColorStop(1, "#0e1715");
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = g; ctx.fill();
     ctx.strokeStyle = "rgba(120,235,200,0.5)"; ctx.lineWidth = 1; ctx.stroke();
     var dot = Math.max(0.8, R / 74);
