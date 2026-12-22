@@ -980,3 +980,4 @@ html[lang="bn"].page-index h1, html[lang="bn"] .page-index .home-hero h1 { line-
 .home-hero .btn-gold::after, .home-cta .btn-gold::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); }
 @media (max-width: 880px) { .home-cta > canvas { opacity: .4; -webkit-mask-image: none; mask-image: none; } }
 @media (max-width: 600px) { .home-hero .trust { gap: 8px; margin-top: 24px; } .home-hero .trust li { padding: 6px 11px; font-size: .86rem; } .home-hero .trust strong { font-size: 1.1rem; } .page-index .home-hero { padding: 40px 0 380px; } }
+.scene-river { background: #0b5a48; } .scene-flags { background: radial-gradient(circle at 50% 38%, #2b2f86 0%, #151a52 45%, #080b26 100%); }
