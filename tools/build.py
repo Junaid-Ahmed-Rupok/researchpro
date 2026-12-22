@@ -62,11 +62,20 @@ def _ver(name):
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
 GLOBE_V, LAND_V, SCENES_V = _ver("globe.js"), _ver("land.js"), _ver("scenes.js")
+# Title scene for each page. Every page has its own; don't use one twice.
+# "wide" scenes fill the title area, the others sit beside the text.
+HERO_SCENES = {
+    "local.html": "rivers", "international.html": "galaxy", "resources.html": "wave", "faq.html": "bubbles",
+    "contact.html": "voice", "book.html": "clock15", "thesis.html": "pendulums", "intl-thesis.html": "stairs",
+    "research.html": "rosette", "intl-research.html": "tunnel", "higher-studies.html": "road", "services.html": "fork",
+}
+WIDE_SCENES = ("rivers", "wave", "bubbles")
+CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "blocks", "research-intl": "lens"}
 def scene_scripts(filename):
     if filename == "index.html":
         files = [("land.js", LAND_V), ("globe.js", GLOBE_V)]
-    elif filename in ("local.html", "international.html", "resources.html", "faq.html"):
-        files = [("land.js", LAND_V), ("scenes.js", SCENES_V)]
+    elif filename in HERO_SCENES or filename == "about.html":
+        files = [("scenes.js", SCENES_V)]
     else:
         files = []
     return "".join(f'\n<script src="assets/{f}?v={v}" defer></script>' for f, v in files)
@@ -171,6 +180,10 @@ def page(filename, title, description, body):
     html = re.sub(r'(<a class="btn btn-gold" href="book\.html[^"]*">)Book a free call(</a>)', r'\1Book my free call\2', html)
     html = re.sub(r'(<section class="cta-band[^"]*">.*?)(\n  </div>\n</section>)',
                   lambda m: m.group(1) + '\n    <p class="reassure">Free · 15 minutes · No obligation</p>' + m.group(2), html, flags=re.S)
+    if filename in HERO_SCENES:
+        sc = HERO_SCENES[filename]
+        kind = "hero-wave" if sc in WIDE_SCENES else "hero-spot"
+        html = re.sub(r'<section class="(page-hero[^"]*)">', lambda m: f'<section class="{m.group(1).strip()} {kind}">\n  <canvas data-scene="{sc}" aria-hidden="true"></canvas>', html, count=1)
     with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -301,7 +314,7 @@ def package_cards(packages, images=True):
     for pid, name, bn, price, unit, img, link, pts in packages:
         unit_html = f" <small>{unit}</small>" if unit else ""
         li = "".join(f"<li>{x}</li>" for x in pts)
-        kind = "thesis" if "thesis" in pid else "research" if "research" in pid else "abroad"
+        kind = CARD_SCENES[pid]
         img_html = f'<div class="scene scene-{kind}" aria-hidden="true"><canvas data-scene="{kind}"></canvas></div>' if images else ""
         out.append(f"""<article class="card package-card">
   {img_html}
@@ -517,8 +530,7 @@ set_section("bd")
 page("local.html", "Students in Bangladesh",
      "ReseArchPro services for students in Bangladesh: Thesis Mentoring, Research Paper Mentoring and Higher Studies Service for the USA, Europe, Canada, Australia and New Zealand.",
 f"""
-<section class="page-hero hero-wave">
-  <canvas data-scene="wave" aria-hidden="true"></canvas>
+<section class="page-hero">
   <div class="container">
     <p class="bn">বাংলাদেশের শিক্ষার্থীদের জন্য তিনটি সার্ভিস</p>
     <h1>Services for students in Bangladesh</h1>
@@ -546,8 +558,7 @@ set_section("intl")
 page("international.html", "International students",
      "ReseArchPro for international students: thesis and research paper guidance, online and one to one.",
 f"""
-<section class="page-hero hero-wave">
-  <canvas data-scene="wave" aria-hidden="true"></canvas>
+<section class="page-hero">
   <div class="container">
     <h1>Services for international students</h1>
     <p>Online thesis and paper mentoring. Prices in USD.</p>
@@ -591,7 +602,7 @@ f"""
   <div class="container">
     <h2>Seven steps, with you at every one</h2>
     <p class="section-intro">From first idea to reviewer replies.</p>
-    <ol class="steps steps-research steps-img">{step_items(RSTEPS, RESEARCH_IMAGES)}</ol>
+    <ol class="steps steps-research {'steps-num steps-num-b' if intl else 'steps-img'}">{step_items(RSTEPS, {} if intl else RESEARCH_IMAGES)}</ol>
   </div>
 </section>
 <section>
@@ -665,7 +676,7 @@ f"""
 <section>
   <div class="container">
     <h2>Seven stages of your thesis</h2>
-    <ol class="steps steps-research steps-img">{step_items(TSTEPS, THESIS_IMAGES)}</ol>
+    <ol class="steps steps-research {'steps-num' if intl else 'steps-img'}">{step_items(TSTEPS, {} if intl else THESIS_IMAGES)}</ol>
   </div>
 </section>
 <section class="soft">
@@ -913,8 +924,7 @@ time_html = "".join(f'<li><span class="when">{w}</span><p>{d}</p></li>' for w, d
 page("resources.html", "Free resources",
      "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, a Fall intake timeline and funding words to know.",
 f"""
-<section class="page-hero hero-wave">
-  <canvas data-scene="wave" aria-hidden="true"></canvas>
+<section class="page-hero">
   <div class="container hero-split">
     <div>
       <h1>Free resources</h1>
@@ -1027,8 +1037,7 @@ faq_html = "".join(faq_group(g, t, q, i == 0) for i, (g, t, q) in enumerate(GROU
 page("faq.html", "Frequently asked questions",
      "Answers to common questions about ReseArchPro: the free call, our services, recommendation letters, payment and privacy.",
 f"""
-<section class="page-hero faq-hero hero-wave">
-  <canvas data-scene="wave" aria-hidden="true"></canvas>
+<section class="page-hero faq-hero">
   <div class="container faq-hero-grid">
     <div>
     <p class="eyebrow">Help centre</p>
@@ -1070,13 +1079,13 @@ f"""
   <div class="container about-hero-grid">
     <div>
       <h1>Research help from people who publish</h1>
-      <p>ReseArchPro helps students with theses, research papers and higher studies abroad.</p>
+      <p>Theses, papers and study abroad.</p>
       <div class="btn-row" style="margin-top:22px">
         <a class="btn btn-gold" href="book.html">Book a free call</a>
         <a class="btn btn-outline" href="#founder">Meet our founder</a>
       </div>
     </div>
-    <div class="about-logo-card"><img src="assets/company-logo.png?v={_ver('company-logo.png')}" alt="ReseArchPro logo" width="240" height="220"></div>
+    <div class="about-mark"><canvas data-scene="sunflower" aria-hidden="true"></canvas><img src="assets/about-mark.png" alt="ReseArchPro logo" width="150" height="150"></div>
   </div>
 </section>
 <section class="about-stats-band">
@@ -1091,7 +1100,7 @@ f"""
 </section>
 <section id="founder">
   <div class="container founder-card card">
-    <img class="founder-photo" src="assets/founder.jpg" alt="Illustration of Junaid Ahmed, founder of ReseArchPro" width="160" height="160">
+    <div class="founder-ring"><img class="founder-photo" src="assets/founder.jpg" alt="Illustration of Junaid Ahmed, founder of ReseArchPro" width="160" height="160"></div>
     <div>
       <p class="eyebrow">Our founder</p>
       <h2>Junaid Ahmed</h2>
@@ -1111,11 +1120,11 @@ f"""
   <div class="container">
     <h2>How we work</h2>
     <div class="grid grid-3">
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Honest</h3><p>No false promises.</p></div>
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Built on your record</h3><p>Everything comes from your real work.</p></div>
-      <div class="card value-card"><span class="value-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="currentColor"/></svg></span><h3>Clear scope</h3><p>Agreed in writing first.</p></div>
+      <div class="card value-card"><div class="scene scene-scale" aria-hidden="true"><canvas data-scene="scale"></canvas></div><h3>Honest</h3><p>No false promises.</p></div>
+      <div class="card value-card"><div class="scene scene-tree" aria-hidden="true"><canvas data-scene="tree"></canvas></div><h3>Built on your record</h3><p>Everything comes from your real work.</p></div>
+      <div class="card value-card"><div class="scene scene-blueprint" aria-hidden="true"><canvas data-scene="blueprint"></canvas></div><h3>Clear scope</h3><p>Agreed in writing first.</p></div>
     </div>
-    <p class="note" style="margin-top:24px">ReseArchPro is a mentoring service, not a licensed immigration or visa agent.</p>
+    <p class="note" style="margin-top:24px">We are mentors, not visa agents.</p>
   </div>
 </section>
 <section class="cta-band">
