@@ -56,6 +56,7 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
+GLOBE_V = _ver("globe.js")
 
 _SECTION = ["common"]
 def set_section(name):
@@ -140,7 +141,7 @@ def page(filename, title, description, body):
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
 <script src="assets/site.js?v={JS_V}"></script>
-<script src="assets/chat.js?v={CHAT_V}" defer></script>
+<script src="assets/chat.js?v={CHAT_V}" defer></script>{f'{chr(10)}<script src="assets/globe.js?v={GLOBE_V}" defer></script>' if filename == "index.html" else ""}
 </body>
 </html>
 """
@@ -351,7 +352,7 @@ f"""
     <p class="section-intro">Choose your group to see the services and prices for you.</p>
     <div class="audience-grid">
       <a class="card audience" href="local.html">
-        <img src="assets/aud-bd.svg" alt="Bangladesh flag and graduation cap" loading="lazy">
+        <div class="scene scene-bd"><i></i><i></i><i></i><img src="assets/flags/bd.svg" alt="" width="96" height="96"></div>
         <div class="audience-body">
           <p class="bn-inline">বাংলাদেশের শিক্ষার্থীদের জন্য</p>
           <h3>Students in Bangladesh</h3>
@@ -360,12 +361,12 @@ f"""
         </div>
       </a>
       <a class="card audience" href="international.html">
-        <img src="assets/aud-world.svg" alt="Globe with connections around the world" loading="lazy">
+        <div class="scene orbit" aria-hidden="true"><canvas></canvas><img src="assets/flags/us.svg" alt="" width="46" height="46"><img src="assets/flags/eu.svg" alt="" width="46" height="46"><img src="assets/flags/ca.svg" alt="" width="46" height="46"><img src="assets/flags/au.svg" alt="" width="46" height="46"><img src="assets/flags/nz.svg" alt="" width="46" height="46"></div>
         <div class="audience-body">
           <p class="bn-inline">&nbsp;</p>
           <h3>International students</h3>
           <ul><li>Thesis Paper</li><li>Research Paper</li><li>Online, one to one, in English</li></ul>
-          <ul class="flag-list"><li><img src="assets/flags/us.svg" alt="" width="40" height="30"><span>USA</span></li><li><img src="assets/flags/eu.svg" alt="" width="40" height="30"><span>Europe</span></li><li><img src="assets/flags/ca.svg" alt="" width="40" height="30"><span>Canada</span></li><li><img src="assets/flags/au.svg" alt="" width="40" height="30"><span>Australia</span></li><li><img src="assets/flags/nz.svg" alt="" width="40" height="30"><span>New Zealand</span></li></ul>
+          <ul class="orbit-names"><li>USA</li><li>Europe</li><li>Canada</li><li>Australia</li><li>New Zealand</li></ul>
           <span class="btn btn-navy">See services</span>
         </div>
       </a>
