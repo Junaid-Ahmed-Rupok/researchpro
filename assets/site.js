@@ -86,4 +86,18 @@
       if (empty) empty.hidden = shown > 0;
     });
   }
+  // Trail at the foot of each page: ticks the pages this visitor has opened (kept only on this device)
+  var trail = document.querySelectorAll(".trail a");
+  if (trail.length) {
+    var here = location.pathname.split("/").pop() || "index.html", seen = [];
+    try { seen = JSON.parse(localStorage.getItem("rp-seen") || "[]"); } catch (e) {}
+    if (!Array.isArray(seen)) seen = [];
+    if (seen.indexOf(here) < 0) seen.push(here);
+    try { localStorage.setItem("rp-seen", JSON.stringify(seen)); } catch (e) {}
+    Array.prototype.forEach.call(trail, function (a) {
+      var h = a.getAttribute("href");
+      if (seen.indexOf(h) >= 0) a.classList.add("seen");
+      if (h === here) a.setAttribute("aria-current", "page");
+    });
+  }
 })();

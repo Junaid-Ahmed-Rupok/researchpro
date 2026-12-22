@@ -61,6 +61,7 @@ def _ver(name):
     return hashlib.md5(open(os.path.join(ROOT, "assets", name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("style.css"), _ver("site.js")
 CHAT_V = _ver("chat.js")
+FIELD_V = _ver("field.js")
 SCENES_V, GLOBE_V, LAND_V = _ver("scenes.js"), _ver("globe.js"), _ver("land.js")
 # Title scene for each page. Every page has its own; don't use one twice.
 # "wide" scenes fill the title area, the others sit beside the text.
@@ -79,6 +80,35 @@ def scene_scripts(filename):
     else:
         files = []
     return "".join(f'\n<script src="assets/{f}?v={v}" defer></script>' for f, v in files)
+
+# The question at the foot of each page, answered on the page it links to
+NEXT = {
+    "index.html": ("How do you spot a funded PhD?", "resources.html", "Free resources"),
+    "local.html": ("What happens at each stage of a thesis?", "thesis.html", "Thesis Mentoring"),
+    "thesis.html": ("How does an idea become a paper?", "research.html", "Research Paper Mentoring"),
+    "research.html": ("What does a full application need?", "higher-studies.html", "Higher Studies Service"),
+    "higher-studies.html": ("How do you spot a funded PhD?", "resources.html", "Free resources"),
+    "international.html": ("What happens at each stage of a thesis?", "intl-thesis.html", "Thesis Mentoring"),
+    "intl-thesis.html": ("How does an idea become a paper?", "intl-research.html", "Research Paper Mentoring"),
+    "intl-research.html": ("Who will be mentoring you?", "about.html", "About us"),
+    "resources.html": ("Who will be mentoring you?", "about.html", "About us"),
+    "about.html": ("What do students ask first?", "faq.html", "FAQ"),
+    "faq.html": ("What happens in the free call?", "book.html", "Book a free call"),
+    "contact.html": ("What do students ask first?", "faq.html", "FAQ"),
+    "book.html": ("What can you read before the call?", "resources.html", "Free resources"),
+}
+def next_page(filename):
+    if filename not in NEXT:
+        return ""
+    q, href, label = NEXT[filename]
+    trail = "".join(f'<li><a class="trail-a" href="{h}">{l}</a></li>' for h, l in NAV + [("book.html", "Free call")])
+    return f"""
+<section class="next-page">
+  <div class="container">
+    <a class="next-link" href="{href}"><span class="next-label"><span>Next</span> · <span>{label}</span></span><span class="next-q">{q}</span><span class="next-arrow" aria-hidden="true"></span></a>
+    <ul class="trail" aria-label="Pages you have seen">{trail}</ul>
+  </div>
+</section>"""
 
 _SECTION = ["common"]
 def set_section(name):
@@ -111,6 +141,7 @@ def page(filename, title, description, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={CSS_V}">
 </head>
 <body class="page-{filename[:-5]}" data-section="{section}">
@@ -131,7 +162,7 @@ def page(filename, title, description, body):
   </div>
 </header>
 <main id="main">
-{body}
+{body}{next_page(filename)}
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -162,6 +193,7 @@ def page(filename, title, description, body):
   </div>
 </footer>
 <a class="float-wa" href="{wa('Hi ReseArchPro team, I found your website and I would like to know more.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>
+<script src="assets/field.js?v={FIELD_V}"></script>
 <script src="assets/site.js?v={JS_V}"></script>
 <script src="assets/chat.js?v={CHAT_V}" defer></script>{scene_scripts(filename)}
 </body>
@@ -1138,3 +1170,13 @@ page("404.html", "Page not found", "This page doesn't exist.",
 
 print("Built pages in", ROOT)
 import runpy; runpy.run_path(os.path.join(ROOT, "tools", "build_bn.py"))
+
+# Keep "15-minute" on one line in titles
+for _d in ("", "bn"):
+    for _f in os.listdir(os.path.join(ROOT, _d)):
+        if _f.endswith(".html"):
+            _p = os.path.join(ROOT, _d, _f)
+            _t = open(_p, encoding="utf-8").read()
+            _n = re.sub(r"(<h[12][^>]*>[^<]*)15-minute", r'\1<span class="nowrap">15-minute</span>', _t)
+            if _n != _t:
+                open(_p, "w", encoding="utf-8").write(_n)
