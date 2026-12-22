@@ -891,9 +891,6 @@ input:focus, select:focus, textarea:focus { border-color: #19b07d; box-shadow: 0
 .founder-card:hover .founder-ring::before { animation-play-state: paused; }
 .value-card { overflow: hidden; padding-top: 0; border-radius: 18px; }
 .value-card .scene { aspect-ratio: auto; height: 180px; margin: 0 -24px 20px; }
-.scene-scale { background: radial-gradient(circle at 50% 50%, #6a4a1e 0%, #3a2a24 50%, #1b1a19 100%); }
-.scene-tree { background: linear-gradient(180deg, #2f2c27 0%, #11515a 70%, #1a6a55 100%); }
-.scene-blueprint { background: linear-gradient(135deg, #846837 0%, #4f4a41 60%, #3e3b34 100%); }
 @media (max-width: 880px) { .about-mark { justify-self: center; width: 270px; } .founder-card { grid-template-columns: 1fr; padding: 26px; gap: 22px; } }
 @media (prefers-reduced-motion: reduce) { .founder-ring::before { animation: none; } .steps-num li, .steps-num li:hover, .about-stats div, .about-stats div:hover { transition: none; transform: none; } }
 .founder-ring .founder-photo { align-self: center; justify-self: center; }
@@ -1319,9 +1316,6 @@ body[class] .light-path b, .home-hero .btn-gold::after, .home-cta .btn-gold::aft
 [data-theme="light"] .scene-research { background: radial-gradient(circle at 50% 50%, #e6f4ea 0%, #d3e9db 60%, #c4dfcf 100%); }
 [data-theme="light"] .scene-balloons { background: linear-gradient(180deg, #f6d9a2 0%, #fbe9c8 65%, #fdf3de 100%); }
 [data-theme="light"] .scene-talk { background: radial-gradient(circle at 50% 50%, #e2f3e8 0%, #cbe5d6 100%); }
-[data-theme="light"] .scene-scale { background: radial-gradient(circle at 50% 50%, #fdeec6 0%, #f0dbb0 100%); }
-[data-theme="light"] .scene-tree { background: linear-gradient(180deg, #f3ecd2 0%, #dcebd8 65%, #bcdcc6 100%); }
-[data-theme="light"] .scene-blueprint { background: linear-gradient(135deg, #f7e5c0 0%, #ecd8b4 100%); }
 [data-theme="light"] .scene-silk { background: radial-gradient(circle at 50% 50%, #fdf0cf 0%, #f3dcae 100%); }
 [data-theme="light"] .scene-gem { background: radial-gradient(circle at 50% 50%, #fdeee0 0%, #f2d8c2 100%); }
 [data-theme="light"] .scene-moons { background: linear-gradient(180deg, #4b392f 0%, #7d5c45 60%, #b58763 100%); }
@@ -1340,3 +1334,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 [data-theme="light"] body::before { background: radial-gradient(900px 620px at 80% 8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 72%), linear-gradient(180deg, #faf6ed 0%, #f4eee2 100%); }
 #main .page-hero::before { display: none; }
 #main .hero-wave > canvas { -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(#000 65%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 22%, #000 62%), linear-gradient(#000 65%, transparent); mask-composite: intersect; }
+.scene-compass { background: radial-gradient(circle at 50% 45%, #4a3317 0%, #251a10 55%, #14100b 100%); }
+.scene-layers { background: radial-gradient(circle at 50% 55%, #1d4a3d 0%, #132620 55%, #0d1311 100%); }
+.scene-signing { background: radial-gradient(circle at 40% 35%, #50371f 0%, #2a1d13 55%, #16100b 100%); }
+[data-theme="light"] .scene-compass { background: radial-gradient(circle at 50% 45%, #fdf1cf 0%, #f1dcae 100%); }
+[data-theme="light"] .scene-layers { background: radial-gradient(circle at 50% 55%, #e4f3e7 0%, #c3decf 100%); }
+[data-theme="light"] .scene-signing { background: radial-gradient(circle at 40% 35%, #f3dcb8 0%, #dcbb8c 100%); }

@@ -1164,9 +1164,9 @@ f"""
   <div class="container">
     <h2>How we work</h2>
     <div class="grid grid-3">
-      <div class="card value-card"><div class="scene scene-scale" aria-hidden="true"><canvas data-scene="scale"></canvas></div><h3>Honest</h3><p>No false promises.</p></div>
-      <div class="card value-card"><div class="scene scene-tree" aria-hidden="true"><canvas data-scene="tree"></canvas></div><h3>Built on your record</h3><p>Everything comes from your real work.</p></div>
-      <div class="card value-card"><div class="scene scene-blueprint" aria-hidden="true"><canvas data-scene="blueprint"></canvas></div><h3>Clear scope</h3><p>Agreed in writing first.</p></div>
+      <div class="card value-card"><div class="scene scene-compass" aria-hidden="true"><canvas data-scene="compass"></canvas></div><h3>Honest</h3><p>No false promises.</p></div>
+      <div class="card value-card"><div class="scene scene-layers" aria-hidden="true"><canvas data-scene="layers"></canvas></div><h3>Built on your record</h3><p>Everything comes from your real work.</p></div>
+      <div class="card value-card"><div class="scene scene-signing" aria-hidden="true"><canvas data-scene="signing"></canvas></div><h3>Clear scope</h3><p>Agreed in writing first.</p></div>
     </div>
     <p class="note" style="margin-top:24px">We are mentors, not visa agents.</p>
   </div>
