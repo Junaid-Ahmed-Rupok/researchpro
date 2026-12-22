@@ -65,11 +65,11 @@ GLOBE_V, LAND_V, SCENES_V = _ver("globe.js"), _ver("land.js"), _ver("scenes.js")
 # Title scene for each page. Every page has its own; don't use one twice.
 # "wide" scenes fill the title area, the others sit beside the text.
 HERO_SCENES = {
-    "local.html": "rivers", "international.html": "galaxy", "resources.html": "wave", "faq.html": "bubbles",
+    "local.html": "rivers", "international.html": "galaxy", "resources.html": "aurora", "faq.html": "bubbles",
     "contact.html": "voice", "book.html": "clock15", "thesis.html": "pendulums", "intl-thesis.html": "stairs",
     "research.html": "rosette", "intl-research.html": "tunnel", "higher-studies.html": "road", "services.html": "fork",
 }
-WIDE_SCENES = ("rivers", "wave", "bubbles")
+WIDE_SCENES = ("rivers", "aurora", "bubbles")
 CARD_SCENES = {"thesis": "thesis", "research": "research", "higher-studies": "balloons", "thesis-intl": "blocks", "research-intl": "lens"}
 def scene_scripts(filename):
     if filename == "index.html":
@@ -925,12 +925,11 @@ page("resources.html", "Free resources",
      "Free guides from ReseArchPro: how to spot a funded PhD in the USA, common SOP mistakes, a Fall intake timeline and funding words to know.",
 f"""
 <section class="page-hero">
-  <div class="container hero-split">
+  <div class="container">
     <div>
       <h1>Free resources</h1>
       <p>Four short guides to a funded master's or PhD. Follow us on <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}Facebook</a> for new tips.</p>
     </div>
-    <div class="hero-guides" aria-hidden="true"><canvas data-scene="guides"></canvas></div>
   </div>
 </section>
 <section>
@@ -943,7 +942,7 @@ f"""
     </nav>
     <div class="guide-grid">
       <article class="card guide" id="funded-phd">
-        <div class="scene scene-funded" aria-hidden="true"><canvas data-scene="funded"></canvas></div>
+        <div class="scene scene-silk" aria-hidden="true"><canvas data-scene="silk"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 1</span>
           <h2>How to spot a funded PhD in the USA</h2>
@@ -958,7 +957,7 @@ f"""
         </div>
       </article>
       <article class="card guide" id="sop-mistakes">
-        <div class="scene scene-mistakes" aria-hidden="true"><canvas data-scene="mistakes"></canvas></div>
+        <div class="scene scene-gem" aria-hidden="true"><canvas data-scene="gem"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 2</span>
           <h2>Five common SOP mistakes</h2>
@@ -973,7 +972,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="timeline">
-        <div class="scene scene-timeline" aria-hidden="true"><canvas data-scene="timeline"></canvas></div>
+        <div class="scene scene-moons" aria-hidden="true"><canvas data-scene="moons"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 3</span>
           <h2>Fall intake timeline for the USA</h2>
@@ -981,7 +980,7 @@ f"""
         </div>
       </article>
       <article class="card guide guide-wide" id="words">
-        <div class="scene scene-words" aria-hidden="true"><canvas data-scene="words"></canvas></div>
+        <div class="scene scene-lanterns" aria-hidden="true"><canvas data-scene="lanterns"></canvas></div>
         <div class="guide-body">
           <span class="badge">Guide 4</span>
           <h2>Funding words to know</h2>
