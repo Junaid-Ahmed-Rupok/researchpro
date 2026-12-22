@@ -23,7 +23,12 @@ RESEARCH_PRICE_BD = "10,000 to 50,000 BDT"
 RESEARCH_PRICE_INTL = "2,000 to 3,000 USD"
 # ---------------------------------------------------------
 
-WA_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>')
+WA_ICON = ('<svg viewBox="0 0 448 512" aria-hidden="true" fill="currentColor"><path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>')
+
+# Brand logos (Font Awesome Free brands and Simple Icons), shown beside each name
+def brand(name):
+    src = "assets/icon-180.png" if name == "researchpro" else f"assets/brands/{name}.svg"
+    return f'<span class="brand brand-{name}"><img src="{src}" alt="" width="16" height="16"></span>'
 
 FOOTER_TEXT = {
     "common": "Thesis, research paper and higher studies guidance for students in Bangladesh, and thesis and research paper guidance for international students.",
@@ -70,7 +75,7 @@ def page(filename, title, description, body):
         nav_items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     cta_cur = ' aria-current="page"' if filename == "book.html" else ""
     nav_items.append(f'<li><a class="nav-cta" href="book.html"{cta_cur}>Book a free call</a></li>')
-    email_line = f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>' if EMAIL else ""
+    email_line = f'<li><a href="mailto:{EMAIL}">{brand("gmail")}{EMAIL}</a></li>' if EMAIL else ""
     full_title = title if filename == "index.html" else f"{title} | ReseArchPro"
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -115,7 +120,7 @@ def page(filename, title, description, body):
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>ReseArchPro</h4>
+        <h4 class="footer-brand">{brand("researchpro")}ReseArchPro</h4>
         <p>{FOOTER_TEXT[section]}</p>
         <p class="mb-0">A mentoring service, not a licensed immigration or visa agent. No one can guarantee admission, funding, publication or a visa.</p>
       </div>
@@ -127,11 +132,11 @@ def page(filename, title, description, body):
       </div>
       <div>
         <h4>Contact</h4>
-        <ul>
-          <li><a href="contact.html">Contact page</a></li>
-          <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp: {WHATSAPP_SHOWN}</a></li>
-          <li><a href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a></li>
-          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">ResearchPro on Facebook</a></li>
+        <ul class="footer-contact">
+          <li><a href="contact.html">{brand("researchpro")}Contact page</a></li>
+          <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{brand("whatsapp")}WhatsApp: {WHATSAPP_SHOWN}</a></li>
+          <li><a href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Messenger</a></li>
+          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}ResearchPro on Facebook</a></li>
           {email_line}
         </ul>
       </div>
@@ -570,7 +575,7 @@ f"""
     <p>Months of reading just to pick a topic. Fifteen or twenty papers to find one gap. Experiments that fail and send you back to the start. Then reviewers. You don't have to do it alone.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
-      <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like research paper guidance.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like research paper guidance.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -645,7 +650,7 @@ f"""
     <p>You write your thesis, and we mentor you through it. Get guidance and feedback at every stage of your undergraduate, MS (Master of Science) or PhD (Doctor of Philosophy) thesis.</p>
     <div class="btn-row" style="margin-top:22px">
       <a class="btn btn-gold" href="book.html?service={svc}">Book a free call</a>
-      <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like help with my thesis.')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-outline" href="{wa('Hi ReseArchPro team, I would like help with my thesis.')}" target="_blank" rel="noopener">{WA_ICON} Ask on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -831,7 +836,7 @@ f"""
       <div class="btn-row" style="margin-bottom:20px">
         {booking_btn}
         <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I would like to book a free 15-minute call.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
-        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">Message on Messenger</a>
+        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Message on Messenger</a>
       </div>
       <h3>What happens in the call</h3>
       <ul class="list-check">
@@ -861,8 +866,8 @@ f"""
       <h2>Message us directly</h2>
       <div class="btn-row" style="margin-bottom:20px">
         <a class="btn btn-wa" href="{wa('Hi ReseArchPro team, I have a question.')}" target="_blank" rel="noopener">{WA_ICON} WhatsApp {WHATSAPP_SHOWN}</a>
-        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">Messenger</a>
-        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">ResearchPro on Facebook</a>
+        <a class="btn btn-light" href="{MESSENGER}" target="_blank" rel="noopener">{brand("messenger")}Messenger</a>
+        <a class="btn btn-light" href="{FACEBOOK}" target="_blank" rel="noopener">{brand("facebook")}ResearchPro on Facebook</a>
       </div>
       <p class="muted">Want to book the free 15-minute call? Use the <a href="book.html">booking form</a>.</p>
     </div>
@@ -904,7 +909,7 @@ f"""
   <div class="container hero-split">
     <div>
       <h1>Free resources</h1>
-      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a href="{FACEBOOK}" style="color:#f0b429">ResearchPro on Facebook</a> for new tips every week.</p>
+      <p>Four short guides to help you plan your way to a funded master's or PhD. Follow <a class="nowrap" href="{FACEBOOK}" style="color:#f0b429">{brand("facebook")}ResearchPro on Facebook</a> for new tips every week.</p>
     </div>
     <img class="hero-side" src="assets/graduate.svg" alt="Graduate throwing a cap in celebration" width="280" height="420">
   </div>
@@ -1085,7 +1090,7 @@ f"""
         <li>Best Research Paper, APMEE 2025</li>
         <li>ReproHub and StatsPro</li>
       </ul>
-      <p class="founder-links"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p class="founder-links"><a href="https://github.com/Junaid-Ahmed-Rupok" target="_blank" rel="noopener">{brand("github")}GitHub</a> · <a href="https://www.linkedin.com/in/sarder-junaid-ahmed-059b68240/" target="_blank" rel="noopener">{brand("linkedin")}LinkedIn</a></p>
     </div>
   </div>
 </section>

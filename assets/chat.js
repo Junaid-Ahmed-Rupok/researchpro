@@ -9,6 +9,8 @@
   function L(en, bn) { return BN ? bn : en; }
   function a(href, text, ext) { return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + text + "</a>"; }
 
+  function brand(n) { return '<span class="brand"><img src="' + (BN ? "../" : "") + "assets/brands/" + n + '.svg" alt="" width="16" height="16"></span>'; }
+
   var PRICE_BD = L(
     "<b>Prices for students in Bangladesh (BDT):</b><ul><li>Thesis: undergraduate 20,000 to 30,000; MS (Master of Science) 40,000 to 50,000; PhD (Doctor of Philosophy) negotiable</li><li>Research paper: 10,000 to 50,000, depending on the project</li><li>Higher studies complete package: 40,000. Single services from 1,500</li></ul>" + a("local.html", "See all services"),
     "<b>বাংলাদেশের শিক্ষার্থীদের জন্য দাম (টাকা):</b><ul><li>থিসিস: আন্ডারগ্র্যাজুয়েট ২০,০০০ থেকে ৩০,০০০; এমএস ৪০,০০০ থেকে ৫০,০০০; পিএইচডি আলোচনা সাপেক্ষে</li><li>রিসার্চ পেপার: প্রজেক্ট অনুযায়ী ১০,০০০ থেকে ৫০,০০০</li><li>উচ্চশিক্ষা কমপ্লিট প্যাকেজ: ৪০,০০০। আলাদা সার্ভিস ১,৫০০ থেকে শুরু</li></ul>" + a("local.html", "সব সার্ভিস দেখুন"));
@@ -20,8 +22,8 @@
     { id: "greet", keys: ["hi", "hello", "hey", "salam", "assalamu", "good morning", "good evening", "হাই", "হ্যালো", "আসসালামু", "সালাম"],
       ans: L("Hello! Ask us about our services, prices, the free call, contact details or our founder.", "হ্যালো! আমাদের সার্ভিস, দাম, ফ্রি কল, যোগাযোগ বা প্রতিষ্ঠাতা সম্পর্কে জিজ্ঞেস করুন।") },
     { id: "phone", keys: ["phone", "number", "call you", "whatsapp", "contact", "reach", "mobile", "messenger", "ফোন", "নম্বর", "নাম্বার", "যোগাযোগ", "হোয়াটসঅ্যাপ", "মোবাইল"],
-      ans: L("You can reach us on WhatsApp at <b>+880 1718-200525</b>, " + a(WA, "message us here", true) + ", or on " + a("https://m.me/61597562558855", "Messenger", true) + ". Our email is <b>junaidahmedrupok@gmail.com</b>.",
-             "হোয়াটসঅ্যাপে আমাদের নম্বর <b>+৮৮০ ১৭১৮-২০০৫২৫</b>। " + a(WA, "এখানে মেসেজ দিন", true) + " অথবা " + a("https://m.me/61597562558855", "মেসেঞ্জারে", true) + " লিখুন। ইমেইল: <b>junaidahmedrupok@gmail.com</b>।") },
+      ans: L(brand("whatsapp") + "WhatsApp: <b>+880 1718-200525</b>, " + a(WA, "message us here", true) + "<br>" + brand("messenger") + a("https://m.me/61597562558855", "Messenger", true) + "<br>" + "<span class=\"nowrap\">" + brand("gmail") + "<b>junaidahmedrupok@gmail.com</b></span>",
+             brand("whatsapp") + "হোয়াটসঅ্যাপ: <b>+৮৮০ ১৭১৮-২০০৫২৫</b>, " + a(WA, "এখানে মেসেজ দিন", true) + "<br>" + brand("messenger") + a("https://m.me/61597562558855", "মেসেঞ্জার", true) + "<br>" + "<span class=\"nowrap\">" + brand("gmail") + "<b>junaidahmedrupok@gmail.com</b></span>") },
     { id: "email", keys: ["email", "e-mail", "mail", "gmail", "ইমেইল", "মেইল"],
       ans: L("Our email is <b>" + a("mailto:junaidahmedrupok@gmail.com", "junaidahmedrupok@gmail.com") + "</b>. For a faster answer, message us on " + a(WA, "WhatsApp", true) + ".",
              "আমাদের ইমেইল <b>" + a("mailto:junaidahmedrupok@gmail.com", "junaidahmedrupok@gmail.com") + "</b>। দ্রুত উত্তরের জন্য " + a(WA, "হোয়াটসঅ্যাপে", true) + " মেসেজ দিন।") },
