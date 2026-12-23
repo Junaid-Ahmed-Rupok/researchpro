@@ -1351,3 +1351,4 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 body[class] #main .record { color: var(--accent); font-weight: 700; margin: 30px 0 12px; } body[class] #main .home-hero .record + .trust { margin-top: 0; } #main .about-stats-band .record { margin-top: 0; }
 #main .about-stats-band .about-stats { margin-top: 0; } #main .about-stats-band .record { position: relative; }
 body[class] #main .package-card .price { font-size: clamp(1.35rem, 2.1vw, 1.6rem); } #main .package-card .price small { font-size: .85rem; }
+#main .about-stats-band .about-stats { transform: none; top: 0; }
