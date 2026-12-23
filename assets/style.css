@@ -1348,3 +1348,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 #main .founder-initials { display: grid; place-items: center; box-sizing: border-box; font-family: "Newsreader", "Noto Serif Bengali", Georgia, serif; font-size: 3rem; color: #f6e6c0; background: linear-gradient(145deg, #1f7d5f, #0c3f31); }
 [data-theme="light"] #main .founder-ring .founder-photo { border-color: #fbf7ee; }
 @media (max-width: 880px) { .founders { grid-template-columns: 1fr; } #main .founders .founder-card { padding: 26px; } }
+body[class] #main .record { color: var(--accent); font-weight: 700; margin: 30px 0 12px; } body[class] #main .home-hero .record + .trust { margin-top: 0; } #main .about-stats-band .record { margin-top: 0; }
+#main .about-stats-band .about-stats { margin-top: 0; } #main .about-stats-band .record { position: relative; }
+body[class] #main .package-card .price { font-size: clamp(1.35rem, 2.1vw, 1.6rem); } #main .package-card .price small { font-size: .85rem; }

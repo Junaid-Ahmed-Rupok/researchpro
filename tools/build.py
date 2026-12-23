@@ -19,7 +19,7 @@ THESIS_TIERS = [  # level, price for students in Bangladesh
     ("PhD (Doctor of Philosophy) thesis", "Negotiable"),
 ]
 INTL_THESIS_PRICE = "Ask for a quote"     # international thesis price
-RESEARCH_PRICE_BD = "10,000 to 50,000 BDT"
+RESEARCH_PRICE_BD = "40,000 to 50,000 BDT"
 RESEARCH_PRICE_INTL = "2,000 to 3,000 USD"
 # ---------------------------------------------------------
 
@@ -345,7 +345,7 @@ LOCAL_PACKAGES = [
     # id, name, bangla, price, unit, image, link, points
     ("thesis", "Thesis Mentoring", "থিসিস মেন্টরিং", "From 20,000", "BDT", "reader.svg", "thesis.html", [
         "Undergraduate: 20,000 to 30,000 BDT", "MS (Master of Science): 40,000 to 50,000 BDT", "PhD (Doctor of Philosophy): negotiable"]),
-    ("research", "Research Paper Mentoring", "রিসার্চ পেপার মেন্টরিং", "10,000 to 50,000", "BDT", "lab.svg", "research.html", [
+    ("research", "Research Paper Mentoring", "রিসার্চ পেপার মেন্টরিং", "40,000 to 50,000", "BDT", "lab.svg", "research.html", [
         "From literature review to submission", "Price depends on the project", "Help with answering reviewers"]),
     ("higher-studies", "Higher Studies Service", "উচ্চশিক্ষা সার্ভিস", "40,000", "BDT, complete package", "pkg-usa.svg", "higher-studies.html", [
         "USA, Europe, Canada, Australia, New Zealand", "From shortlisting to applications", "Single services from 1,500 BDT"]),
@@ -418,6 +418,7 @@ f"""
         <a class="btn btn-gold" href="book.html">Book a free 15-minute call</a>
         <a class="btn btn-outline" href="#paths">Choose your path</a>
       </div>
+      <p class="record">Junaid Ahmed's research record</p>
       <ul class="trust">
         <li><strong>11</strong> refereed conference papers</li>
         <li><strong>2</strong> best paper awards</li>
@@ -481,6 +482,7 @@ f"""
     <p class="eyebrow">03 · Why us</p>
     <h2>Why work with us</h2>
     <p class="section-intro">Led by Junaid Ahmed, a machine learning researcher, and Arafat Ashrafi Talha, a cyber security engineer.</p>
+    <p class="record">Junaid Ahmed's research record</p>
     <p class="proof">Papers accepted in IEEE (Institute of Electrical and Electronics Engineers) and Springer conference proceedings</p>
     <div class="stats">
       <div class="stat"><strong>11</strong><span>refereed conference papers</span></div>
@@ -488,7 +490,7 @@ f"""
       <div class="stat"><strong>1</strong><span>journal article</span></div>
       <div class="stat"><strong>2019</strong><span>mentoring since</span></div>
     </div>
-    <p class="muted" style="margin-top:18px">B.Sc. in Computer Science and Engineering, RUET (Rajshahi University of Engineering &amp; Technology). Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. <a href="about.html">More about us</a>.</p>
+    <p class="muted" style="margin-top:18px">Junaid holds a B.Sc. (Bachelor of Science) in Computer Science and Engineering from RUET (Rajshahi University of Engineering &amp; Technology) and is a Research Assistant at CAIR (Center for Artificial Intelligence and Robotics), Southeast University, Dhaka. <a href="about.html">More about us</a>.</p>
       </div>
     <div class="why-live" aria-hidden="true"><canvas data-scene="landscape"></canvas></div>
   </div>
@@ -665,7 +667,7 @@ f"""
     </div>
     <div class="card price-card featured">
       <span class="badge">{"Research Paper Mentoring"}</span>
-      <div class="price">{"2,000 to 3,000" if intl else "10,000 to 50,000"} <small>{"USD" if intl else "BDT"}</small></div>
+      <div class="price">{"2,000 to 3,000" if intl else "40,000 to 50,000"} <small>{"USD" if intl else "BDT"}</small></div>
       <p>Depends on the project. Agreed in writing first.</p>
       <a class="btn btn-navy" href="book.html?service={svc}">Book your free call</a>
     </div>
@@ -1134,6 +1136,7 @@ f"""
 </section>
 <section class="about-stats-band">
   <div class="container">
+    <p class="record">Junaid Ahmed's research record</p>
     <div class="about-stats">
       <div><strong>11</strong><span>refereed conference papers</span></div>
       <div><strong>2</strong><span>best paper awards</span></div>
